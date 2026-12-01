@@ -1,0 +1,171 @@
+"use client";
+
+import * as React from "react";
+import { Command as CommandPrimitive, useCommandState } from "cmdk";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { Search20Regular } from "../_internal/icons";
+import { cn } from "@/lib/cn";
+import { Dialog, DialogSurface } from "../Dialog/Dialog";
+import { useYugenMessages } from "../YugenProvider/context";
+import { commandMessagesEn } from "./messages";
+
+export { commandMessages, commandMessagesVi, commandMessagesEn, type CommandMessages } from "./messages";
+
+/** Command (shadcn/ui + cmdk, giao diện Fluent 2 Menu) — https://ui.shadcn.com/docs/components/command */
+export function Command({ className, ref, ...props }: React.ComponentProps<typeof CommandPrimitive>) {
+  // cmdk gọi scrollIntoView lên item đầu tiên ngay khi mount → cả trang bị kéo tới Command nếu nó nằm
+  // dưới màn hình đầu. Giữ nguyên vị trí cuộn của cửa sổ ở lần mount đầu tiên.
+  const initialScroll = React.useRef(typeof window === "undefined" ? null : { x: window.scrollX, y: window.scrollY });
+  React.useEffect(() => {
+    const saved = initialScroll.current;
+    if (!saved) return;
+    const restore = () => {
+      if (window.scrollX !== saved.x || window.scrollY !== saved.y) window.scrollTo(saved.x, saved.y);
+    };
+    restore();
+    const frame = requestAnimationFrame(restore);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  return (
+    <CommandPrimitive
+      ref={ref}
+      className={cn("flex w-full flex-col overflow-hidden rounded-xlarge bg-background-1 text-foreground-1", className)}
+      {...props}
+    />
+  );
+}
+
+export function CommandInput({
+  className,
+  wrapperClassName,
+  ref,
+  ...props
+}: React.ComponentProps<typeof CommandPrimitive.Input> & { wrapperClassName?: string }) {
+  return (
+    <div
+      cmdk-input-wrapper=""
+      className={cn(
+        "flex items-center gap-2 border-b border-stroke-2 px-3 transition-colors duration-normal",
+        "focus-within:border-b-brand-stroke",
+        wrapperClassName,
+      )}
+    >
+      <Search20Regular aria-hidden className="size-5 shrink-0 text-foreground-3" />
+      <CommandPrimitive.Input
+        ref={ref}
+        className={cn(
+          "h-11 min-w-0 flex-1 bg-transparent text-body1 text-foreground-1 outline-none placeholder:text-foreground-4",
+          "disabled:cursor-not-allowed disabled:text-foreground-disabled",
+          className,
+        )}
+        {...props}
+      />
+    </div>
+  );
+}
+
+export function CommandList({ className, ref, ...props }: React.ComponentProps<typeof CommandPrimitive.List>) {
+  return (
+    <CommandPrimitive.List
+      ref={ref}
+      className={cn("max-h-80 scroll-py-1 overflow-x-hidden overflow-y-auto p-1", className)}
+      {...props}
+    />
+  );
+}
+
+export function CommandEmpty({ className, ref, ...props }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
+  return (
+    <CommandPrimitive.Empty ref={ref} className={cn("py-6 text-center text-body1 text-foreground-3", className)} {...props} />
+  );
+}
+
+export function CommandGroup({ className, ref, ...props }: React.ComponentProps<typeof CommandPrimitive.Group>) {
+  return (
+    <CommandPrimitive.Group
+      ref={ref}
+      className={cn(
+        "overflow-hidden text-foreground-1",
+        "**:[[cmdk-group-heading]]:flex **:[[cmdk-group-heading]]:h-8 **:[[cmdk-group-heading]]:items-center **:[[cmdk-group-heading]]:px-2",
+        "**:[[cmdk-group-heading]]:text-caption1 **:[[cmdk-group-heading]]:font-semibold **:[[cmdk-group-heading]]:text-foreground-3",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function CommandItem({
+  className,
+  icon,
+  children,
+  ref,
+  ...props
+}: React.ComponentProps<typeof CommandPrimitive.Item> & { icon?: React.ReactNode }) {
+  return (
+    <CommandPrimitive.Item
+      ref={ref}
+      className={cn(
+        // Cùng giao diện với menuItemClass; cmdk dùng data-selected / data-disabled="true|false".
+        "relative flex h-8 cursor-pointer items-center gap-2 rounded-medium px-2 text-body1 text-foreground-2 outline-none select-none",
+        "data-[selected=true]:bg-background-1-hover data-[selected=true]:text-foreground-1 active:bg-background-1-pressed",
+        "data-[disabled=true]:pointer-events-none data-[disabled=true]:text-foreground-disabled",
+        "[&_svg]:size-5 [&_svg]:shrink-0",
+        className,
+      )}
+      {...props}
+    >
+      {icon}
+      {children}
+    </CommandPrimitive.Item>
+  );
+}
+
+export function CommandShortcut({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
+  return <span className={cn("ms-auto ps-4 text-caption1 text-foreground-3", className)} {...props} />;
+}
+
+export function CommandSeparator({
+  className,
+  alwaysRender,
+  ref,
+  ...props
+}: React.ComponentProps<typeof CommandPrimitive.Separator>) {
+  // cmdk gắn role="separator" — không hợp lệ trong listbox (chỉ chứa option / group). Vẽ vạch trang trí riêng,
+  // vẫn ẩn khi đang tìm kiếm như cmdk (trừ alwaysRender).
+  const idle = useCommandState((state) => !state.search);
+  if (!alwaysRender && !idle) return null;
+  return <div ref={ref} role="none" cmdk-separator="" className={cn("-mx-1 my-1 h-px bg-stroke-2", className)} {...props} />;
+}
+
+export interface CommandDialogProps extends React.ComponentPropsWithoutRef<typeof CommandPrimitive> {
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Tiêu đề cho trình đọc màn hình (ẩn). Mặc định lấy từ `messages.command.dialogTitle`. */
+  title?: string;
+}
+
+/** Command đặt trong bề mặt Dialog — mở bằng phím tắt (thường Ctrl/⌘ + K). */
+export function CommandDialog({
+  open,
+  defaultOpen,
+  onOpenChange,
+  title,
+  className,
+  children,
+  ...props
+}: CommandDialogProps) {
+  const msg = useYugenMessages("command", commandMessagesEn);
+  return (
+    <Dialog open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
+      <DialogSurface aria-describedby={undefined} className="max-w-140 gap-0 overflow-hidden p-0">
+        <DialogPrimitive.Title className="sr-only">{title ?? msg.dialogTitle}</DialogPrimitive.Title>
+        <Command className={cn("rounded-none bg-transparent", className)} {...props}>
+          {children}
+        </Command>
+      </DialogSurface>
+    </Dialog>
+  );
+}

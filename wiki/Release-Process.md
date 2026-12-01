@@ -94,7 +94,7 @@ News for the next release is written step by step on `next`, not left until rele
 
 ```bash
 git pull
-npm run version-packages      # changeset version → bump package.json, write the CHANGELOG, sync templates, lockfile
+npm run version-packages      # changeset version → bump package.json, write the CHANGELOG, sync templates, GitHub registry, lockfile
 ```
 
 1. News in `src/docs/news/yugen-ui`: if there is already an `upcoming` entry (written on next), remove `upcoming`, fill in the release

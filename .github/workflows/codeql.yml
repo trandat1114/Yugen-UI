@@ -47,6 +47,7 @@ jobs:
             paths-ignore:
               - dist
               - dist-docs
+              - registry # generated from src
               - e2e/**/*-snapshots
 
       - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
