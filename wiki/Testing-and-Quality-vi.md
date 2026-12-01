@@ -17,6 +17,7 @@
 | `npm run check:release` | `package.json` = `src/docs/news` = `CHANGELOG.md` |
 | `npm run size` | Ngân sách dung lượng (gzip) — sau `npm run build:lib` |
 | `node scripts/sync-templates.mjs --check` | Template khớp block |
+| `node scripts/build-registry.mjs --github --check` | `registry.json` và `registry/` khớp `src` và `package.json` |
 
 ## CI (`.github/workflows/ci.yml`)
 
@@ -43,6 +44,7 @@ lại thì tự đóng. Khác biệt giữa engine ghi ở trang docs Trình duy
 | React 19: `Type '…' is not assignable to type 'Ref<…>'` | ref callback trả về giá trị (`ref={(el) => list.push(el)}`) | viết thân hàm `{ list.push(el); }` |
 | React 19: `Expected 1 arguments` ở `useRef` | `useRef<T>()` không có giá trị đầu | `useRef<T \| undefined>(undefined)` |
 | `sync-templates --check` lệch | đổi block hoặc version mà chưa sinh lại | `node scripts/sync-templates.mjs` |
+| `build-registry --github --check` lệch | đổi component, theme, dependency runtime (kể cả Dependabot) hoặc version mà chưa sinh lại | `npm run registry:github` |
 | `check:release` lỗi | thiếu tin trong `src/docs/news` / CHANGELOG | thêm `<version>.vi.md` và `.en.md`, mục CHANGELOG |
 | `check:examples` lỗi | ví dụ dùng biến chỉ có trong file docs | thêm `setup: declarationsOf(RAW, [...])` |
 | axe: `aria-allowed-attr` | thuộc tính ARIA không hợp lệ với role (vd. `aria-orientation` trên `<ol>`) | đổi sang `data-*` hoặc đúng role |

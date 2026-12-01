@@ -105,6 +105,7 @@
   "scripts": {
     "dev": "vite",
     "registry": "node scripts/build-registry.mjs",
+    "registry:github": "node scripts/build-registry.mjs --github",
     "contributors": "node scripts/contributors.mjs",
     "cli": "npm run build --prefix packages/cli && node packages/cli/dist/index.js",
     "build:docs": "npm run registry && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
@@ -122,7 +123,7 @@
     "bench": "node scripts/bench.mjs",
     "size": "size-limit",
     "changeset": "changeset",
-    "version-packages": "changeset version && node scripts/sync-templates.mjs && npm install --package-lock-only",
+    "version-packages": "changeset version && node scripts/sync-templates.mjs && npm run registry:github && npm install --package-lock-only",
     "branches:prune": "node scripts/prune-branches.mjs",
     "check:release": "node scripts/check-release.mjs",
     "check:changesets": "node scripts/check-changesets.mjs",

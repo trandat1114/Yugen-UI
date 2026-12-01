@@ -94,6 +94,8 @@ jobs:
       # No raw U+2028 / U+2029 in tracked files: editors treat them as line breaks; write the escape instead.
       - run: npm run check:line-terminators
       - run: node scripts/sync-templates.mjs --check
+      # registry.json and registry/ (shadcn GitHub registry, #68) match src and package.json; fix: npm run registry:github
+      - run: node scripts/build-registry.mjs --github --check
       # Icon có sẵn (src/components/ui/_internal/icons.tsx) khớp với các icon component đang import (#320).
       - run: node scripts/icons.mjs --check
       - run: npm run build:lib

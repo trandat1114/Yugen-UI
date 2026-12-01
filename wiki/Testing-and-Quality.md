@@ -17,6 +17,7 @@
 | `npm run check:release` | `package.json` = `src/docs/news` = `CHANGELOG.md` |
 | `npm run size` | Size budget (gzip), after `npm run build:lib` |
 | `node scripts/sync-templates.mjs --check` | Templates match the blocks |
+| `node scripts/build-registry.mjs --github --check` | `registry.json` and `registry/` match `src` and `package.json` |
 
 ## CI (`.github/workflows/ci.yml`)
 
@@ -43,6 +44,7 @@ again. Differences between engines are recorded on the docs page Browsers & plat
 | React 19: `Type '…' is not assignable to type 'Ref<…>'` | a ref callback returns a value (`ref={(el) => list.push(el)}`) | write a function body `{ list.push(el); }` |
 | React 19: `Expected 1 arguments` on `useRef` | `useRef<T>()` with no initial value | `useRef<T \| undefined>(undefined)` |
 | `sync-templates --check` out of sync | a block or version changed without regenerating | `node scripts/sync-templates.mjs` |
+| `build-registry --github --check` out of date | a component, the theme, a runtime dependency (Dependabot too) or the version changed without regenerating | `npm run registry:github` |
 | `check:release` fails | missing news in `src/docs/news` / CHANGELOG | add `<version>.vi.md` and `.en.md`, a CHANGELOG entry |
 | `check:examples` fails | the example uses a variable that only exists in the docs file | add `setup: declarationsOf(RAW, [...])` |
 | axe: `aria-allowed-attr` | an ARIA attribute not valid for the role (e.g. `aria-orientation` on `<ol>`) | switch to `data-*` or the correct role |

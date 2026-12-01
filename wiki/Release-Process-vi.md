@@ -96,7 +96,7 @@ Tin của bản kế tiếp được viết dần trên `next`, không đợi t�
 
 ```bash
 git pull
-npm run version-packages      # changeset version → bump package.json, ghi CHANGELOG, đồng bộ templates, lockfile
+npm run version-packages      # changeset version → bump package.json, ghi CHANGELOG, đồng bộ templates, GitHub registry, lockfile
 ```
 
 1. Tin trong `src/docs/news/yugen-ui`: nếu đã có tin `upcoming` (viết trên next) thì bỏ `upcoming`, điền ngày phát hành
