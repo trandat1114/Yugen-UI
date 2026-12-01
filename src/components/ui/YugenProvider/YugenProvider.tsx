@@ -43,10 +43,12 @@ export {
  * module, nên toast gọi trước khi chunk nạp xong vẫn hiện khi Toaster mount. Chunk không tải được (mất mạng, tab mở từ
  * trước một lần deploy): chỉ thiếu Toaster, lỗi không lan lên làm sập cả cây dưới provider gốc.
  */
+type ToasterModule = { default: React.ComponentType<{ position: "bottom-end" }> };
 const LazyToaster = /* @__PURE__ */ React.lazy(() =>
   import("../Toast/Toast").then(
-    (m): { default: React.ComponentType<{ position: "bottom-end" }> } => ({ default: m.Toaster }),
-    (error: unknown) => {
+    (m): ToasterModule => ({ default: m.Toaster }),
+    // Return type on both callbacks: TypeScript 5 (the Next.js default) infers React.lazy from this one otherwise.
+    (error: unknown): ToasterModule => {
       console.error("[yugen-ui] YugenProvider withToaster: the Toaster could not be loaded.", error);
       return { default: NoToaster };
     },
