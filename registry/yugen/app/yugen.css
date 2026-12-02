@@ -1,0 +1,1654 @@
+/*! yugen-ui v0.17.5 | Tailwind CSS v4 theme | MIT License */
+/* Dùng sau @import "tailwindcss"; — ví dụ trong globals.css: @import "./styles/yugen.css"; */
+
+/**
+ * Fluent 2 tokens — tên biến trùng 1-1 với token chính thức của Fluent UI React v9
+ * (colorNeutralForeground1, spacingHorizontalM, borderRadiusMedium, shadow16, durationNormal ...).
+ *
+ * Lớp 1  Global : ramp thô (--grey-*, --brand-*, --palette-*). Component KHÔNG được dùng trực tiếp.
+ * Lớp 2  Alias  : --color*, --spacing*, --borderRadius*, --fontSize*, --shadow*, --duration*, --curve*.
+ *                 Theme light ở `:root, [data-theme="light"]`, dark ở `[data-theme="dark"]`.
+ *                 Theme có thể lồng: đặt data-theme trên bất kỳ phần tử nào để đổi theme cho cả nhánh con.
+ * Lớp 3  Component : chỉ được tham chiếu Alias (xem Design.md §2).
+ *
+ * Cascade layer `theme` (#354): an app's own declarations (--colorBrandBackground set on :root, or a utility such as
+ * `[--colorBrandBackground:#0a0]`) win over these whatever their order or specificity. No braces in this comment:
+ * src/docs/themeAxes.ts reads the rules with a regex.
+ * Core group: global ramps, the Sakura brand, light / dark / high contrast and the brand aliases. The other groups are
+ * separate files: brands.css (web, teams) and charts.css (imported by yugen-ui/sources/Chart.css).
+ */
+
+@layer theme {
+  :root {
+    /* ===== GLOBAL: neutral grey ramp ===== */
+    --grey-4: #0a0a0a;
+    --grey-8: #141414;
+    --grey-12: #1f1f1f;
+    --grey-14: #242424;
+    --grey-16: #292929;
+    --grey-18: #2e2e2e;
+    --grey-20: #333333;
+    --grey-22: #383838;
+    --grey-24: #3d3d3d;
+    --grey-26: #424242;
+    --grey-32: #525252;
+    --grey-34: #575757;
+    --grey-36: #5c5c5c;
+    --grey-38: #616161;
+    --grey-40: #666666;
+    --grey-42: #6b6b6b;
+    --grey-44: #707070;
+    --grey-46: #757575;
+    --grey-60: #999999;
+    --grey-68: #adadad;
+    --grey-70: #b3b3b3;
+    --grey-74: #bdbdbd;
+    --grey-78: #c7c7c7;
+    --grey-82: #d1d1d1;
+    --grey-84: #d6d6d6;
+    --grey-88: #e0e0e0;
+    --grey-90: #e6e6e6;
+    --grey-92: #ebebeb;
+    --grey-94: #f0f0f0;
+    --grey-96: #f5f5f5;
+    --grey-98: #fafafa;
+    --white: #ffffff;
+    --black: #000000;
+
+    /* ===== GLOBAL: brand ramp mặc định — Sakura 桜 (brand80 = #C2347A, 5.16:1 trên nền trắng) ===== */
+    --brand-10: #240c16;
+    --brand-20: #391324;
+    --brand-30: #4c1930;
+    --brand-40: #61213f;
+    --brand-50: #79274d;
+    --brand-60: #912d5c;
+    --brand-70: #a72f69;
+    --brand-80: #c2347a;
+    --brand-90: #e24a92;
+    --brand-100: #fa65a8;
+    --brand-110: #fb7cb2;
+    --brand-120: #fd8ebc;
+    --brand-130: #ffa7c9;
+    --brand-140: #fec1d7;
+    --brand-150: #fed6e4;
+    --brand-160: #fdedf3;
+
+    /* ===== GLOBAL: app shell — nền trang ánh hồng rất nhẹ cho đồng bộ với Sakura ===== */
+    --shell-light: #fffbfc;
+    --shell-nav-light: #fff7fa;
+    --shell-dark: #1c191b;
+    --shell-nav-dark: #141213;
+
+    /* ===== GLOBAL: shared status colors ===== */
+    --red-primary: #d13438;
+    --red-shade-10: #c50f1f;
+    --red-shade-20: #b10e1c;
+    --red-tint-30: #e37d80;
+    --red-tint-40: #eeacb2;
+    --red-tint-60: #fdf3f4;
+    --red-shade-40: #3b0509;
+
+    --green-primary: #107c10;
+    --green-shade-10: #0e700e;
+    --green-tint-30: #54b054;
+    --green-tint-40: #9fd89f;
+    --green-tint-60: #f1faf1;
+    --green-shade-40: #052505;
+
+    --orange-primary: #f7630c;
+    --orange-shade-20: #bc4b09;
+    --orange-tint-30: #faa06b;
+    --orange-tint-40: #fdcfb4;
+    --orange-tint-60: #fff9f5;
+    --orange-shade-40: #4a1e04;
+
+    /* ===== GLOBAL: palette dùng cho Avatar colorful (tint40 / shade30) ===== */
+    --palette-cranberry-tint: #f6d1d5;
+    --palette-cranberry-shade: #6e0811;
+    --palette-marigold-tint: #f9e2ae;
+    --palette-marigold-shade: #6a4b16;
+    --palette-teal-tint: #c3f1f2;
+    --palette-teal-shade: #02494c;
+    --palette-lavender-tint: #e3dffc;
+    --palette-lavender-shade: #3c2f95;
+    --palette-forest-tint: #d6e6c3;
+    --palette-forest-shade: #294903;
+    --palette-steel-tint: #c2dce4;
+    --palette-steel-shade: #00333f;
+
+    /* ===== ALIAS: spacing (lưới 4px) ===== */
+    --spacingNone: 0px;
+    --spacingXXS: 2px;
+    --spacingXS: 4px;
+    --spacingSNudge: 6px;
+    --spacingS: 8px;
+    --spacingMNudge: 10px;
+    --spacingM: 12px;
+    --spacingL: 16px;
+    --spacingXL: 20px;
+    --spacingXXL: 24px;
+    --spacingXXXL: 32px;
+
+    /* ===== ALIAS: corner radius ===== */
+    --borderRadiusNone: 0px;
+    --borderRadiusSmall: 2px;
+    --borderRadiusMedium: 4px;
+    --borderRadiusLarge: 6px;
+    --borderRadiusXLarge: 8px;
+    --borderRadius2XLarge: 12px;
+    --borderRadius3XLarge: 16px;
+    --borderRadius4XLarge: 24px;
+    --borderRadiusCircular: 10000px;
+
+    /* ===== ALIAS: stroke width ===== */
+    --strokeWidthThin: 1px;
+    --strokeWidthThick: 2px;
+    --strokeWidthThicker: 3px;
+    --strokeWidthThickest: 4px;
+
+    /* ===== ALIAS: typography ===== */
+    --fontFamilyBase: "Segoe UI Variable Text", "Segoe UI", "Segoe UI Web (West European)",
+      -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+    --fontFamilyDisplay: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont,
+      Roboto, "Helvetica Neue", sans-serif;
+    --fontFamilyMonospace: "Cascadia Code", Consolas, "Courier New", Courier, monospace;
+
+    --fontSizeBase100: 10px;
+    --fontSizeBase200: 12px;
+    --fontSizeBase300: 14px;
+    --fontSizeBase400: 16px;
+    --fontSizeBase500: 20px;
+    --fontSizeBase600: 24px;
+    --fontSizeHero700: 28px;
+    --fontSizeHero800: 32px;
+    --fontSizeHero900: 40px;
+    --fontSizeHero1000: 68px;
+
+    --lineHeightBase100: 14px;
+    --lineHeightBase200: 16px;
+    --lineHeightBase300: 20px;
+    --lineHeightBase400: 22px;
+    --lineHeightBase500: 28px;
+    --lineHeightBase600: 32px;
+    --lineHeightHero700: 36px;
+    --lineHeightHero800: 40px;
+    --lineHeightHero900: 52px;
+    --lineHeightHero1000: 92px;
+
+    --fontWeightRegular: 400;
+    --fontWeightMedium: 500;
+    --fontWeightSemibold: 600;
+    --fontWeightBold: 700;
+
+    /* ===== ALIAS: motion ===== */
+    --durationUltraFast: 50ms;
+    --durationFaster: 100ms;
+    --durationFast: 150ms;
+    --durationNormal: 200ms;
+    --durationGentle: 250ms;
+    --durationSlow: 300ms;
+    --durationSlower: 400ms;
+    --durationUltraSlow: 500ms;
+
+    --curveAccelerateMax: cubic-bezier(0.9, 0.1, 1, 0.2);
+    --curveAccelerateMid: cubic-bezier(1, 0, 1, 1);
+    --curveDecelerateMax: cubic-bezier(0.1, 0.9, 0.2, 1);
+    --curveDecelerateMid: cubic-bezier(0, 0, 0, 1);
+    --curveEasyEase: cubic-bezier(0.33, 0, 0.67, 1);
+    --curveEasyEaseMax: cubic-bezier(0.8, 0, 0.2, 1);
+    --curveLinear: cubic-bezier(0, 0, 1, 1);
+
+    /* ===== ALIAS: glass (Yugen Labs) — vật liệu cho lớp điều hướng nổi trên nội dung (Design.md §4.7) ===== */
+    --glassBlur: 24px;
+    --glassSaturation: 180%;
+    --glassFilter: blur(var(--glassBlur)) saturate(var(--glassSaturation));
+    /* Có <GlassRefraction> (Chromium): blur nằm trong bộ lọc khúc xạ, CSS chỉ còn bão hoà màu. */
+    --glassLensFilter: saturate(var(--glassSaturation));
+    /* Hiệu ứng mép cuộn (scroll-edge) dưới / trên thanh glass. */
+    --glassEdgeFilter: blur(8px);
+    /* clear: trên ảnh / media, không theo theme. Luôn đặt glass-scrim lên media bên dưới: chữ trắng ≥ 4.5:1 cả khi ảnh trắng. */
+    --colorGlassClearBackground: rgb(0 0 0 / 0.4);
+    --colorGlassClearBackgroundHover: rgb(0 0 0 / 0.5);
+    --colorGlassClearBackgroundPressed: rgb(0 0 0 / 0.58);
+    --colorGlassClearBackgroundSolid: var(--grey-16);
+    --colorGlassClearForeground: #ffffff;
+    --colorGlassClearEdge: rgb(255 255 255 / 0.22);
+    --colorGlassClearStroke: rgb(255 255 255 / 0.14);
+    --colorGlassClearHover: rgb(255 255 255 / 0.1);
+    --colorGlassClearPressed: rgb(0 0 0 / 0.2);
+    --colorGlassClearSelected: rgb(0 0 0 / 0.3);
+    --colorGlassScrim: rgb(0 0 0 / 0.35);
+  }
+
+  /* ===================== GLOBAL: BRAND THEMES =====================
+     Mặc định là Sakura. Đổi toàn bộ brand bằng 1 attribute: <html data-brand="web">. Có thể đặt trên phần tử con
+     (khi lồng trong theme khác, đặt data-theme + data-brand trên CÙNG một phần tử).
+     Ramp sinh bằng cách giữ đường cong lightness/chroma OKLCH của Communication Blue và đổi hue. */
+  [data-brand="sakura"] {
+    --brand-10: #240c16;
+    --brand-20: #391324;
+    --brand-30: #4c1930;
+    --brand-40: #61213f;
+    --brand-50: #79274d;
+    --brand-60: #912d5c;
+    --brand-70: #a72f69;
+    --brand-80: #c2347a;
+    --brand-90: #e24a92;
+    --brand-100: #fa65a8;
+    --brand-110: #fb7cb2;
+    --brand-120: #fd8ebc;
+    --brand-130: #ffa7c9;
+    --brand-140: #fec1d7;
+    --brand-150: #fed6e4;
+    --brand-160: #fdedf3;
+  }
+
+  /* ===================== ALIAS: LIGHT THEME (webLightTheme) ===================== */
+  :root,
+  [data-theme="light"] {
+    --colorNeutralForeground1: var(--grey-14);
+    --colorNeutralForeground2: var(--grey-26);
+    --colorNeutralForeground3: var(--grey-38);
+    --colorNeutralForeground4: var(--grey-44);
+    --colorNeutralForegroundDisabled: var(--grey-74);
+    --colorNeutralForegroundOnBrand: var(--white);
+    --colorNeutralForegroundInverted: var(--white);
+    /* Chữ tối cố định mọi theme — trên nền đặc sáng như warning Background3 (Fluent: colorNeutralForeground1Static). */
+    --colorNeutralForeground1Static: var(--grey-14);
+
+    --colorShellBackground: var(--shell-light);
+    --colorShellNavBackground: var(--shell-nav-light);
+
+    --colorNeutralBackground1: var(--white);
+    --colorNeutralBackground1Hover: var(--grey-96);
+    --colorNeutralBackground1Pressed: var(--grey-88);
+    --colorNeutralBackground2: var(--grey-98);
+    --colorNeutralBackground3: var(--grey-96);
+    --colorNeutralBackground4: var(--grey-94);
+    --colorNeutralBackground5: var(--grey-92);
+    --colorNeutralBackground6: var(--grey-90);
+    --colorNeutralBackgroundDisabled: var(--grey-94);
+    --colorNeutralBackgroundInverted: var(--grey-16);
+    --colorNeutralStencil1: var(--grey-90);
+    --colorNeutralStencil2: var(--grey-98);
+    --colorSubtleBackgroundHover: var(--grey-96);
+    --colorSubtleBackgroundPressed: var(--grey-88);
+    --colorBackgroundOverlay: rgb(0 0 0 / 0.4);
+
+    /* Glass: đủ đục để chữ fg1 / fg2 (và brand đậm bên trong glass) đạt ≥ 4.5:1 cả khi phía sau trắng hay đen hoàn toàn. */
+    --colorGlassBackground: rgb(255 255 255 / 0.8);
+    --colorGlassBackgroundHover: rgb(255 255 255 / 0.9);
+    --colorGlassBackgroundPressed: rgb(240 240 240 / 0.9);
+    --colorGlassBackgroundSolid: var(--white);
+    --colorGlassEdge: rgb(255 255 255 / 0.7);
+    --colorGlassStroke: rgb(0 0 0 / 0.08);
+    --colorGlassHover: rgb(0 0 0 / 0.05);
+    --colorGlassPressed: rgb(0 0 0 / 0.1);
+    --colorGlassSelected: rgb(0 0 0 / 0.08);
+    --colorGlassField: rgb(0 0 0 / 0.05);
+
+    --colorNeutralStroke1: var(--grey-82);
+    --colorNeutralStroke1Hover: var(--grey-78);
+    --colorNeutralStroke1Pressed: var(--grey-70);
+    --colorNeutralStroke2: var(--grey-88);
+    --colorNeutralStroke3: var(--grey-94);
+    --colorNeutralStrokeAccessible: var(--grey-38);
+    --colorNeutralStrokeDisabled: var(--grey-88);
+    --colorNeutralStrokeOnBrand: var(--white);
+    --colorStrokeFocus2: var(--black);
+
+    --colorStatusDangerBackground1: var(--red-tint-60);
+    --colorStatusDangerBackground3: var(--red-shade-10);
+    --colorStatusDangerForeground1: var(--red-shade-20);
+    --colorStatusDangerBorder1: var(--red-tint-40);
+    --colorStatusSuccessBackground1: var(--green-tint-60);
+    --colorStatusSuccessBackground3: var(--green-primary);
+    --colorStatusSuccessForeground1: var(--green-shade-10);
+    --colorStatusSuccessBorder1: var(--green-tint-40);
+    --colorStatusWarningBackground1: var(--orange-tint-60);
+    --colorStatusWarningBackground3: var(--orange-primary);
+    --colorStatusWarningForeground1: var(--orange-shade-20);
+    --colorStatusWarningBorder1: var(--orange-tint-40);
+
+    --colorPaletteCranberryBackground2: var(--palette-cranberry-tint);
+    --colorPaletteCranberryForeground2: var(--palette-cranberry-shade);
+    --colorPaletteMarigoldBackground2: var(--palette-marigold-tint);
+    --colorPaletteMarigoldForeground2: var(--palette-marigold-shade);
+    --colorPaletteMarigoldBorderActive: #eaa300;
+    --colorPaletteTealBackground2: var(--palette-teal-tint);
+    --colorPaletteTealForeground2: var(--palette-teal-shade);
+    --colorPaletteLavenderBackground2: var(--palette-lavender-tint);
+    --colorPaletteLavenderForeground2: var(--palette-lavender-shade);
+    --colorPaletteForestBackground2: var(--palette-forest-tint);
+    --colorPaletteForestForeground2: var(--palette-forest-shade);
+    --colorPaletteSteelBackground2: var(--palette-steel-tint);
+    --colorPaletteSteelForeground2: var(--palette-steel-shade);
+
+    --shadow2: 0 0 2px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.14);
+    --shadow4: 0 0 2px rgb(0 0 0 / 0.12), 0 2px 4px rgb(0 0 0 / 0.14);
+    --shadow8: 0 0 2px rgb(0 0 0 / 0.12), 0 4px 8px rgb(0 0 0 / 0.14);
+    --shadow16: 0 0 2px rgb(0 0 0 / 0.12), 0 8px 16px rgb(0 0 0 / 0.14);
+    --shadow28: 0 0 8px rgb(0 0 0 / 0.12), 0 14px 28px rgb(0 0 0 / 0.14);
+    --shadow64: 0 0 8px rgb(0 0 0 / 0.12), 0 32px 64px rgb(0 0 0 / 0.14);
+
+    /* Gradient — CHỈ dùng cho minh hoạ / hero / marketing (xem Design.md §4) */
+    /* Mọi stop đạt ≥ 3:1 trên nền trắng (dùng được cho chữ hero) */
+    --colorGradientSakura1: #c2347a;
+    --colorGradientSakura2: #e0659a;
+    --colorGradientSakura3: #a855c9;
+    --colorGradientDusk1: #6a5ae0;
+    --colorGradientDusk2: #a855c9;
+    --colorGradientDusk3: #e0457b;
+    --colorGradientSunset1: #a855c9;
+    --colorGradientSunset2: #e0457b;
+    --colorGradientSunset3: #d4704a;
+    --colorGradientAurora1: #2886de;
+    --colorGradientAurora2: #23a99b;
+    --colorGradientAurora3: #7d6cf0;
+    --gradientHeroGlow: radial-gradient(45% 60% at 18% 100%, #fde0eb 0%, transparent 70%),
+      radial-gradient(45% 60% at 85% 100%, #ebe6fd 0%, transparent 70%),
+      radial-gradient(40% 50% at 78% 18%, #fff0f6 0%, transparent 70%);
+
+    color-scheme: light;
+  }
+
+  /* ===================== ALIAS: DARK THEME (webDarkTheme) ===================== */
+  [data-theme="dark"] {
+    --colorNeutralForeground1: var(--white);
+    --colorNeutralForeground2: var(--grey-84);
+    --colorNeutralForeground3: var(--grey-68);
+    --colorNeutralForeground4: var(--grey-60);
+    --colorNeutralForegroundDisabled: var(--grey-36);
+    --colorNeutralForegroundOnBrand: var(--white);
+    --colorNeutralForegroundInverted: var(--grey-14);
+    --colorNeutralForeground1Static: var(--grey-14);
+
+    --colorShellBackground: var(--shell-dark);
+    --colorShellNavBackground: var(--shell-nav-dark);
+
+    --colorNeutralBackground1: var(--grey-16);
+    --colorNeutralBackground1Hover: var(--grey-24);
+    --colorNeutralBackground1Pressed: var(--grey-12);
+    --colorNeutralBackground2: var(--grey-12);
+    --colorNeutralBackground3: var(--grey-8);
+    --colorNeutralBackground4: var(--grey-4);
+    --colorNeutralBackground5: var(--black);
+    --colorNeutralBackground6: var(--grey-20);
+    --colorNeutralBackgroundDisabled: var(--grey-8);
+    --colorNeutralBackgroundInverted: var(--white);
+    --colorNeutralStencil1: var(--grey-34);
+    --colorNeutralStencil2: var(--grey-20);
+    --colorSubtleBackgroundHover: var(--grey-22);
+    --colorSubtleBackgroundPressed: var(--grey-18);
+    --colorBackgroundOverlay: rgb(0 0 0 / 0.5);
+
+    --colorNeutralStroke1: var(--grey-40);
+    --colorNeutralStroke1Hover: var(--grey-46);
+    --colorNeutralStroke1Pressed: var(--grey-42);
+    --colorNeutralStroke2: var(--grey-32);
+    --colorNeutralStroke3: var(--grey-24);
+    --colorNeutralStrokeAccessible: var(--grey-68);
+    --colorNeutralStrokeDisabled: var(--grey-26);
+    --colorNeutralStrokeOnBrand: var(--grey-16);
+    --colorStrokeFocus2: var(--white);
+
+    --colorStatusDangerBackground1: var(--red-shade-40);
+    --colorStatusDangerBackground3: var(--red-shade-10);
+    --colorStatusDangerForeground1: var(--red-tint-30);
+    --colorStatusDangerBorder1: var(--red-shade-10);
+    --colorStatusSuccessBackground1: var(--green-shade-40);
+    --colorStatusSuccessBackground3: var(--green-primary);
+    --colorStatusSuccessForeground1: var(--green-tint-30);
+    --colorStatusSuccessBorder1: var(--green-primary);
+    --colorStatusWarningBackground1: var(--orange-shade-40);
+    --colorStatusWarningBackground3: var(--orange-primary);
+    --colorStatusWarningForeground1: var(--orange-tint-30);
+    --colorStatusWarningBorder1: var(--orange-primary);
+
+    --colorPaletteCranberryBackground2: var(--palette-cranberry-shade);
+    --colorPaletteCranberryForeground2: var(--palette-cranberry-tint);
+    --colorPaletteMarigoldBackground2: var(--palette-marigold-shade);
+    --colorPaletteMarigoldForeground2: var(--palette-marigold-tint);
+    --colorPaletteMarigoldBorderActive: #f2c661;
+    --colorPaletteTealBackground2: var(--palette-teal-shade);
+    --colorPaletteTealForeground2: var(--palette-teal-tint);
+    --colorPaletteLavenderBackground2: var(--palette-lavender-shade);
+    --colorPaletteLavenderForeground2: var(--palette-lavender-tint);
+    --colorPaletteForestBackground2: var(--palette-forest-shade);
+    --colorPaletteForestForeground2: var(--palette-forest-tint);
+    --colorPaletteSteelBackground2: var(--palette-steel-shade);
+    --colorPaletteSteelForeground2: var(--palette-steel-tint);
+
+    --colorGlassBackground: rgb(41 41 41 / 0.82);
+    --colorGlassBackgroundHover: rgb(61 61 61 / 0.88);
+    --colorGlassBackgroundPressed: rgb(31 31 31 / 0.88);
+    --colorGlassBackgroundSolid: var(--grey-16);
+    --colorGlassEdge: rgb(255 255 255 / 0.14);
+    --colorGlassStroke: rgb(0 0 0 / 0.32);
+    --colorGlassHover: rgb(255 255 255 / 0.07);
+    --colorGlassPressed: rgb(0 0 0 / 0.12);
+    --colorGlassSelected: rgb(255 255 255 / 0.1);
+    --colorGlassField: rgb(255 255 255 / 0.08);
+
+    --shadow2: 0 0 2px rgb(0 0 0 / 0.24), 0 1px 2px rgb(0 0 0 / 0.28);
+    --shadow4: 0 0 2px rgb(0 0 0 / 0.24), 0 2px 4px rgb(0 0 0 / 0.28);
+    --shadow8: 0 0 2px rgb(0 0 0 / 0.24), 0 4px 8px rgb(0 0 0 / 0.28);
+    --shadow16: 0 0 2px rgb(0 0 0 / 0.24), 0 8px 16px rgb(0 0 0 / 0.28);
+    --shadow28: 0 0 8px rgb(0 0 0 / 0.24), 0 14px 28px rgb(0 0 0 / 0.28);
+    --shadow64: 0 0 8px rgb(0 0 0 / 0.24), 0 32px 64px rgb(0 0 0 / 0.28);
+
+    /* Gradient dark: các stop sáng hơn để giữ tương phản trên nền tối */
+    --colorGradientSakura1: #f08cb4;
+    --colorGradientSakura2: #f7a8c4;
+    --colorGradientSakura3: #c493ee;
+    --colorGradientDusk1: #b39dff;
+    --colorGradientDusk2: #c493ee;
+    --colorGradientDusk3: #f08cb4;
+    --colorGradientSunset1: #c493ee;
+    --colorGradientSunset2: #f08cb4;
+    --colorGradientSunset3: #f7b08f;
+    --colorGradientAurora1: #62abf5;
+    --colorGradientAurora2: #4fd1c0;
+    --colorGradientAurora3: #a395ff;
+    --gradientHeroGlow: radial-gradient(45% 60% at 18% 100%, rgb(194 52 122 / 0.24) 0%, transparent 70%),
+      radial-gradient(45% 60% at 85% 100%, rgb(106 90 224 / 0.22) 0%, transparent 70%),
+      radial-gradient(40% 50% at 78% 18%, rgb(250 101 168 / 0.12) 0%, transparent 70%);
+
+    color-scheme: dark;
+  }
+
+  /* ===================== ALIAS: BRAND (tính lại trên mọi phần tử có data-brand) =====================
+     Bậc ramp dùng cho từng alias (light / dark):
+     Foreground1 80/100 · Foreground2 70/120 · Link 70/100 · Background 80/70 · Hover 70/80 · Pressed 40/40
+     Background2 160/20 · Background2Hover 150/30 · Background2Pressed 130/10 · CompoundStroke 80/100 · Stroke2 140/50 */
+  :root,
+  [data-theme="light"],
+  [data-brand] {
+    --colorBrandForeground1: var(--brand-80);
+    --colorBrandForeground2: var(--brand-70);
+    --colorBrandForeground2Hover: var(--brand-60);
+    --colorBrandForegroundLink: var(--brand-70);
+    --colorBrandForegroundLinkHover: var(--brand-60);
+    --colorBrandBackground: var(--brand-80);
+    --colorBrandBackgroundHover: var(--brand-70);
+    --colorBrandBackgroundPressed: var(--brand-40);
+    --colorBrandBackground2: var(--brand-160);
+    --colorBrandBackground2Hover: var(--brand-150);
+    --colorBrandBackground2Pressed: var(--brand-130);
+    --colorCompoundBrandStroke: var(--brand-80);
+    --colorBrandStroke2: var(--brand-140);
+    --colorGlassBrandForeground: var(--brand-60);
+    --colorGlassBrandStroke: var(--brand-80);
+    --colorGlassTinted: color-mix(in srgb, var(--brand-70) 90%, transparent);
+    --colorGlassTintedHover: color-mix(in srgb, var(--brand-60) 92%, transparent);
+    --colorGlassTintedPressed: color-mix(in srgb, var(--brand-40) 92%, transparent);
+    --gradientBrand: linear-gradient(110deg, var(--brand-50), var(--brand-80), var(--brand-90));
+  }
+
+  [data-theme="dark"],
+  [data-theme="dark"] [data-brand],
+  [data-brand][data-theme="dark"] {
+    --colorBrandForeground1: var(--brand-100);
+    --colorBrandForeground2: var(--brand-120);
+    --colorBrandForeground2Hover: var(--brand-130);
+    --colorBrandForegroundLink: var(--brand-100);
+    --colorBrandForegroundLinkHover: var(--brand-110);
+    --colorBrandBackground: var(--brand-70);
+    --colorBrandBackgroundHover: var(--brand-80);
+    --colorBrandBackgroundPressed: var(--brand-40);
+    --colorBrandBackground2: var(--brand-20);
+    --colorBrandBackground2Hover: var(--brand-30);
+    --colorBrandBackground2Pressed: var(--brand-10);
+    --colorCompoundBrandStroke: var(--brand-100);
+    --colorBrandStroke2: var(--brand-50);
+    --colorGlassBrandForeground: var(--brand-140);
+    --colorGlassBrandStroke: var(--brand-120);
+    --colorGlassTinted: color-mix(in srgb, var(--brand-70) 90%, transparent);
+    --colorGlassTintedHover: color-mix(in srgb, var(--brand-80) 92%, transparent);
+    --colorGlassTintedPressed: color-mix(in srgb, var(--brand-40) 92%, transparent);
+    --gradientBrand: linear-gradient(110deg, var(--brand-90), var(--brand-110), var(--brand-130));
+  }
+
+  /* data-theme="light" + data-brand trên cùng phần tử, nằm trong vùng dark */
+  [data-brand][data-theme="light"] {
+    --colorBrandForeground1: var(--brand-80);
+    --colorBrandForeground2: var(--brand-70);
+    --colorBrandForeground2Hover: var(--brand-60);
+    --colorBrandForegroundLink: var(--brand-70);
+    --colorBrandForegroundLinkHover: var(--brand-60);
+    --colorBrandBackground: var(--brand-80);
+    --colorBrandBackgroundHover: var(--brand-70);
+    --colorBrandBackgroundPressed: var(--brand-40);
+    --colorBrandBackground2: var(--brand-160);
+    --colorBrandBackground2Hover: var(--brand-150);
+    --colorBrandBackground2Pressed: var(--brand-130);
+    --colorCompoundBrandStroke: var(--brand-80);
+    --colorBrandStroke2: var(--brand-140);
+    --colorGlassBrandForeground: var(--brand-60);
+    --colorGlassBrandStroke: var(--brand-80);
+    --colorGlassTinted: color-mix(in srgb, var(--brand-70) 90%, transparent);
+    --colorGlassTintedHover: color-mix(in srgb, var(--brand-60) 92%, transparent);
+    --colorGlassTintedPressed: color-mix(in srgb, var(--brand-40) 92%, transparent);
+    --gradientBrand: linear-gradient(110deg, var(--brand-50), var(--brand-80), var(--brand-90));
+  }
+
+  /* ===================== ALIAS: HIGH CONTRAST (tương đương teamsHighContrastTheme) =====================
+     Nền đen, chữ trắng, nhấn cyan, link vàng, disabled xanh lá. Không dùng bóng đổ — bề mặt nổi được
+     tách bằng viền trắng 1px (shadow* = viền). Gradient quy về trắng. */
+  [data-theme="high-contrast"] {
+    --colorNeutralForeground1: #ffffff;
+    --colorNeutralForeground2: #ffffff;
+    --colorNeutralForeground3: #ffffff;
+    --colorNeutralForeground4: #ffffff;
+    --colorNeutralForegroundDisabled: #3ff23f;
+    --colorNeutralForegroundOnBrand: #000000;
+    --colorNeutralForegroundInverted: #000000;
+    --colorNeutralForeground1Static: #000000;
+
+    --colorShellBackground: #000000;
+    --colorShellNavBackground: #000000;
+
+    --colorNeutralBackground1: #000000;
+    --colorNeutralBackground1Hover: #1a1a1a;
+    --colorNeutralBackground1Pressed: #262626;
+    --colorNeutralBackground2: #000000;
+    --colorNeutralBackground3: #000000;
+    --colorNeutralBackground4: #000000;
+    --colorNeutralBackground5: #000000;
+    --colorNeutralBackground6: #000000;
+    --colorNeutralBackgroundDisabled: #000000;
+    --colorNeutralBackgroundInverted: #ffffff;
+    --colorNeutralStencil1: #ffffff;
+    --colorNeutralStencil2: #000000;
+
+    /* Glass ở tương phản cao: nền đặc, viền trắng, không blur. */
+    --glassFilter: none;
+    --glassLensFilter: none;
+    --glassEdgeFilter: none;
+    --colorGlassBackground: #000000;
+    --colorGlassBackgroundHover: #1a1a1a;
+    --colorGlassBackgroundPressed: #262626;
+    --colorGlassBackgroundSolid: #000000;
+    --colorGlassEdge: transparent;
+    --colorGlassStroke: #ffffff;
+    --colorGlassHover: #1a1a1a;
+    --colorGlassPressed: #262626;
+    --colorGlassSelected: #262626;
+    --colorGlassField: #000000;
+    --colorGlassClearBackground: #000000;
+    --colorGlassClearBackgroundHover: #1a1a1a;
+    --colorGlassClearBackgroundPressed: #262626;
+    --colorGlassClearBackgroundSolid: #000000;
+    --colorGlassClearEdge: transparent;
+    --colorGlassClearStroke: #ffffff;
+    --colorGlassClearHover: #1a1a1a;
+    --colorGlassClearPressed: #262626;
+    --colorGlassClearSelected: #262626;
+    --colorSubtleBackgroundHover: #1a1a1a;
+    --colorSubtleBackgroundPressed: #262626;
+    --colorBackgroundOverlay: rgb(0 0 0 / 0.8);
+
+    --colorNeutralStroke1: #ffffff;
+    --colorNeutralStroke1Hover: #1aebff;
+    --colorNeutralStroke1Pressed: #1aebff;
+    --colorNeutralStroke2: #ffffff;
+    --colorNeutralStroke3: #ffffff;
+    --colorNeutralStrokeAccessible: #ffffff;
+    --colorNeutralStrokeDisabled: #3ff23f;
+    --colorNeutralStrokeOnBrand: #000000;
+    --colorStrokeFocus2: #ffffff;
+
+    --colorStatusDangerBackground1: #000000;
+    --colorStatusDangerBackground3: #ff6b6b;
+    --colorStatusDangerForeground1: #ff8a8a;
+    --colorStatusDangerBorder1: #ff8a8a;
+    --colorStatusSuccessBackground1: #000000;
+    --colorStatusSuccessBackground3: #3ff23f;
+    --colorStatusSuccessForeground1: #3ff23f;
+    --colorStatusSuccessBorder1: #3ff23f;
+    --colorStatusWarningBackground1: #000000;
+    --colorStatusWarningBackground3: #ffff00;
+    --colorStatusWarningForeground1: #ffff00;
+    --colorStatusWarningBorder1: #ffff00;
+
+    --colorPaletteCranberryBackground2: #000000;
+    --colorPaletteCranberryForeground2: #ffffff;
+    --colorPaletteMarigoldBackground2: #000000;
+    --colorPaletteMarigoldForeground2: #ffffff;
+    --colorPaletteMarigoldBorderActive: #ffff00;
+    --colorPaletteTealBackground2: #000000;
+    --colorPaletteTealForeground2: #ffffff;
+    --colorPaletteLavenderBackground2: #000000;
+    --colorPaletteLavenderForeground2: #ffffff;
+    --colorPaletteForestBackground2: #000000;
+    --colorPaletteForestForeground2: #ffffff;
+    --colorPaletteSteelBackground2: #000000;
+    --colorPaletteSteelForeground2: #ffffff;
+
+    --shadow2: 0 0 0 1px #ffffff;
+    --shadow4: 0 0 0 1px #ffffff;
+    --shadow8: 0 0 0 1px #ffffff;
+    --shadow16: 0 0 0 1px #ffffff;
+    --shadow28: 0 0 0 1px #ffffff;
+    --shadow64: 0 0 0 2px #ffffff;
+
+    --colorGradientSakura1: #ffffff;
+    --colorGradientSakura2: #ffffff;
+    --colorGradientSakura3: #ffffff;
+    --colorGradientDusk1: #ffffff;
+    --colorGradientDusk2: #ffffff;
+    --colorGradientDusk3: #ffffff;
+    --colorGradientSunset1: #ffffff;
+    --colorGradientSunset2: #ffffff;
+    --colorGradientSunset3: #ffffff;
+    --colorGradientAurora1: #ffffff;
+    --colorGradientAurora2: #ffffff;
+    --colorGradientAurora3: #ffffff;
+    --gradientHeroGlow: none;
+
+    color-scheme: dark;
+  }
+
+  /* Brand ở chế độ tương phản cao luôn là cyan, bất kể data-brand.
+     :not([data-theme]) — phần tử tự đặt data-theme="light|dark" + data-brand (theme lồng trong trang HC) giữ ramp của
+     theme đó; nếu không, khối này (đứng sau) thắng [data-brand][data-theme="light"] → nền cyan + chữ trắng của light. */
+  [data-theme="high-contrast"],
+  [data-theme="high-contrast"] [data-brand]:not([data-theme]),
+  [data-brand][data-theme="high-contrast"] {
+    --colorBrandForeground1: #1aebff;
+    --colorBrandForeground2: #1aebff;
+    --colorBrandForeground2Hover: #6ff1ff;
+    --colorBrandForegroundLink: #ffff00;
+    --colorBrandForegroundLinkHover: #ffff00;
+    --colorBrandBackground: #1aebff;
+    --colorBrandBackgroundHover: #6ff1ff;
+    --colorBrandBackgroundPressed: #00c2d6;
+    --colorBrandBackground2: #000000;
+    --colorBrandBackground2Hover: #002a30;
+    --colorBrandBackground2Pressed: #004650;
+    --colorCompoundBrandStroke: #1aebff;
+    --colorBrandStroke2: #1aebff;
+    --colorGlassBrandForeground: #1aebff;
+    --colorGlassBrandStroke: #1aebff;
+    --colorGlassTinted: #1aebff;
+    --colorGlassTintedHover: #6ff1ff;
+    --colorGlassTintedPressed: #00c2d6;
+    --gradientBrand: linear-gradient(110deg, #ffffff, #ffffff);
+  }
+}
+
+/**
+ * Brand ramps besides Sakura (#354): `data-brand="web"` (Fluent 2 Communication Blue) and `data-brand="teams"`.
+ * The brand aliases in tokens.css read whichever --brand-* ramp the nearest data-brand defines.
+ * Included by theme.css, styles.css and tokens.css; with theme-core.css add `@import "yugen-ui/tokens/brands.css";`
+ * (`yugen css` does it when the app sets brand="web" or brand="teams").
+ */
+
+@layer theme {
+  /* Fluent 2 Communication Blue — brand gốc của Fluent */
+  [data-brand="web"] {
+    --brand-10: #061724;
+    --brand-20: #082338;
+    --brand-30: #0a2e4a;
+    --brand-40: #0c3b5e;
+    --brand-50: #0e4775;
+    --brand-60: #0f548c;
+    --brand-70: #115ea3;
+    --brand-80: #0f6cbd;
+    --brand-90: #2886de;
+    --brand-100: #479ef5;
+    --brand-110: #62abf5;
+    --brand-120: #77b7f7;
+    --brand-130: #96c6fa;
+    --brand-140: #b4d6fa;
+    --brand-150: #cfe4fa;
+    --brand-160: #ebf3fc;
+  }
+
+  [data-brand="teams"] {
+    --brand-10: #121326;
+    --brand-20: #1c1e3b;
+    --brand-30: #25284e;
+    --brand-40: #303464;
+    --brand-50: #3a3e7c;
+    --brand-60: #464a94;
+    --brand-70: #4f53ac;
+    --brand-80: #5b5fc7;
+    --brand-90: #7177e9;
+    --brand-100: #878ffe;
+    --brand-110: #949efe;
+    --brand-120: #a2abfe;
+    --brand-130: #b4bdff;
+    --brand-140: #c8d0ff;
+    --brand-150: #dbe0fd;
+    --brand-160: #eff1fd;
+  }
+}
+
+/**
+ * Token cho biểu đồ (Chart) — xem src/components/ui/Chart và trang docs "Trực quan hoá dữ liệu".
+ * Light trong `:root, [data-theme="light"]`, dark trong `[data-theme="dark"]`, tương phản cao trong
+ * `[data-theme="high-contrast"]` (cùng mẫu selector với tokens.css).
+ *
+ * Bảng màu phân loại Yugen (thứ tự CỐ ĐỊNH, không xoay vòng — thứ tự chính là cơ chế an toàn cho mù màu):
+ *   1 Sakura 桜 · 2 Ai 藍 (chàm) · 3 Kohaku 琥珀 (hổ phách) · 4 Fuji 藤 (tử đằng)
+ *   5 Matcha 抹茶 (xanh ngọc) · 6 Kaki 柿 (hồng giòn) · 7 Sora 空 (xanh trời) · 8 Koke 苔 (rêu)
+ * Đã kiểm bằng validate_palette.js (OKLab ×100, Machado 2009, cặp kề nhau):
+ *   light trên #ffffff — CVD tệ nhất 12.9 (Kaki↔Matcha, deutan) · mắt thường tệ nhất 19.8 · cả 8 ≥ 3:1
+ *   dark  trên #292929 — CVD tệ nhất 12.8 (Kaki↔Matcha, protan) · mắt thường tệ nhất 19.0 · cả 8 ≥ 3:1
+ *   Dạng "mọi cặp" (scatter, bản đồ, small multiples): chỉ 3 màu đầu đạt (CVD 14.4 light / 13.8 dark).
+ * Dải tuần tự (Sequential1 = nhỏ … 7 = lớn) là một sắc Sakura; dạng thứ bậc (ordinal) chỉ dùng bậc 3–7.
+ * Phân kỳ: Sakura (âm) ↔ Ai (dương), điểm giữa xám trung tính.
+ *
+ * Cascade layer `theme` like tokens.css (#354). With theme-core.css, yugen-ui/sources/Chart.css imports this file.
+ */
+
+@theme {
+  /* Animation vào cảnh của biểu đồ — luôn đi kèm motion-reduce:animate-none trong component. */
+  --animate-chart-grow: chart-grow var(--durationSlower) var(--curveDecelerateMid) both;
+  --animate-chart-grow-x: chart-grow-x var(--durationSlower) var(--curveDecelerateMid) both;
+  --animate-chart-draw: chart-draw var(--durationUltraSlow) var(--curveDecelerateMid) both;
+
+  @keyframes chart-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes chart-grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes chart-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+@layer theme {
+  /* ===================== LIGHT ===================== */
+  :root,
+  [data-theme="light"] {
+    /* Phân loại — nhận diện chuỗi */
+    --colorChartCategorical1: #c2347a; /* Sakura  (= brand80) */
+    --colorChartCategorical2: #2f6fd0; /* Ai      chàm */
+    --colorChartCategorical3: #b78300; /* Kohaku  hổ phách */
+    --colorChartCategorical4: #7a5ad6; /* Fuji    tử đằng */
+    --colorChartCategorical5: #0e9f8a; /* Matcha  xanh ngọc */
+    --colorChartCategorical6: #d65a22; /* Kaki    hồng giòn */
+    --colorChartCategorical7: #0a8fb8; /* Sora    xanh trời */
+    --colorChartCategorical8: #4e8a1e; /* Koke    rêu */
+
+    /* Tuần tự — độ lớn (một sắc, nhạt → đậm) */
+    --colorChartSequential1: #fed6e4;
+    --colorChartSequential2: #ffa7c9;
+    --colorChartSequential3: #fb7cb2;
+    --colorChartSequential4: #e24a92;
+    --colorChartSequential5: #c2347a;
+    --colorChartSequential6: #912d5c;
+    --colorChartSequential7: #61213f;
+
+    /* Phân kỳ — hai phía của mốc 0 */
+    --colorChartDivergingNeg: #c2347a;
+    --colorChartDivergingMid: #d1d1d1;
+    --colorChartDivergingPos: #2f6fd0;
+
+    /* "Khác" & làm nền (emphasis, sparkline ngữ cảnh) */
+    --colorChartOther: #949494;
+
+    /* Khung & mực */
+    --colorChartSurface: var(--colorNeutralBackground1);
+    --colorChartGrid: var(--colorNeutralStroke2);
+    --colorChartAxis: var(--colorNeutralStroke1);
+    --colorChartCrosshair: var(--colorNeutralStrokeAccessible);
+    --colorChartLabel: var(--colorNeutralForeground3);
+    --colorChartLabelStrong: var(--colorNeutralForeground1);
+    --chartAreaOpacity: 0.1;
+    --chartDimOpacity: 0.5;
+  }
+
+  /* ===================== DARK — cùng 8 sắc, bậc riêng cho nền tối (không tự đảo) ===================== */
+  [data-theme="dark"] {
+    --colorChartCategorical1: #e24a92; /* Sakura  (= brand90) */
+    --colorChartCategorical2: #4a8eeb;
+    --colorChartCategorical3: #c08400;
+    --colorChartCategorical4: #9079e6;
+    --colorChartCategorical5: #14a08a;
+    --colorChartCategorical6: #e0662e;
+    --colorChartCategorical7: #22a4c6;
+    --colorChartCategorical8: #5fa032;
+
+    /* Neo đảo chiều: giá trị nhỏ chìm về nền tối, giá trị lớn sáng lên */
+    --colorChartSequential1: #61213f;
+    --colorChartSequential2: #912d5c;
+    --colorChartSequential3: #c2347a;
+    --colorChartSequential4: #e24a92;
+    --colorChartSequential5: #fb7cb2;
+    --colorChartSequential6: #ffa7c9;
+    --colorChartSequential7: #fed6e4;
+
+    --colorChartDivergingNeg: #e24a92;
+    --colorChartDivergingMid: #5c5c5c;
+    --colorChartDivergingPos: #4a8eeb;
+
+    --colorChartOther: #7a7a7a;
+
+    --colorChartSurface: var(--colorNeutralBackground1);
+    --colorChartGrid: var(--colorNeutralStroke3);
+    --colorChartAxis: var(--colorNeutralStroke2);
+    --colorChartCrosshair: var(--colorNeutralStrokeAccessible);
+    --colorChartLabel: var(--colorNeutralForeground3);
+    --colorChartLabelStrong: var(--colorNeutralForeground1);
+    --chartAreaOpacity: 0.14;
+    --chartDimOpacity: 0.5;
+  }
+
+  /* ===================== HIGH CONTRAST — mark trắng; nhận diện bằng hoa văn 45°/135° và nét đứt ===================== */
+  [data-theme="high-contrast"] {
+    --colorChartCategorical1: #ffffff;
+    --colorChartCategorical2: #ffffff;
+    --colorChartCategorical3: #ffffff;
+    --colorChartCategorical4: #ffffff;
+    --colorChartCategorical5: #ffffff;
+    --colorChartCategorical6: #ffffff;
+    --colorChartCategorical7: #ffffff;
+    --colorChartCategorical8: #ffffff;
+
+    --colorChartSequential1: #3d3d3d;
+    --colorChartSequential2: #5c5c5c;
+    --colorChartSequential3: #7a7a7a;
+    --colorChartSequential4: #999999;
+    --colorChartSequential5: #b8b8b8;
+    --colorChartSequential6: #d6d6d6;
+    --colorChartSequential7: #ffffff;
+
+    --colorChartDivergingNeg: #ffffff;
+    --colorChartDivergingMid: #808080;
+    --colorChartDivergingPos: #ffffff;
+
+    --colorChartOther: #ffffff;
+
+    --colorChartSurface: #000000;
+    --colorChartGrid: #6b6b6b;
+    --colorChartAxis: #ffffff;
+    --colorChartCrosshair: #1aebff;
+    --colorChartLabel: #ffffff;
+    --colorChartLabelStrong: #ffffff;
+    --chartAreaOpacity: 0.2;
+    --chartDimOpacity: 1;
+  }
+}
+
+/* Tài liệu Markdown không sinh class: sửa README / CHANGELOG không đổi CSS của docs (CI và Docs bỏ qua các file đó). */
+/* Tin của trang Có gì mới (#261): chữ thường, không có class. */
+
+/* Tắt palette/scale mặc định của Tailwind để không ai dùng được bg-blue-500, rounded-lg, shadow-md...
+   Chỉ còn lại các utility map từ token Fluent bên dưới. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --text-*: initial;
+  --ease-*: initial;
+}
+
+/* Cầu nối Alias token (tên Fluent) -> utility Tailwind (tên ngắn). Bảng tra: Design.md §3. */
+@theme inline {
+  --font-sans: var(--fontFamilyBase);
+  --font-display: var(--fontFamilyDisplay);
+  --font-mono: var(--fontFamilyMonospace);
+
+  /* foreground */
+  --color-foreground-1: var(--colorNeutralForeground1);
+  --color-foreground-2: var(--colorNeutralForeground2);
+  --color-foreground-3: var(--colorNeutralForeground3);
+  --color-foreground-4: var(--colorNeutralForeground4);
+  --color-foreground-disabled: var(--colorNeutralForegroundDisabled);
+  --color-foreground-on-brand: var(--colorNeutralForegroundOnBrand);
+  --color-foreground-inverted: var(--colorNeutralForegroundInverted);
+  --color-foreground-1-static: var(--colorNeutralForeground1Static);
+  --color-brand-foreground-1: var(--colorBrandForeground1);
+  --color-brand-foreground-2: var(--colorBrandForeground2);
+  --color-brand-foreground-2-hover: var(--colorBrandForeground2Hover);
+  --color-link: var(--colorBrandForegroundLink);
+  --color-link-hover: var(--colorBrandForegroundLinkHover);
+
+  /* app shell (nền trang & thanh điều hướng) */
+  --color-shell: var(--colorShellBackground);
+  --color-shell-nav: var(--colorShellNavBackground);
+
+  /* background */
+  --color-background-1: var(--colorNeutralBackground1);
+  --color-background-1-hover: var(--colorNeutralBackground1Hover);
+  --color-background-1-pressed: var(--colorNeutralBackground1Pressed);
+  --color-background-2: var(--colorNeutralBackground2);
+  --color-background-3: var(--colorNeutralBackground3);
+  --color-background-4: var(--colorNeutralBackground4);
+  --color-background-5: var(--colorNeutralBackground5);
+  --color-background-6: var(--colorNeutralBackground6);
+  --color-background-disabled: var(--colorNeutralBackgroundDisabled);
+  --color-background-inverted: var(--colorNeutralBackgroundInverted);
+  --color-stencil-1: var(--colorNeutralStencil1);
+  --color-stencil-2: var(--colorNeutralStencil2);
+  --color-subtle-hover: var(--colorSubtleBackgroundHover);
+  --color-subtle-pressed: var(--colorSubtleBackgroundPressed);
+  --color-overlay: var(--colorBackgroundOverlay);
+  --color-brand-background: var(--colorBrandBackground);
+  --color-brand-background-hover: var(--colorBrandBackgroundHover);
+  --color-brand-background-pressed: var(--colorBrandBackgroundPressed);
+  --color-brand-background-2: var(--colorBrandBackground2);
+  --color-brand-background-2-hover: var(--colorBrandBackground2Hover);
+  --color-brand-background-2-pressed: var(--colorBrandBackground2Pressed);
+
+  /* stroke */
+  --color-stroke-1: var(--colorNeutralStroke1);
+  --color-stroke-1-hover: var(--colorNeutralStroke1Hover);
+  --color-stroke-1-pressed: var(--colorNeutralStroke1Pressed);
+  --color-stroke-2: var(--colorNeutralStroke2);
+  --color-stroke-3: var(--colorNeutralStroke3);
+  --color-stroke-accessible: var(--colorNeutralStrokeAccessible);
+  --color-stroke-disabled: var(--colorNeutralStrokeDisabled);
+  --color-stroke-focus: var(--colorStrokeFocus2);
+  --color-stroke-on-brand: var(--colorNeutralStrokeOnBrand);
+  --color-brand-stroke: var(--colorCompoundBrandStroke);
+  --color-brand-stroke-2: var(--colorBrandStroke2);
+
+  /* status */
+  --color-danger-background-1: var(--colorStatusDangerBackground1);
+  --color-danger-background-3: var(--colorStatusDangerBackground3);
+  --color-danger-foreground-1: var(--colorStatusDangerForeground1);
+  --color-danger-border-1: var(--colorStatusDangerBorder1);
+  --color-success-background-1: var(--colorStatusSuccessBackground1);
+  --color-success-background-3: var(--colorStatusSuccessBackground3);
+  --color-success-foreground-1: var(--colorStatusSuccessForeground1);
+  --color-success-border-1: var(--colorStatusSuccessBorder1);
+  --color-warning-background-1: var(--colorStatusWarningBackground1);
+  --color-warning-background-3: var(--colorStatusWarningBackground3);
+  --color-warning-foreground-1: var(--colorStatusWarningForeground1);
+  --color-warning-border-1: var(--colorStatusWarningBorder1);
+
+  /* palette (Avatar colorful) */
+  --color-cranberry-bg: var(--colorPaletteCranberryBackground2);
+  --color-cranberry-fg: var(--colorPaletteCranberryForeground2);
+  --color-marigold-bg: var(--colorPaletteMarigoldBackground2);
+  --color-marigold-fg: var(--colorPaletteMarigoldForeground2);
+  --color-marigold-active: var(--colorPaletteMarigoldBorderActive);
+  --color-teal-bg: var(--colorPaletteTealBackground2);
+  --color-teal-fg: var(--colorPaletteTealForeground2);
+  --color-lavender-bg: var(--colorPaletteLavenderBackground2);
+  --color-lavender-fg: var(--colorPaletteLavenderForeground2);
+  --color-forest-bg: var(--colorPaletteForestBackground2);
+  --color-forest-fg: var(--colorPaletteForestForeground2);
+  --color-steel-bg: var(--colorPaletteSteelBackground2);
+  --color-steel-fg: var(--colorPaletteSteelForeground2);
+
+  /* spacing — alias VIẾT HOA theo tên token Fluent (p-XL = p-5). Deprecated từ 0.10 (#42): dùng thang số của
+     Tailwind (p-0.5 … p-8, cùng giá trị ở cỡ chữ gốc 16px); `npm run lint:classes -- --fix` tự đổi. Bỏ ở 1.0. */
+  --spacing-XXS: var(--spacingXXS);
+  --spacing-XS: var(--spacingXS);
+  --spacing-SNudge: var(--spacingSNudge);
+  --spacing-S: var(--spacingS);
+  --spacing-MNudge: var(--spacingMNudge);
+  --spacing-M: var(--spacingM);
+  --spacing-L: var(--spacingL);
+  --spacing-XL: var(--spacingXL);
+  --spacing-XXL: var(--spacingXXL);
+  --spacing-XXXL: var(--spacingXXXL);
+
+  /* radius */
+  --radius-none: var(--borderRadiusNone);
+  --radius-small: var(--borderRadiusSmall);
+  --radius-medium: var(--borderRadiusMedium);
+  --radius-large: var(--borderRadiusLarge);
+  --radius-xlarge: var(--borderRadiusXLarge);
+  --radius-2xlarge: var(--borderRadius2XLarge);
+  --radius-3xlarge: var(--borderRadius3XLarge);
+  --radius-4xlarge: var(--borderRadius4XLarge);
+  --radius-circular: var(--borderRadiusCircular);
+
+  /* type ramp (Fluent typographyStyles) */
+  --text-caption2: var(--fontSizeBase100);
+  --text-caption2--line-height: var(--lineHeightBase100);
+  --text-caption1: var(--fontSizeBase200);
+  --text-caption1--line-height: var(--lineHeightBase200);
+  --text-body1: var(--fontSizeBase300);
+  --text-body1--line-height: var(--lineHeightBase300);
+  --text-body2: var(--fontSizeBase400);
+  --text-body2--line-height: var(--lineHeightBase400);
+  --text-subtitle2: var(--fontSizeBase400);
+  --text-subtitle2--line-height: var(--lineHeightBase400);
+  --text-subtitle1: var(--fontSizeBase500);
+  --text-subtitle1--line-height: var(--lineHeightBase500);
+  --text-title3: var(--fontSizeBase600);
+  --text-title3--line-height: var(--lineHeightBase600);
+  --text-title2: var(--fontSizeHero700);
+  --text-title2--line-height: var(--lineHeightHero700);
+  --text-title1: var(--fontSizeHero800);
+  --text-title1--line-height: var(--lineHeightHero800);
+  --text-large-title: var(--fontSizeHero900);
+  --text-large-title--line-height: var(--lineHeightHero900);
+  --text-display: var(--fontSizeHero1000);
+  --text-display--line-height: var(--lineHeightHero1000);
+
+  /* elevation */
+  --shadow-2: var(--shadow2);
+  --shadow-4: var(--shadow4);
+  --shadow-8: var(--shadow8);
+  --shadow-16: var(--shadow16);
+  --shadow-28: var(--shadow28);
+  --shadow-64: var(--shadow64);
+
+  /* easing */
+  --ease-accelerate-max: var(--curveAccelerateMax);
+  --ease-accelerate-mid: var(--curveAccelerateMid);
+  --ease-decelerate-max: var(--curveDecelerateMax);
+  --ease-decelerate-mid: var(--curveDecelerateMid);
+  --ease-easy-ease: var(--curveEasyEase);
+  --ease-easy-ease-max: var(--curveEasyEaseMax);
+  --ease-linear: var(--curveLinear);
+
+  --animate-fade-in: fade-in var(--durationNormal) var(--curveDecelerateMid);
+  --animate-fade-out: fade-out var(--durationFast) var(--curveAccelerateMid);
+  --animate-surface-in: surface-in var(--durationGentle) var(--curveDecelerateMid);
+  --animate-surface-out: fade-out var(--durationFast) var(--curveAccelerateMid);
+  /* Glass (Yugen Labs): bề mặt mọc ra từ nút mở nó — --morph-from do morphFromTrigger đặt (_internal/morph.ts). */
+  --animate-morph-in: morph-in var(--durationSlow) var(--curveDecelerateMax);
+  --animate-morph-out: morph-out var(--durationNormal) var(--curveAccelerateMid);
+  --animate-shimmer: shimmer 1.8s linear infinite;
+  --animate-indeterminate: indeterminate 3s linear infinite;
+  /* Bản chạy bằng transform (compositor, không vẽ lại / layout mỗi frame) — Skeleton và ProgressBar dùng hai bản này. */
+  --animate-sweep: sweep 1.8s linear infinite;
+  --animate-indeterminate-slide: indeterminate-slide 3s linear infinite;
+  --animate-slide-in-end: slide-in-end var(--durationGentle) var(--curveDecelerateMid);
+  --animate-slide-in-start: slide-in-start var(--durationGentle) var(--curveDecelerateMid);
+  --animate-slide-in-bottom: slide-in-bottom var(--durationGentle) var(--curveDecelerateMid);
+  --animate-slide-out-end: slide-out-end var(--durationFast) var(--curveAccelerateMid);
+  --animate-slide-out-start: slide-out-start var(--durationFast) var(--curveAccelerateMid);
+  --animate-slide-out-bottom: slide-out-bottom var(--durationFast) var(--curveAccelerateMid);
+  /* WavyUnderline (Decorative) */
+  --animate-wave-flow: wave-flow 5s linear infinite;
+}
+
+/* Trong @theme, Tailwind chỉ xuất keyframe có utility animate-* dùng (#353): component dùng token, không animate-[tên_…]. */
+@theme {
+  @keyframes shimmer {
+    from {
+      background-position: 300% 0;
+    }
+    to {
+      background-position: -300% 0;
+    }
+  }
+  @keyframes indeterminate {
+    from {
+      left: -33%;
+    }
+    to {
+      left: 100%;
+    }
+  }
+  /* Dải sáng (phần tử phủ rộng bằng khung) chạy từ ngoài mép đầu sang ngoài mép cuối. */
+  @keyframes sweep {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  /* Thanh rộng 1/3 khung, đặt ở left: 0: từ ngoài mép trái (-100% chính nó) tới ngoài mép phải (300%). */
+  @keyframes indeterminate-slide {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
+  /* --yugen-dir = 1 (LTR) | -1 (RTL): "end" là phải ở LTR, trái ở RTL */
+  @keyframes slide-in-end {
+    from {
+      transform: translateX(calc(100% * var(--yugen-dir, 1)));
+    }
+  }
+  @keyframes slide-in-start {
+    from {
+      transform: translateX(calc(-100% * var(--yugen-dir, 1)));
+    }
+  }
+  @keyframes slide-in-bottom {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes slide-out-end {
+    to {
+      transform: translateX(calc(100% * var(--yugen-dir, 1)));
+    }
+  }
+  @keyframes slide-out-start {
+    to {
+      transform: translateX(calc(-100% * var(--yugen-dir, 1)));
+    }
+  }
+  @keyframes slide-out-bottom {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes wave-flow {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes surface-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @keyframes morph-in {
+    from {
+      opacity: 0;
+      transform: var(--morph-from, scale(0.9));
+    }
+    40% {
+      opacity: 1;
+    }
+  }
+  @keyframes morph-out {
+    to {
+      opacity: 0;
+      transform: var(--morph-from, scale(0.9));
+    }
+  }
+}
+
+/* Tailwind v4 không có namespace theme cho duration -> định nghĩa tường minh. */
+@utility duration-ultra-fast {
+  --tw-duration: var(--durationUltraFast);
+  transition-duration: var(--durationUltraFast);
+}
+@utility duration-faster {
+  --tw-duration: var(--durationFaster);
+  transition-duration: var(--durationFaster);
+}
+@utility duration-fast {
+  --tw-duration: var(--durationFast);
+  transition-duration: var(--durationFast);
+}
+@utility duration-normal {
+  --tw-duration: var(--durationNormal);
+  transition-duration: var(--durationNormal);
+}
+@utility duration-gentle {
+  --tw-duration: var(--durationGentle);
+  transition-duration: var(--durationGentle);
+}
+@utility duration-slow {
+  --tw-duration: var(--durationSlow);
+  transition-duration: var(--durationSlow);
+}
+
+/* ---------- Gradient (chỉ cho minh hoạ / hero — Design.md §4.5) ---------- */
+@utility bg-gradient-sakura {
+  background-image: linear-gradient(90deg, var(--colorGradientSakura1), var(--colorGradientSakura2), var(--colorGradientSakura3));
+}
+@utility bg-gradient-dusk {
+  background-image: linear-gradient(90deg, var(--colorGradientDusk1), var(--colorGradientDusk2), var(--colorGradientDusk3));
+}
+@utility bg-gradient-sunset {
+  background-image: linear-gradient(90deg, var(--colorGradientSunset1), var(--colorGradientSunset2), var(--colorGradientSunset3));
+}
+@utility bg-gradient-aurora {
+  background-image: linear-gradient(90deg, var(--colorGradientAurora1), var(--colorGradientAurora2), var(--colorGradientAurora3));
+}
+@utility bg-gradient-brand {
+  background-image: var(--gradientBrand);
+}
+@utility bg-hero-glow {
+  background-image: var(--gradientHeroGlow);
+}
+@utility text-gradient-sakura {
+  background-image: linear-gradient(90deg, var(--colorGradientSakura1), var(--colorGradientSakura2), var(--colorGradientSakura3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility text-gradient-dusk {
+  background-image: linear-gradient(90deg, var(--colorGradientDusk1), var(--colorGradientDusk2), var(--colorGradientDusk3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility text-gradient-sunset {
+  background-image: linear-gradient(90deg, var(--colorGradientSunset1), var(--colorGradientSunset2), var(--colorGradientSunset3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility text-gradient-aurora {
+  background-image: linear-gradient(90deg, var(--colorGradientAurora1), var(--colorGradientAurora2), var(--colorGradientAurora3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility text-gradient-brand {
+  background-image: var(--gradientBrand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Glass (Yugen Labs — Design.md §4.7): vật liệu cho lớp điều hướng nổi trên nội dung ----------
+   glass: dùng chung · glass-clear: trên ảnh / media, kèm glass-scrim · glass-tinted: một nút chính (brand).
+   Bên trong glass, chữ phụ và brand đổi sang sắc đậm hơn, nền hover / pressed thành lớp phủ trong suốt, để giữ
+   tương phản trên mọi nền phía sau. --glass-bg đổi nền theo trạng thái (Button glass); shadow-* vẫn cộng thêm được.
+   [data-glass-lens]: <GlassRefraction> (Chromium) gắn bộ lọc khúc xạ qua --glass-lens; blur nằm trong bộ lọc đó. Mọi chỗ
+   tắt blur cũng đặt --glassLensFilter: none, và "none url(…)" không hợp lệ nên backdrop-filter về none. */
+@utility glass {
+  background-color: var(--glass-bg, var(--colorGlassBackground));
+  -webkit-backdrop-filter: var(--glassFilter);
+  backdrop-filter: var(--glassFilter);
+  &[data-glass-lens] {
+    backdrop-filter: var(--glassLensFilter) var(--glass-lens);
+  }
+  --tw-inset-shadow: inset 0 1px 0 0 var(--colorGlassEdge);
+  --tw-inset-ring-shadow: inset 0 0 0 1px var(--colorGlassStroke);
+  box-shadow:
+    var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+  --glass-tint: var(--colorGlassBackground);
+  --glass-solid: var(--colorGlassBackgroundSolid);
+  --glass-selected: var(--colorGlassSelected);
+  --glass-field: var(--colorGlassField);
+  --colorNeutralForeground3: var(--colorNeutralForeground2);
+  --colorNeutralForeground4: var(--colorNeutralForeground2);
+  --colorBrandForeground1: var(--colorGlassBrandForeground);
+  --colorBrandForeground2: var(--colorGlassBrandForeground);
+  --colorBrandForegroundLink: var(--colorGlassBrandForeground);
+  --colorCompoundBrandStroke: var(--colorGlassBrandStroke);
+  --colorSubtleBackgroundHover: var(--colorGlassHover);
+  --colorSubtleBackgroundPressed: var(--colorGlassPressed);
+  --colorNeutralBackground1Hover: var(--colorGlassHover);
+  --colorNeutralBackground1Pressed: var(--colorGlassPressed);
+}
+@utility glass-clear {
+  background-color: var(--glass-bg, var(--colorGlassClearBackground));
+  -webkit-backdrop-filter: var(--glassFilter);
+  backdrop-filter: var(--glassFilter);
+  &[data-glass-lens] {
+    backdrop-filter: var(--glassLensFilter) var(--glass-lens);
+  }
+  --tw-inset-shadow: inset 0 1px 0 0 var(--colorGlassClearEdge);
+  --tw-inset-ring-shadow: inset 0 0 0 1px var(--colorGlassClearStroke);
+  box-shadow:
+    var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+  color: var(--colorGlassClearForeground);
+  --glass-tint: var(--colorGlassClearBackground);
+  --glass-solid: var(--colorGlassClearBackgroundSolid);
+  --glass-selected: var(--colorGlassClearSelected);
+  --glass-field: var(--colorGlassClearHover);
+  --colorNeutralForeground1: var(--colorGlassClearForeground);
+  --colorNeutralForeground2: var(--colorGlassClearForeground);
+  --colorNeutralForeground3: var(--colorGlassClearForeground);
+  --colorNeutralForeground4: var(--colorGlassClearForeground);
+  --colorBrandForeground1: var(--colorGlassClearForeground);
+  --colorBrandForeground2: var(--colorGlassClearForeground);
+  --colorBrandForegroundLink: var(--colorGlassClearForeground);
+  --colorCompoundBrandStroke: var(--colorGlassClearForeground);
+  --colorNeutralStroke2: var(--colorGlassClearStroke);
+  --colorStrokeFocus2: var(--colorGlassClearForeground);
+  --colorSubtleBackgroundHover: var(--colorGlassClearHover);
+  --colorSubtleBackgroundPressed: var(--colorGlassClearPressed);
+  --colorNeutralBackground1Hover: var(--colorGlassClearHover);
+  --colorNeutralBackground1Pressed: var(--colorGlassClearPressed);
+}
+@utility glass-tinted {
+  background-color: var(--glass-bg, var(--colorGlassTinted));
+  -webkit-backdrop-filter: var(--glassFilter);
+  backdrop-filter: var(--glassFilter);
+  &[data-glass-lens] {
+    backdrop-filter: var(--glassLensFilter) var(--glass-lens);
+  }
+  --tw-inset-shadow: inset 0 1px 0 0 var(--colorGlassClearEdge);
+  box-shadow:
+    var(--tw-inset-shadow), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow, 0 0 #0000);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+/* Lớp làm tối đặt lên ảnh / media dưới glass-clear. */
+@utility glass-scrim {
+  background-color: var(--colorGlassScrim);
+}
+/* Mép cuộn: nội dung cuộn dưới vùng thanh (header / tab bar sticky, nền trong suốt chứa các control glass) bị làm mờ
+   và nhoè dần, thay cho vạch kẻ. Phủ cả vùng của phần tử và thêm 24px ra ngoài; phần tử cần sticky / fixed / relative.
+   scroll-edge: thanh ở trên, mờ dần xuống · scroll-edge-above: thanh ở đáy, mờ dần lên. */
+@utility scroll-edge {
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-inline: 0;
+    top: 0;
+    bottom: calc(var(--spacing) * -6);
+    pointer-events: none;
+    background-image: linear-gradient(to bottom, var(--glass-tint, var(--colorGlassBackground)), transparent);
+    -webkit-backdrop-filter: var(--glassEdgeFilter);
+    backdrop-filter: var(--glassEdgeFilter);
+    mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  }
+}
+@utility scroll-edge-above {
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-inline: 0;
+    top: calc(var(--spacing) * -6);
+    bottom: 0;
+    pointer-events: none;
+    background-image: linear-gradient(to top, var(--glass-tint, var(--colorGlassBackground)), transparent);
+    -webkit-backdrop-filter: var(--glassEdgeFilter);
+    backdrop-filter: var(--glassEdgeFilter);
+    mask-image: linear-gradient(to top, #000 50%, transparent);
+  }
+}
+/*
+ * Kiểu chữ cho Markdown / HTML từ CMS (component Prose). Mọi selector nằm trong :where() → độ ưu tiên 0: class đặt trên
+ * từng thẻ luôn thắng. Phần tử là (hoặc nằm trong) .not-prose được bỏ qua — CodeBlock, Table, Quote, Timeline gắn sẵn.
+ * Nhịp chữ đọc từ biến (#244): --prose-font-body / -heading / -mono, --prose-size, --prose-leading, --prose-flow (khoảng
+ * cách giữa các khối). Không có biến nào → kế thừa như trước (Markdown inline giữ cỡ chữ của chỗ chứa nó). Component Prose
+ * đặt --prose-*-default theo `size`; preset (yugen-prose-article…) hay [--prose-size:…] đặt biến chính nên luôn thắng.
+ */
+@utility yugen-prose {
+  :where(&) {
+    font-family: var(--prose-font-body);
+    font-size: var(--prose-size, var(--prose-size-default));
+    line-height: var(--prose-leading, var(--prose-leading-default));
+    gap: var(--prose-flow, var(--prose-flow-default));
+  }
+  :where(& :is(h1, h2, h3, h4):not(.not-prose, .not-prose *)) {
+    @apply font-semibold text-balance text-foreground-1;
+    font-family: var(--prose-font-heading, var(--prose-font-body));
+  }
+  :where(& h1:not(.not-prose, .not-prose *)) {
+    @apply text-title2;
+  }
+  :where(& h2:not(.not-prose, .not-prose *)) {
+    @apply text-title3;
+  }
+  :where(& h3:not(.not-prose, .not-prose *)) {
+    @apply text-subtitle1;
+  }
+  :where(& h4:not(.not-prose, .not-prose *)) {
+    @apply text-subtitle2;
+  }
+  :where(& h2:not(:first-child, .not-prose, .not-prose *)) {
+    margin-top: var(--prose-flow, var(--prose-flow-default, calc(var(--spacing) * 4)));
+  }
+  :where(& h3:not(:first-child, .not-prose, .not-prose *)) {
+    margin-top: calc(var(--prose-flow, var(--prose-flow-default, calc(var(--spacing) * 4))) / 2);
+  }
+  :where(& a:not(.not-prose, .not-prose *)) {
+    @apply text-link underline underline-offset-2 hover:decoration-2;
+  }
+  :where(& :is(strong, b):not(.not-prose, .not-prose *)) {
+    @apply font-semibold text-foreground-1;
+  }
+  :where(& :not(pre) > code:not(.not-prose, .not-prose *)) {
+    @apply rounded-small bg-background-4 px-1 text-[0.9em] text-foreground-1;
+    font-family: var(--prose-font-mono, var(--font-mono));
+  }
+  :where(& pre:not(.not-prose, .not-prose *)) {
+    @apply overflow-x-auto rounded-large border border-stroke-2 bg-background-2 px-4 py-3 text-[0.9em] text-foreground-1;
+    font-family: var(--prose-font-mono, var(--font-mono));
+  }
+  :where(& :is(ul, ol):not(.not-prose, .not-prose *)) {
+    @apply flex flex-col gap-1 ps-5;
+  }
+  :where(& ul:not(.not-prose, .not-prose *)) {
+    @apply list-disc;
+  }
+  :where(& ol:not(.not-prose, .not-prose *)) {
+    @apply list-decimal;
+  }
+  :where(& li:not(.not-prose, .not-prose *)) {
+    @apply ps-0.5 marker:text-foreground-3;
+  }
+  :where(& li > * + *:not(.not-prose, .not-prose *)) {
+    @apply mt-1;
+  }
+  :where(& blockquote:not(.not-prose, .not-prose *)) {
+    @apply flex flex-col gap-3 border-s-3 border-brand-stroke ps-4 italic;
+  }
+  :where(& hr:not(.not-prose, .not-prose *)) {
+    @apply border-stroke-2;
+  }
+  :where(& img:not(.not-prose, .not-prose *)) {
+    @apply h-auto max-w-full rounded-large;
+  }
+  :where(& figure:not(.not-prose, .not-prose *)) {
+    @apply flex flex-col gap-2;
+  }
+  :where(& figcaption:not(.not-prose, .not-prose *)) {
+    @apply text-center text-caption1 text-foreground-3;
+  }
+  :where(& table:not(.not-prose, .not-prose *)) {
+    @apply w-full border-collapse text-body1;
+  }
+  :where(& :is(th, td):not(.not-prose, .not-prose *)) {
+    @apply px-3 py-2 text-start align-top;
+  }
+  :where(& th:not(.not-prose, .not-prose *)) {
+    @apply border-b border-stroke-1 font-semibold text-foreground-1;
+  }
+  :where(& tr:not(:last-child) > td:not(.not-prose, .not-prose *)) {
+    @apply border-b border-stroke-2;
+  }
+}
+/* Preset của Prose (#244): chỉ đặt biến, đặt cạnh yugen-prose (hoặc trên <Prose>). Trang /typeset tạo preset riêng. */
+@utility yugen-prose-docs {
+  --prose-size: var(--text-body1);
+  --prose-leading: var(--text-body1--line-height);
+  --prose-flow: calc(var(--spacing) * 4);
+}
+@utility yugen-prose-article {
+  --prose-size: var(--text-body2);
+  --prose-leading: 1.75;
+  --prose-flow: calc(var(--spacing) * 5);
+}
+@utility yugen-prose-chat {
+  --prose-size: var(--text-body1);
+  --prose-leading: var(--text-body1--line-height);
+  --prose-flow: calc(var(--spacing) * 3);
+}
+@utility yugen-prose-compact {
+  --prose-size: var(--text-caption1);
+  --prose-leading: var(--text-caption1--line-height);
+  --prose-flow: calc(var(--spacing) * 2);
+}
+/* Bo góc đồng tâm: góc trong = góc ngoài − khoảng đệm. Phần tử cha đặt --concentric-radius và --concentric-padding. */
+@utility rounded-concentric {
+  border-radius: max(
+    var(--borderRadiusSmall),
+    calc(var(--concentric-radius, var(--borderRadiusXLarge)) - var(--concentric-padding, 0px))
+  );
+}
+
+/* Glass: nền đặc, không blur khi người dùng giảm trong suốt hoặc tăng tương phản, và khi trình duyệt không có
+   backdrop-filter. Cùng bộ selector với token theme + brand: file này đứng sau tokens.css nên thắng khi ngang độ ưu tiên. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root,
+  [data-theme],
+  [data-brand],
+  [data-brand][data-theme] {
+    --glassFilter: none;
+    --glassLensFilter: none;
+    --glassEdgeFilter: none;
+    --colorGlassBackground: var(--colorGlassBackgroundSolid);
+    --colorGlassBackgroundHover: var(--colorNeutralBackground1Hover);
+    --colorGlassBackgroundPressed: var(--colorNeutralBackground1Pressed);
+    --colorGlassClearBackground: var(--colorGlassClearBackgroundSolid);
+    --colorGlassClearBackgroundHover: var(--grey-24);
+    --colorGlassClearBackgroundPressed: var(--grey-12);
+    --colorGlassTinted: var(--colorBrandBackground);
+    --colorGlassTintedHover: var(--colorBrandBackgroundHover);
+    --colorGlassTintedPressed: var(--colorBrandBackgroundPressed);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root,
+  [data-theme],
+  [data-brand],
+  [data-brand][data-theme] {
+    --colorGlassBackground: var(--colorGlassBackgroundSolid);
+    --colorGlassBackgroundHover: var(--colorNeutralBackground1Hover);
+    --colorGlassBackgroundPressed: var(--colorNeutralBackground1Pressed);
+    --colorGlassClearBackground: var(--colorGlassClearBackgroundSolid);
+    --colorGlassClearBackgroundHover: var(--grey-24);
+    --colorGlassClearBackgroundPressed: var(--grey-12);
+    --colorGlassTinted: var(--colorBrandBackground);
+    --colorGlassTintedHover: var(--colorBrandBackgroundHover);
+    --colorGlassTintedPressed: var(--colorBrandBackgroundPressed);
+  }
+}
+@media (prefers-contrast: more) {
+  :root,
+  [data-theme] {
+    --colorGlassStroke: var(--colorNeutralStroke1);
+    --colorGlassClearStroke: rgb(255 255 255 / 0.7);
+  }
+}
+@media (forced-colors: active) {
+  :root,
+  [data-theme] {
+    --glassFilter: none;
+    --glassLensFilter: none;
+    --glassEdgeFilter: none;
+  }
+}
+/* Glass lồng trong glass: chỉ còn lớp màu, không blur lần hai (đỡ tốn GPU). */
+:is(.glass, .glass-clear, .glass-tinted) :is(.glass, .glass-clear, .glass-tinted) {
+  --glassFilter: none;
+  --glassLensFilter: none;
+}
+
+/* Mật độ (#171): YugenProvider density ghi data-density. Cùng hệ số với trục Mật độ của Theme Designer (compact ×0.9375,
+   comfortable ×1.125) cho --spacing của Tailwind (p-*, gap-*, h-*…) và token spacing; "default" đặt lại cho provider lồng. */
+[data-density="compact"] {
+  --spacing: 0.2344rem;
+  --spacingXXS: 1.875px;
+  --spacingXS: 3.75px;
+  --spacingSNudge: 5.625px;
+  --spacingS: 7.5px;
+  --spacingMNudge: 9.375px;
+  --spacingM: 11.25px;
+  --spacingL: 15px;
+  --spacingXL: 18.75px;
+  --spacingXXL: 22.5px;
+  --spacingXXXL: 30px;
+}
+[data-density="default"] {
+  --spacing: 0.25rem;
+  --spacingXXS: 2px;
+  --spacingXS: 4px;
+  --spacingSNudge: 6px;
+  --spacingS: 8px;
+  --spacingMNudge: 10px;
+  --spacingM: 12px;
+  --spacingL: 16px;
+  --spacingXL: 20px;
+  --spacingXXL: 24px;
+  --spacingXXXL: 32px;
+}
+[data-density="comfortable"] {
+  --spacing: 0.2813rem;
+  --spacingXXS: 2.25px;
+  --spacingXS: 4.5px;
+  --spacingSNudge: 6.75px;
+  --spacingS: 9px;
+  --spacingMNudge: 11.25px;
+  --spacingM: 13.5px;
+  --spacingL: 18px;
+  --spacingXL: 22.5px;
+  --spacingXXL: 27px;
+  --spacingXXXL: 36px;
+}
+
+/* Khoá cuộn (#243): Menu, ContextMenu, Dropdown khoá cuộn trang qua react-remove-scroll (body[data-scroll-locked] được
+   overflow: hidden + margin-right bằng bề rộng thanh cuộn). Với data-yugen-scroll-lock="keep-scrollbar" trên <html>,
+   overflow của body không còn lan lên viewport nên thanh cuộn vẫn hiện; bỏ phần bù lề. Lăn chuột / vuốt vẫn bị chặn. */
+html[data-yugen-scroll-lock="keep-scrollbar"]:has(> body[data-scroll-locked]) {
+  overflow-y: auto;
+}
+html[data-yugen-scroll-lock="keep-scrollbar"] body[data-scroll-locked] {
+  margin-right: 0 !important;
+  --removed-body-scroll-bar-size: 0px;
+}
+html[data-yugen-scroll-lock="keep-scrollbar"] body[data-scroll-locked] .right-scroll-bar-position {
+  right: 0 !important;
+}
+html[data-yugen-scroll-lock="keep-scrollbar"] body[data-scroll-locked] .width-before-scroll-bar {
+  margin-right: 0 !important;
+}
+
+@layer base {
+  :root,
+  [dir="ltr"] {
+    --yugen-dir: 1;
+  }
+  [dir="rtl"] {
+    --yugen-dir: -1;
+  }
+  *,
+  ::before,
+  ::after {
+    border-color: var(--colorNeutralStroke2);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--colorShellBackground);
+    color: var(--colorNeutralForeground1);
+    font-family: var(--fontFamilyBase);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+    -webkit-font-smoothing: antialiased;
+  }
+  [data-theme] {
+    color: var(--colorNeutralForeground1);
+  }
+  /* Outline only (#354): the ring follows the element's own corners and never changes the shape of a focused element. */
+  :focus-visible {
+    outline: 2px solid var(--colorStrokeFocus2);
+    outline-offset: 1px;
+  }
+  /* Sortable: mục đang kéo nổi trên các mục khác và có nền để chữ không chồng lên nhau; class position / bg-* của mục thắng. */
+  [data-sortable-item][data-dragging] {
+    position: relative;
+    background-color: var(--colorNeutralBackground1);
+  }
+  ::selection {
+    background-color: var(--colorBrandBackground);
+    color: var(--colorNeutralForegroundOnBrand);
+  }
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.5
+
+### Patch Changes
+
+- 44bac8b: Fix: the `YugenProvider` source type-checks with TypeScript 5. Copied into a Next.js app with the shadcn CLI, it made `next build` fail.
+
 ## 0.17.4
 
 ### Patch Changes
@@ -358,6 +364,7 @@ with a user-facing change adds one with `npx changeset`, and `npx changeset vers
 - Documentation site.
 
 [Unreleased]: https://github.com/trandat1114/Yugen-UI/compare/v0.11.1...HEAD
+[0.17.5]: https://github.com/trandat1114/Yugen-UI/releases/tag/v0.17.5
 [0.16.0]: https://github.com/trandat1114/Yugen-UI/releases/tag/v0.16.0
 [0.15.0]: https://github.com/trandat1114/Yugen-UI/releases/tag/v0.15.0
 [0.14.0]: https://github.com/trandat1114/Yugen-UI/releases/tag/v0.14.0

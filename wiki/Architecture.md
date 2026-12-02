@@ -64,6 +64,8 @@ Theme / brand change through `data-theme` / `data-brand` on any element, so them
 - **Standalone examples**: `Example.code` (+ shared `setup`) → `exampleToApp()` (src/docs/stackblitz.ts). The same function
   is used for the StackBlitz button and `npm run check:examples`.
 - **shadcn registry**: `scripts/build-registry.mjs` infers npm dependencies and component dependencies from each file's imports.
+  With `--github` it writes `registry.json` and `registry/`, committed because the shadcn CLI reads a GitHub registry
+  (`trandat1114/Yugen-UI/<item>`) straight from the repository. Never edit them by hand.
 
 ## Key design decisions
 

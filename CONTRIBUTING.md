@@ -59,8 +59,9 @@ npm run dev          # docs site at http://localhost:5173
 | `npm run check:examples` | Every docs example type-checks when copied out and used with `yugen-ui` |
 | `npm run check:props` | Props tables in the docs match the real types |
 | `npm run registry` | Generates the shadcn registry into `public/r/` (runs inside `build:docs`) |
+| `npm run registry:github` | Regenerates `registry.json` and `registry/` (shadcn GitHub registry). Run it after changing a component, `src/lib`, the theme CSS or a runtime dependency, and commit the result |
 | `npm run contributors` | Refreshes `src/docs/contributors.json` from GitHub (needs `GITHUB_TOKEN`) |
-| `npm run version-packages` | (maintainers) Versions from changesets and syncs templates and the lockfile |
+| `npm run version-packages` | (maintainers) Versions from changesets and syncs templates, the GitHub registry and the lockfile |
 | `node scripts/sync-templates.mjs` | Regenerates `templates/` from the blocks and `src/docs/template-library/` (`--check` to verify) |
 | `node scripts/og-image.mjs` | Regenerates the share image `public/og.jpg` (Open Graph) |
 
@@ -297,7 +298,7 @@ issue or contact a maintainer, who adds your login to `exclude` in that file.
 
 ### Releasing (maintainers)
 
-1. `npm run version-packages` (= `changeset version` + syncs `templates/` and the lockfile — skipping it turns CI red)
+1. `npm run version-packages` (= `changeset version` + syncs `templates/`, the GitHub registry and the lockfile — skipping it turns CI red)
    — writes the pending changesets into `CHANGELOG.md` (new section at the top), bumps `version` in `package.json` and
    deletes the used changeset files. Review the generated entry.
 2. Finalize the news: remove `upcoming` from the two newest files in `src/docs/news/yugen-ui` and set the release date
@@ -363,8 +364,9 @@ npm run dev          # trang docs tại http://localhost:5173
 | `npm run check:examples` | Mọi ví dụ docs typecheck được khi chép ra dùng với `yugen-ui` |
 | `npm run check:props` | Bảng props trên docs khớp type thật |
 | `npm run registry` | Sinh registry shadcn vào `public/r/` (tự chạy trong `build:docs`) |
+| `npm run registry:github` | Sinh lại `registry.json` và `registry/` (GitHub registry của shadcn). Chạy sau khi sửa component, `src/lib`, CSS của theme hoặc dependency runtime, rồi commit kết quả |
 | `npm run contributors` | Làm mới `src/docs/contributors.json` từ GitHub (cần `GITHUB_TOKEN`) |
-| `npm run version-packages` | (maintainer) Đánh số phiên bản từ changeset + đồng bộ templates & lockfile |
+| `npm run version-packages` | (maintainer) Đánh số phiên bản từ changeset + đồng bộ templates, GitHub registry & lockfile |
 | `node scripts/sync-templates.mjs` | Sinh lại `templates/` từ block và `src/docs/template-library/` (`--check` để kiểm tra) |
 | `node scripts/og-image.mjs` | Sinh lại ảnh chia sẻ `public/og.jpg` (Open Graph) |
 
@@ -580,7 +582,7 @@ tiêu đề luôn lấy nguyên bản từ GitHub. Muốn bỏ tên khỏi trang
 
 ### Phát hành (maintainer)
 
-1. `npm run version-packages` (= `changeset version` + đồng bộ `templates/` + lockfile — thiếu bước đồng bộ thì CI đỏ) — gộp các changeset vào `CHANGELOG.md` (mục mới ở đầu file), tăng `version` trong
+1. `npm run version-packages` (= `changeset version` + đồng bộ `templates/` + GitHub registry + lockfile — thiếu bước đồng bộ thì CI đỏ) — gộp các changeset vào `CHANGELOG.md` (mục mới ở đầu file), tăng `version` trong
    `package.json` và xoá file đã dùng. Xem lại phần CHANGELOG vừa sinh.
 2. Chốt tin: bỏ `upcoming` khỏi hai file tin mới nhất trong `src/docs/news/yugen-ui` và điền ngày phát hành (chưa có tin
    `upcoming` thì thêm `<version>.vi.md` và `.en.md`). Số phiên bản trên site docs lấy thẳng từ `package.json`, không cần sửa.

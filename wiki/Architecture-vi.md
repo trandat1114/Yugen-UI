@@ -63,6 +63,8 @@ Theme / brand đổi bằng `data-theme` / `data-brand` trên bất kỳ phần 
 - **Ví dụ chạy độc lập**: `Example.code` (+ `setup` dùng chung) → `exampleToApp()` (src/docs/stackblitz.ts). Cùng hàm này
   dùng cho nút StackBlitz và `npm run check:examples`.
 - **Registry shadcn**: `scripts/build-registry.mjs` suy ra dependency npm và component phụ thuộc từ import của từng file.
+  Với `--github`, script ghi `registry.json` và `registry/`. Hai phần này được commit vì shadcn CLI đọc GitHub registry
+  (`trandat1114/Yugen-UI/<item>`) thẳng từ repo. Không sửa tay.
 
 ## Quyết định thiết kế chính
 

@@ -6,6 +6,8 @@
 @source not "../*.md";
 @source not "../wiki";
 @source not "../.github";
+@source not "../registry";
+@source not "../registry.json";
 /* Tin của trang Có gì mới (#261): chữ thường, không có class. */
 @source not "./docs/news";
 

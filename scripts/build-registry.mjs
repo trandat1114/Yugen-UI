@@ -23,6 +23,14 @@
  *
  *   node scripts/build-registry.mjs                 # URL mặc định: homepage trong package.json + "r"
  *   REGISTRY_URL=http://localhost:5173/r node scripts/build-registry.mjs
+ *
+ * GitHub registry (https://ui.shadcn.com/docs/registry/github, #68): `npx shadcn@latest add trandat1114/Yugen-UI/button`.
+ * The shadcn CLI reads registry.json and the source files from the repository as they are, so both are committed: src/ has
+ * no "use client" and the theme is several files. Items and file paths are the same as in public/r; registryDependencies
+ * are <owner>/<repo>/<item>. The output holds the dependency ranges and the version in package.json.
+ *
+ *   node scripts/build-registry.mjs --github            # writes registry.json and registry/yugen/ (npm run registry:github)
+ *   node scripts/build-registry.mjs --github --check    # CI: fails when they are out of date
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -38,7 +46,13 @@ const baseUrl = (process.env.REGISTRY_URL ?? new URL("r", pkg.homepage.endsWith(
   /\/$/,
   "",
 );
-const itemUrl = (name) => `${baseUrl}/${name}.json`;
+const github = process.argv.includes("--github");
+const check = process.argv.includes("--check");
+if (check && !github) throw new Error("--check needs --github: public/r is not committed.");
+/** owner/repo, e.g. trandat1114/Yugen-UI */
+const repo = new URL(pkg.repository.url.replace(/^git\+/, "")).pathname.slice(1).replace(/\.git$/, "");
+/** How an item refers to another one: its URL, or its GitHub address. */
+const itemUrl = (name) => (github ? `${repo}/${name}` : `${baseUrl}/${name}.json`);
 
 const read = (file) => fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/([A-Z])([A-Z][a-z])/g, "$1-$2").toLowerCase();
@@ -242,18 +256,58 @@ for (const [name, themeName, framework] of [
 }
 
 // ---------- Ghi file ----------
-fs.rmSync(outDir, { recursive: true, force: true });
-fs.mkdirSync(outDir, { recursive: true });
-for (const item of items) {
-  fs.writeFileSync(path.join(outDir, `${item.name}.json`), JSON.stringify({ $schema: SCHEMA_ITEM, ...item }, null, 2) + "\n");
-}
 const index = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "yugen",
   homepage: pkg.homepage,
   items: items.map(({ files, ...rest }) => ({ ...rest, files: files.map(({ content: _content, ...f }) => f) })),
 };
-fs.writeFileSync(path.join(outDir, "registry.json"), JSON.stringify(index, null, 2) + "\n");
+const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
+if (github) writeGitHub();
+else writePublic();
 
-const bytes = items.reduce((n, i) => n + fs.statSync(path.join(outDir, `${i.name}.json`)).size, 0);
-console.log(`registry: ${items.length} item (${componentNames.length} component) → public/r/ · ${(bytes / 1024).toFixed(0)} kB · ${baseUrl}`);
+function writePublic() {
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+  for (const item of items) fs.writeFileSync(path.join(outDir, `${item.name}.json`), json({ $schema: SCHEMA_ITEM, ...item }));
+  fs.writeFileSync(path.join(outDir, "registry.json"), json(index));
+
+  const bytes = items.reduce((n, i) => n + fs.statSync(path.join(outDir, `${i.name}.json`)).size, 0);
+  console.log(`registry: ${items.length} item (${componentNames.length} component) → public/r/ · ${(bytes / 1024).toFixed(0)} kB · ${baseUrl}`);
+}
+
+function writeGitHub() {
+  const filesDir = path.join(root, "registry");
+  const outputs = new Map([["registry.json", json(index)]]);
+  for (const file of items.flatMap((item) => item.files)) outputs.set(file.path, file.content);
+
+  if (check) {
+    const committed = fs.existsSync(filesDir)
+      ? fs
+          .readdirSync(filesDir, { recursive: true, withFileTypes: true })
+          .filter((entry) => entry.isFile())
+          .map((entry) => path.relative(root, path.join(entry.parentPath, entry.name)).split(path.sep).join("/"))
+      : [];
+    const stale = committed.filter((file) => !outputs.has(file));
+    const changed = [...outputs].filter(([file, content]) => {
+      const abs = path.join(root, file);
+      return !fs.existsSync(abs) || read(abs) !== content;
+    });
+    for (const file of stale) console.error(`✗ ${file} is no longer generated`);
+    for (const [file] of changed) console.error(`✗ ${file} is missing or out of date`);
+    if (stale.length || changed.length) {
+      console.error("Run `npm run registry:github` and commit registry.json and registry/.");
+      process.exit(1);
+    }
+    console.log(`registry (GitHub): OK, ${items.length} items, ${outputs.size - 1} files`);
+    return;
+  }
+
+  fs.rmSync(filesDir, { recursive: true, force: true });
+  for (const [file, content] of outputs) {
+    const abs = path.join(root, file);
+    fs.mkdirSync(path.dirname(abs), { recursive: true });
+    fs.writeFileSync(abs, content);
+  }
+  console.log(`registry (GitHub): ${items.length} items, ${outputs.size - 1} files → registry.json, registry/ · ${repo}`);
+}
