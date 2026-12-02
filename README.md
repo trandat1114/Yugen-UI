@@ -217,6 +217,9 @@ With a namespaced registry in
 `components.json` — `"registries": { "@yugen": "https://trandat1114.github.io/Yugen-UI/r/{name}.json" }` — you can run
 `npx shadcn@latest add @yugen/button @yugen/chart`. Each component page in the docs shows its exact command.
 
+The repository is also a shadcn registry, so `npx shadcn@latest add trandat1114/Yugen-UI/button` works with no URL or
+`components.json` setup. It is slower: the CLI downloads each file from GitHub.
+
 Or copy by hand from this repository:
 
 1. `src/components/ui/<Name>/` — plus any sibling components it imports (e.g. `Combobox` uses `Popover` and `Field`).
@@ -523,6 +526,9 @@ npx shadcn@latest add https://trandat1114.github.io/Yugen-UI/r/button.json
 Khai báo registry có tên trong
 `components.json` — `"registries": { "@yugen": "https://trandat1114.github.io/Yugen-UI/r/{name}.json" }` — để gõ
 `npx shadcn@latest add @yugen/button @yugen/chart`. Trang docs của mỗi component có sẵn lệnh cài.
+
+Repo này cũng là một registry shadcn: `npx shadcn@latest add trandat1114/Yugen-UI/button` chạy được mà không cần URL hay
+cấu hình `components.json`. Cách này chậm hơn vì CLI tải từng file từ GitHub.
 
 Hoặc sao chép thủ công từ repo này:
 
