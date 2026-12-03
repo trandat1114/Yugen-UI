@@ -7,6 +7,8 @@ import { css } from "./commands/css.js";
 import { watchCss } from "./commands/css-watch.js";
 import { diff } from "./commands/diff.js";
 import { doctor } from "./commands/doctor.js";
+import { docs } from "./commands/docs.js";
+import { info } from "./commands/info.js";
 import { init } from "./commands/init.js";
 import { list } from "./commands/list.js";
 import { remove } from "./commands/remove.js";
@@ -176,6 +178,18 @@ const COMMANDS: Record<string, Command> = {
     summary: "Check the project setup",
     options: { ...COMMON },
     help: [],
+  },
+  info: {
+    usage: "yugen info [options]",
+    summary: "Print the install mode, versions, CSS entry and provider of this project (read-only)",
+    options: { ...COMMON, json: { type: "boolean" } },
+    help: ["    --json              Print JSON (for agents and scripts)"],
+  },
+  docs: {
+    usage: "yugen docs <component> [options]",
+    summary: "Print the Markdown reference of a component from the docs site",
+    options: { ...COMMON, json: { type: "boolean" } },
+    help: ["    --json              Print JSON: name, slug, url, lead and markdown"],
   },
 };
 
@@ -351,6 +365,13 @@ export async function run(argv: string[]): Promise<number> {
       case "doctor":
         banner();
         return await doctor({ cwd });
+      case "info":
+        info({ cwd, json: bool("json") });
+        return 0;
+      case "docs":
+        if (!positionals[0]) throw new CliError("Name a component: yugen docs <component>", "For example: yugen docs data-grid");
+        await docs({ name: positionals[0], json: bool("json") });
+        return 0;
     }
     return 1;
   } catch (e) {

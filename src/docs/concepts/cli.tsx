@@ -119,6 +119,8 @@ export default function Page() {
               ["theme --brand <hex>", "Sinh brand ramp 16 bậc vào yugen-brand.css, cùng thuật toán với Theme Designer."],
               ["list [từ khoá]", "Danh sách component trong registry."],
               ["doctor", "Kiểm tra React, Tailwind CSS v4, import theme, yugen-ui.css, phiên bản yugen-ui và YugenProvider."],
+              ["info [--json]", "In chế độ cài, các phiên bản, file CSS chính, file có provider và các component đã chép. Chỉ đọc, không cần mạng; --json cho agent."],
+              ["docs <component>", "In tài liệu Markdown của một component (import, props, ví dụ) từ trang docs. --json cho agent."],
             ]}
           />
           <P>

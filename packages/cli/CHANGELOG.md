@@ -1,5 +1,12 @@
 # @yugen-ui/cli
 
+## Unreleased
+
+- `info [--json]`: the install mode (package, source or both), the versions of `yugen-ui`, React, Tailwind CSS and
+  TypeScript, the CSS entry and its theme import, the file that renders `YugenProvider`, and the copied components.
+  Read-only and offline, for agents and scripts (#497).
+- `docs <component> [--json]`: the Markdown reference of a component from the docs site's `llms.txt` (#497).
+
 ## 0.9.0
 
 - `add`, `init` and `update` copy the source of yugen-ui 0.17.5, the version the templates use. Its `YugenProvider`
