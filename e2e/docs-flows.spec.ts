@@ -311,6 +311,19 @@ test.describe("URL theo đường dẫn (#113)", () => {
     expect(xml).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
     expect(xml.match(/<url>/g)?.length).toBeGreaterThan(140);
   });
+
+  test("llms.txt, llms-full.txt and a Markdown version of each component page (#496)", async ({ request, page }) => {
+    test.skip(process.env.YUGEN_E2E_DEV === "1", "the dev server does not run build-llms");
+    const llms = await (await request.get("/llms.txt")).text();
+    expect(llms.startsWith("# Yugen UI\n\n> ")).toBe(true);
+    expect(llms).toMatch(/\]\(https:\/\/[^)]+\/components\/button\.md\): /);
+    const markdown = await request.get("/components/button.md");
+    expect(markdown.ok()).toBe(true);
+    expect(await markdown.text()).toContain("# Button");
+    expect((await (await request.get("/llms-full.txt")).text()).split("\n---\n").length).toBeGreaterThan(140);
+    await page.goto("/components/button", { waitUntil: "domcontentloaded" });
+    await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute("href", /\/components\/button\.md$/);
+  });
 });
 
 test("form react-hook-form + zod: lỗi theo schema, focus vào ô lỗi đầu tiên", async ({ page }) => {

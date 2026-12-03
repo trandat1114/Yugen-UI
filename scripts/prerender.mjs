@@ -45,9 +45,12 @@ const { ROUTES, NOT_FOUND_ROUTE, SITE, render, sourcesOf, DEFAULT_LOCALE, PREFIX
   pathToFileURL(path.join(ssr, "entry-server.js")).href
 );
 
-function page(html, lang, { title, description, canonical, alternates, image }, body) {
+function page(html, lang, { title, description, canonical, alternates, image }, body, markdown) {
   const attr = (name) => (_, open) => `${open}${escapeHtml(name)}`;
-  const links = alternates.map((a) => `\n    <link rel="alternate" hreflang="${a.hreflang}" href="${escapeHtml(a.href)}" />`).join("");
+  const links =
+    alternates.map((a) => `\n    <link rel="alternate" hreflang="${a.hreflang}" href="${escapeHtml(a.href)}" />`).join("") +
+    // Component pages: the Markdown version for agents (scripts/build-llms.mjs, #496).
+    (markdown ? `\n    <link rel="alternate" type="text/markdown" href="${escapeHtml(markdown)}" />` : "");
   html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
   html = replaceOnce(html, /(<meta name="description" content=")[^"]*/, attr(description));
   html = replaceOnce(html, /(<link rel="canonical" href=")[^"]*(" \/>)/, (_, open, close) => `${open}${escapeHtml(canonical)}${close}${links}`);
@@ -116,7 +119,8 @@ for (const route of ROUTES) {
     if (html.includes('<template id="B:')) streamed.push(routePath || "/");
     const file = path.join(out, routePath === "" || routePath.endsWith("/") ? `${routePath}index.html` : `${routePath}.html`);
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, page(template, lang, head, html));
+    const markdown = route.kind === "component" ? `${base}components/${route.slug}.md` : undefined;
+    fs.writeFileSync(file, page(template, lang, head, html, markdown));
     entries.push({ path: routePath, lang, image: head.image, ...card });
   }
 }
