@@ -2,12 +2,14 @@
  * Generates the component reference of the Yugen UI agent skill (#495) from the docs registry, in English:
  *   skills/yugen-ui/references/components.md          index by category, one line per component
  *   skills/yugen-ui/references/components/<slug>.md   import lines, description, when to use, props, examples
+ *   skills/yugen-ui/references/exports.json           runtime exports of each public entry (for scripts/check-code.mjs)
  *
  *   npm run skills             write the files
  *   npm run skills -- --check  fail when the committed files differ (CI)
  */
 import fs from "node:fs";
 import path from "node:path";
+import typeNames from "virtual:yugen-type-exports";
 import pkg from "../package.json";
 import { CATEGORIES_EN } from "../src/docs/i18n/en/concepts";
 import { COMPONENTS_EN } from "../src/docs/i18n/en/components";
@@ -103,7 +105,28 @@ function indexPage() {
   return `${lines.join("\n")}\n`;
 }
 
-const outputs = new Map<string, string>([[`${outDir}/components.md`, indexPage()]]);
+/**
+ * Exports of each public entry, for the code checker (skills/yugen-ui/scripts/check-code.mjs, #498): runtime names per
+ * entry, and under "types" the type / interface names of every component module (they have no runtime value).
+ */
+async function exportsJson() {
+  const entries: Record<string, Record<string, unknown>> = {
+    "yugen-ui": await import("../src/lib"),
+    "yugen-ui/form": await import("../src/components/ui/HookForm/HookForm"),
+    "yugen-ui/dates": await import("../src/components/ui/dates"),
+    "yugen-ui/hooks": await import("../src/components/ui/hooks/Hooks"),
+  };
+  const names: Record<string, string[]> = Object.fromEntries(
+    Object.entries(entries).map(([entry, module]) => [entry, Object.keys(module).sort()]),
+  );
+  names.types = [...new Set(typeNames)].sort();
+  return `${JSON.stringify(names, null, 2)}\n`;
+}
+
+const outputs = new Map<string, string>([
+  [`${outDir}/components.md`, indexPage()],
+  [`${outDir}/exports.json`, await exportsJson()],
+]);
 for (const doc of docs) outputs.set(`${outDir}/components/${doc.slug}.md`, componentPage(doc));
 
 const generatedDir = path.join(root, outDir, "components");

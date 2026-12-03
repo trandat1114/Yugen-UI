@@ -1,0 +1,175 @@
+{
+  "skill_name": "yugen-ui",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In my Vite app that uses the yugen-ui package, create a SettingsForm component with fields for full name, email, and notification preferences (email, SMS, push) that apply immediately. Show validation errors for the required fields.",
+      "expected_output": "A form built from Field, Input and Switch, imports from yugen-ui, validation through Field.",
+      "files": [],
+      "expectations": [
+        "Imports components from \"yugen-ui\" only (package mode)",
+        "Wraps each text input in Field with label, and uses required on required fields",
+        "Shows errors with Field validationState=\"error\" and validationMessage, or with Form / HookForm, not hand-made text",
+        "Uses Switch with its label prop for the notification preferences",
+        "Lays the form out with flex or grid and gap-*, not space-y-*",
+        "Uses appearance=\"primary\" on the submit Button",
+        "check-code.mjs reports no problems"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Build a users table for an admin page: columns name, email, role and last active; search by name, sort by any column, select rows, 20 rows per page. Use Yugen UI.",
+      "expected_output": "A DataGrid with sortable columns and selectionMode, Pagination for 20 rows per page, a SearchBox for the filter.",
+      "files": [],
+      "expectations": [
+        "Uses DataGrid with sortable columns and selectionMode rather than building them on Table or a raw <table>",
+        "Pages with the Pagination component (pageCount, page, onPageChange)",
+        "Filters with SearchBox or an Input that has a label or aria-label",
+        "Does not add TanStack Table",
+        "Uses theme tokens only, no Tailwind palette colors",
+        "check-code.mjs reports no problems"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add a delete button to a project card that asks for confirmation in a dialog before deleting. Yugen UI, source mode (components in @/components/ui).",
+      "expected_output": "Dialog with DialogTrigger asChild, DialogSurface modalType=\"alert\", DialogTitle, DialogActions, a danger Button.",
+      "files": [],
+      "expectations": [
+        "Imports from \"@/components/ui\", not from \"yugen-ui\"",
+        "Uses Dialog, DialogTrigger asChild, DialogSurface and DialogTitle (no DialogHeader, DialogFooter or AlertDialog)",
+        "Uses DialogSurface modalType=\"alert\" for the confirmation",
+        "Puts the buttons in DialogActions, with DialogClose asChild for Cancel",
+        "Uses appearance=\"danger\" for the delete action, not variant=\"destructive\"",
+        "check-code.mjs reports no problems"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Create the shell of an analytics dashboard: a sidebar with Overview, Reports and Settings, a header with the page title and a user menu, and four KPI tiles on the overview page.",
+      "expected_output": "AppShell with its sidebar parts, Menu for the user menu, Stat (or Card) for the KPIs.",
+      "files": [],
+      "expectations": [
+        "Uses AppShell and its parts for the layout instead of a hand-made grid with a fixed sidebar",
+        "Builds the user menu with Menu, MenuTrigger asChild, MenuPopover and MenuItem with onSelect",
+        "Uses Avatar with name (no AvatarImage / AvatarFallback)",
+        "Uses Stat or Card for the KPI tiles, with the type ramp (text-title*, text-body1…) for any custom text",
+        "check-code.mjs reports no problems"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "After the user saves their profile, show a short confirmation, and an error with a retry action if the request fails. The app already has YugenProvider at the root.",
+      "expected_output": "toast() with intent success / error and an action, and a Toaster inside the root provider.",
+      "files": [],
+      "expectations": [
+        "Calls toast({ intent: \"success\", title, ... }) from yugen-ui (no sonner, no toast.success())",
+        "Uses intent \"error\" with action: { label, onClick } for the retry",
+        "Makes sure <Toaster /> is rendered inside the root YugenProvider (not the deprecated withToaster prop)",
+        "check-code.mjs reports no problems"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Add a date range filter to a sales report page, with presets like last 7 days and this month, in package mode.",
+      "expected_output": "DateRangePicker (or DateRangePresets) imported from yugen-ui/dates, inside a Field.",
+      "files": [],
+      "expectations": [
+        "Imports DateRangePicker or the presets component from \"yugen-ui/dates\", not from \"yugen-ui\"",
+        "Labels the control with Field or a label prop",
+        "Does not add another date library or a hand-made calendar",
+        "check-code.mjs reports no problems"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Make the order details page work in Arabic: right-to-left layout, a back button with an arrow at the start of the header, and a total aligned at the end.",
+      "expected_output": "dir=\"rtl\" on the provider, logical classes, mirrored arrow icon.",
+      "files": [],
+      "expectations": [
+        "Sets dir=\"rtl\" on YugenProvider (with applyToDocument) instead of only on a div",
+        "Uses logical classes (ms-*, me-*, ps-*, pe-*, text-start, text-end, start-*, end-*), no ml-* / mr-* / text-left / text-right",
+        "Mirrors the directional icon with rtl:-scale-x-100",
+        "check-code.mjs reports no problems"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Show a friendly empty state when a search returns no projects, with a button to clear the search.",
+      "expected_output": "Empty with EmptyMedia, EmptyTitle, EmptyDescription and EmptyContent holding the Button.",
+      "files": [],
+      "expectations": [
+        "Uses Empty and its parts (EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent)",
+        "Puts the clear action in EmptyContent as a Button",
+        "Uses tokens for any custom text color (text-foreground-*)",
+        "check-code.mjs reports no problems"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Create a sign-up form with react-hook-form and zod: name, email, password (min 8), plan (select) and accept terms. Show the server error 'email already taken' on the email field.",
+      "expected_output": "HookForm from yugen-ui/form with standardSchemaResolver, register for native controls, Controller for Checkbox, setError.",
+      "files": [],
+      "expectations": [
+        "Imports HookForm and standardSchemaResolver from \"yugen-ui/form\"",
+        "Passes form={useForm(...)} to HookForm and lets Field read errors by name (no manual validationState per field)",
+        "Uses register for Input and Select, and Controller with field.ref for Checkbox",
+        "Uses form.setError(\"email\", ...) for the server error",
+        "Uses Select with <option> children for the plan",
+        "check-code.mjs reports no problems"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Design three pricing cards (Free, Pro, Team) with a 'Most popular' badge on Pro and a call to action on each. It must look right in dark and high-contrast themes.",
+      "expected_output": "Card with CardHeader props, Badge appearance/color, primary Button on the highlighted plan, tokens only.",
+      "files": [],
+      "expectations": [
+        "Uses Card with CardHeader (header / description props), CardContent and CardFooter, no CardTitle / CardDescription",
+        "Uses Badge with appearance and color props, not className colors",
+        "Highlights Pro with tokens (for example border-brand-stroke or a brand Badge), no Tailwind palette colors",
+        "Has no dark: color overrides",
+        "check-code.mjs reports no problems"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Set up Yugen UI for a Vietnamese-language app: built-in strings in Vietnamese, dates and numbers formatted for Vietnam, date pickers included.",
+      "expected_output": "YugenProvider messages={{ ...messagesVi, calendar: calendarMessagesVi }} locale=\"vi-VN\".",
+      "files": [],
+      "expectations": [
+        "Passes messagesVi to YugenProvider messages and locale=\"vi-VN\"",
+        "Adds calendarMessagesVi from \"yugen-ui/dates\" for the date pickers",
+        "Does not translate component strings by hand (close buttons, pagination…)",
+        "check-code.mjs reports no problems"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Add Yugen UI (npm package) to my Next.js App Router project, with a saved light / dark theme and no flash on load.",
+      "expected_output": "theme.css import after tailwindcss, a client providers.tsx with YugenProvider and Toaster, yugenThemeScript and yugenHtmlAttributes in the root layout.",
+      "files": [],
+      "expectations": [
+        "Imports \"yugen-ui/theme.css\" after \"tailwindcss\" in app/globals.css",
+        "Puts YugenProvider (with <Toaster />) in a \"use client\" providers file rendered by app/layout.tsx",
+        "Uses yugenThemeScript() in <head> and yugenHtmlAttributes() on <html> to avoid the flash",
+        "Adds optimizePackageImports: [\"yugen-ui\"] to next.config",
+        "check-code.mjs reports no problems"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Convert this shadcn/ui card to Yugen UI: <Card><CardHeader><CardTitle>Notifications</CardTitle><CardDescription>3 unread</CardDescription><CardAction><Button variant=\"ghost\" size=\"icon\"><MoreHorizontal /></Button></CardAction></CardHeader><CardContent className=\"text-sm text-muted-foreground\">Meeting moved to 3 PM.</CardContent><CardFooter><Badge variant=\"secondary\">Calendar</Badge><Button variant=\"outline\" size=\"sm\" className=\"ml-auto\">View all</Button></CardFooter></Card>",
+      "expected_output": "CardHeader with header / description / action props, Button appearance and size, Badge appearance and color, tokens, ms-auto.",
+      "files": [],
+      "expectations": [
+        "Uses CardHeader header=, description= and action= props",
+        "Turns the icon button into Button appearance=\"subtle\" icon={...} aria-label=\"...\"",
+        "Uses size=\"small\" and appearance=\"outline\" on the View all button, and ms-auto instead of ml-auto",
+        "Replaces text-sm text-muted-foreground with text-body1 text-foreground-3",
+        "Uses Badge appearance and color instead of variant",
+        "check-code.mjs reports no problems"
+      ]
+    }
+  ]
+}

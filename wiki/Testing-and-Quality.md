@@ -45,7 +45,7 @@ again. Differences between engines are recorded on the docs page Browsers & plat
 | React 19: `Expected 1 arguments` on `useRef` | `useRef<T>()` with no initial value | `useRef<T \| undefined>(undefined)` |
 | `sync-templates --check` out of sync | a block or version changed without regenerating | `node scripts/sync-templates.mjs` |
 | `build-registry --github --check` out of date | a component, the theme, a runtime dependency (Dependabot too) or the version changed without regenerating | `npm run registry:github` |
-| `skills -- --check` out of date | a docs page (text, examples or props) changed without regenerating the skill reference | `npm run skills` |
+| `skills -- --check` out of date | a docs page (text, examples or props) or a public export changed without regenerating the skill reference | `npm run skills` |
 | `check:release` fails | missing news in `src/docs/news` / CHANGELOG | add `<version>.vi.md` and `.en.md`, a CHANGELOG entry |
 | `check:examples` fails | the example uses a variable that only exists in the docs file | add `setup: declarationsOf(RAW, [...])` |
 | axe: `aria-allowed-attr` | an ARIA attribute not valid for the role (e.g. `aria-orientation` on `<ol>`) | switch to `data-*` or the correct role |

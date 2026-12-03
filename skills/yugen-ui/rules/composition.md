@@ -159,4 +159,5 @@ Do not size them with classes: the component sets the size. Use the 20 px Fluent
 - Nothing to show: `Empty` › `EmptyMedia`, `EmptyTitle`, `EmptyDescription`, `EmptyContent` (the action), not a bare
   paragraph.
 - Loading: `Skeleton` in the shape of the content; a busy action: `Button loading`.
-- Long lists of rows: `DataGrid` (sorting, selection, paging, virtual rows); a simple read-only table: `Table`.
+- Rows to sort, select or scroll through: `DataGrid` (sorting, selection, virtual rows), with `Pagination` below it for
+  pages; a simple read-only table: `Table`.
