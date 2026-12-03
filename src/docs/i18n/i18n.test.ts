@@ -29,6 +29,7 @@ describe("docs i18n (en)", () => {
       "accessibility",
       "adaptive-overlays",
       "agent-trace",
+      "ai",
       "browser-support",
       "chat-ux",
       "cli",
