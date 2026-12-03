@@ -16,7 +16,8 @@ Check before writing any import:
 1. `yugen.json` at the project root has `"mode": "package"` or `"mode": "source"`.
 2. Without it: `yugen-ui` in `package.json` dependencies means package mode; a `components/ui/` folder with
    `Button/Button.tsx` and an `index.ts` barrel means source mode.
-3. `npx @yugen-ui/cli@latest doctor` reports the mode, React and Tailwind versions, the theme import and the provider.
+3. `npx @yugen-ui/cli@latest info --json` (CLI 0.10 or later) prints all of it as JSON: mode, versions, CSS entry,
+   provider file and copied components. `doctor` checks the setup and says what to fix.
 
 | | Package mode | Source mode |
 | --- | --- | --- |
@@ -33,7 +34,8 @@ Use one mode per project; never mix the two import styles. Setup, CSS, the provi
 - [references/components.md](references/components.md) lists every component by category with one line each. Open
   `references/components/<slug>.md` for the imports, props, do / don't and examples. These files are generated from the
   docs; trust them over memory.
-- `npx @yugen-ui/cli@latest list <query>` searches the registry.
+- `npx @yugen-ui/cli@latest list <query>` searches the registry; `npx @yugen-ui/cli@latest docs <component>` (CLI 0.10
+  or later) prints a component's reference page from the docs site.
 - In source mode, add components with the CLI (`add`) or `npx shadcn@latest add @yugen/<name>`. Do not write them by hand,
   and update copied files with `npx @yugen-ui/cli@latest diff` / `update`.
 
