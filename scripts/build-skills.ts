@@ -35,8 +35,9 @@ const lead = (doc: ComponentDoc) => {
 const name = (doc: ComponentDoc) => COMPONENTS_EN[doc.slug]?.name ?? doc.name;
 const isLabs = (doc: ComponentDoc) => doc.category === "Yugen Labs";
 
-/** Table cells: one line, `|` escaped. */
-const cell = (value: string | undefined) => (value ?? "").replace(/\s*\n\s*/g, " ").replace(/\|/g, "\\|").trim() || "—";
+/** Table cells: one line, `\` and `|` escaped. */
+const cell = (value: string | undefined) =>
+  (value ?? "").replace(/\s*\n\s*/g, " ").replace(/\\/g, "\\\\").replace(/\|/g, "\\|").trim() || "—";
 const fence = (code: string) => {
   const ticks = "`".repeat(Math.max(3, ...[...code.matchAll(/`+/g)].map((m) => m[0].length + 1)));
   return `${ticks}tsx\n${code.trim()}\n${ticks}`;
