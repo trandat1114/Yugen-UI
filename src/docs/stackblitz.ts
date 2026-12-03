@@ -90,7 +90,7 @@ const EXTRA_DEPS: Record<string, string> = {
 const DATE_TYPES = new Set(dateTypeNames);
 
 /** `@/components/ui/HookForm/HookForm` → `yugen-ui/form` (#162), `@/components/ui/dates` → `yugen-ui/dates` (#356), every other `@/components/ui…` → `yugen-ui`. */
-const toYugen = (s: string) =>
+export const toYugen = (s: string) =>
   s
     .replace(/(["'])@\/components\/ui\/HookForm\/HookForm\1/g, '"yugen-ui/form"')
     .replace(/(["'])@\/components\/ui\/dates\1/g, '"yugen-ui/dates"')

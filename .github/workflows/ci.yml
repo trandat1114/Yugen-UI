@@ -96,6 +96,8 @@ jobs:
       - run: node scripts/sync-templates.mjs --check
       # registry.json and registry/ (shadcn GitHub registry, #68) match src and package.json; fix: npm run registry:github
       - run: node scripts/build-registry.mjs --github --check
+      # skills/yugen-ui/references (agent skill, #495) match the docs registry; fix: npm run skills
+      - run: npm run skills -- --check
       # Icon có sẵn (src/components/ui/_internal/icons.tsx) khớp với các icon component đang import (#320).
       - run: node scripts/icons.mjs --check
       - run: npm run build:lib

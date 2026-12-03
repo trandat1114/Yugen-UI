@@ -106,6 +106,7 @@
     "dev": "vite",
     "registry": "node scripts/build-registry.mjs",
     "registry:github": "node scripts/build-registry.mjs --github",
+    "skills": "vite-node scripts/build-skills.ts",
     "contributors": "node scripts/contributors.mjs",
     "cli": "npm run build --prefix packages/cli && node packages/cli/dist/index.js",
     "build:docs": "npm run registry && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
