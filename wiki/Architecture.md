@@ -70,6 +70,9 @@ Theme / brand change through `data-theme` / `data-brand` on any element, so them
   English docs registry: an index by category and one Markdown file per component (import lines, do / don't, props,
   examples). Committed, checked in CI with `--check`. Never edit them by hand. `SKILL.md` and `rules/` next to it are
   written by hand (#494); `src/docs/skills.test.ts` checks that the components and theme classes they name exist.
+- **llms.txt**: the last step of `build:docs`, `scripts/build-llms.mjs`, publishes the same reference on the site:
+  `llms.txt` (guides and every component, absolute URLs of the build), `llms-full.txt` and `components/<slug>.md`.
+  Component pages link their Markdown version with `<link rel="alternate" type="text/markdown">` (#496).
 
 ## Key design decisions
 
