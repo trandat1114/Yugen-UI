@@ -1,7 +1,9 @@
 # @yugen-ui/cli
 
-## Unreleased
+## 0.9.0
 
+- `add`, `init` and `update` copy the source of yugen-ui 0.17.5, the version the templates use. Its `YugenProvider`
+  type-checks with TypeScript 5, so `next build` no longer fails on it.
 - `vite-saas`: pages opt in to a data layout with `layout: { width: "fluid", density: "compact" }` in `PAGES`, and a
   Customers page shows a DataGrid with the compact column picker (#411).
 - `add`, `init`, `update`, `diff`, `list` and `remove` read the registry of the `yugen-ui` version the templates use, from
