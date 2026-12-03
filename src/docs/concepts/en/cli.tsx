@@ -119,6 +119,8 @@ export default function Page() {
               ["theme --brand <hex>", "Generate a 16-step brand ramp into yugen-brand.css, with the Theme Designer's algorithm."],
               ["list [query]", "Components in the registry."],
               ["doctor", "Check React, Tailwind CSS v4, the theme import, yugen-ui.css, the yugen-ui version and YugenProvider."],
+              ["info [--json]", "Print the install mode, the versions, the CSS entry, the provider file and the copied components. Read-only, offline; --json for agents."],
+              ["docs <component>", "Print the Markdown reference of a component (imports, props, examples) from the docs site. --json for agents."],
             ]}
           />
           <P>
