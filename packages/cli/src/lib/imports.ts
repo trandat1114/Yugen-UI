@@ -21,10 +21,50 @@ export interface ModuleImport {
   kind: "named" | "namespace" | "star" | "dynamic" | "require" | "side-effect";
 }
 
-type Kind = "name" | "str" | "punct" | "value";
-interface Token {
+export type Kind = "name" | "str" | "punct" | "value";
+export interface Token {
   k: Kind;
   v: string;
+  /** Vị trí trong mã: [s, e). Với chuỗi là cả dấu nháy. */
+  s: number;
+  e: number;
+}
+
+/** Thuộc tính JSX `name`, `name="…"`, `name={…}`, `name=<el />`; `name: null` là spread `{...props}`. */
+export interface JsxAttr {
+  name: string | null;
+  /** [s, e): cả thuộc tính. */
+  s: number;
+  e: number;
+  nameEnd: number;
+  /** Giá trị, gồm dấu nháy / ngoặc nhọn. */
+  value: { kind: "str" | "expr" | "jsx"; s: number; e: number } | null;
+}
+
+/** Một phần tử JSX: thẻ mở (tên, thuộc tính), con và thẻ đóng. Fragment có `name` rỗng. */
+export interface JsxElement {
+  name: string;
+  /** Vị trí `<` của thẻ mở. */
+  s: number;
+  nameEnd: number;
+  attrs: JsxAttr[];
+  selfClosing: boolean;
+  /** Ngay sau `>` (hoặc `/>`) của thẻ mở. */
+  openEnd: number;
+  /** Vị trí `<` của thẻ đóng; -1 nếu tự đóng. */
+  closeStart: number;
+  end: number;
+}
+
+/**
+ * Vùng ngữ cảnh: template literal, mã (`${…}`, `{…}` trong JSX), thẻ mở JSX, chữ con của JSX. Vùng lồng nhau; vùng nhỏ
+ * nhất chứa một vị trí cho biết ở đó viết chú thích được không, và theo cú pháp nào.
+ */
+export interface Region {
+  /** `string`: chuỗi của thuộc tính JSX (có thể nhiều dòng). */
+  kind: "template" | "string" | "code" | "tag" | "text";
+  s: number;
+  e: number;
 }
 
 // Từ khoá đứng ngay trước một biểu thức: sau chúng `/` mở regex và `<` mở JSX.
@@ -38,9 +78,13 @@ const isDigit = (c: number) => c >= 48 && c <= 57;
 const isIdStart = (c: number) => (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 36 || c === 95 || c > 127;
 const isIdPart = (c: number) => isIdStart(c) || isDigit(c);
 
-class Lexer {
+export class Lexer {
   pos = 0;
   readonly tokens: Token[] = [];
+  readonly elements: JsxElement[] = [];
+  readonly regions: Region[] = [];
+  /** Phần chữ tĩnh của template literal: [s, e) không gồm backtick và `${…}`. */
+  readonly quasis: [number, number][] = [];
   readonly src: string;
   readonly jsx: boolean;
 
@@ -81,8 +125,9 @@ class Lexer {
     const s = this.src;
     let depth = 0;
     let prev: Token | undefined;
+    let start = this.pos;
     const push = (k: Kind, v: string) => {
-      prev = { k, v };
+      prev = { k, v, s: start, e: this.pos };
       this.tokens.push(prev);
     };
     const exprAllowed = () =>
@@ -90,26 +135,30 @@ class Lexer {
 
     while (this.pos < s.length) {
       if (this.skipTrivia()) continue;
+      start = this.pos;
       const c = this.at();
       if (c === 34 || c === 39) push("str", this.string(c));
       else if (c === 96) {
         const raw = this.template();
         push(raw === null ? "value" : "str", raw ?? "");
       } else if (isIdStart(c) || c === 35 /* # */) {
-        const start = this.pos++;
+        this.pos++;
         while (this.pos < s.length && isIdPart(this.at())) this.pos++;
         push("name", s.slice(start, this.pos));
       } else if (isDigit(c) || (c === 46 && isDigit(this.at(this.pos + 1)))) {
-        const start = this.pos++;
+        this.pos++;
         while (this.pos < s.length && (isIdPart(this.at()) || this.at() === 46)) this.pos++;
         push("value", s.slice(start, this.pos));
       } else if (c === 47 && exprAllowed() && this.regex()) push("value", "/regex/");
       else if (c === 60 && this.jsx && exprAllowed() && this.jsxStart()) {
-        const save = { pos: this.pos, tokens: this.tokens.length };
+        const save = { pos: this.pos, tokens: this.tokens.length, elements: this.elements.length, regions: this.regions.length, quasis: this.quasis.length };
         if (this.element()) push("value", "<jsx>");
         else {
           this.pos = save.pos + 1;
           this.tokens.length = save.tokens;
+          this.elements.length = save.elements;
+          this.regions.length = save.regions;
+          this.quasis.length = save.quasis;
           push("punct", "<");
         }
       } else if (c === 123) {
@@ -144,21 +193,37 @@ class Lexer {
 
   /** Template literal; phần `${…}` đọc như mã. Trả về nội dung khi không có `${}`, ngược lại null. */
   private template(): string | null {
+    const open = this.pos;
     const start = ++this.pos;
+    let quasi = start;
     let plain = true;
     while (this.pos < this.src.length) {
       const c = this.at();
       if (c === 92) this.pos += 2;
       else if (c === 96) {
+        this.quasis.push([quasi, this.pos]);
         const raw = this.src.slice(start, this.pos++);
+        this.regions.push({ kind: "template", s: open, e: this.pos });
         return plain ? raw : null;
       } else if (c === 36 && this.at(this.pos + 1) === 123) {
         plain = false;
+        this.quasis.push([quasi, this.pos]);
+        const expr = this.pos;
         this.pos += 2;
         this.code(true);
+        this.regions.push({ kind: "code", s: expr, e: this.pos });
+        quasi = this.pos;
       } else this.pos++;
     }
+    this.regions.push({ kind: "template", s: open, e: this.pos });
     return null;
+  }
+
+  /** `{…}` trong JSX (đang ở `{`): đọc như mã, ghi vùng. */
+  private jsxExpression() {
+    const start = this.pos++;
+    this.code(true);
+    this.regions.push({ kind: "code", s: start, e: this.pos });
   }
 
   /** Regex literal (đang ở `/`); false nếu tới cuối dòng mà chưa đóng (khi đó `/` là phép chia). */
@@ -233,13 +298,19 @@ class Lexer {
   /** Một phần tử JSX (đang ở `<`) gồm cả con; false nếu không đọc được như JSX (gọi bên ngoài sẽ quay lui). */
   private element(): boolean {
     const s = this.src;
+    const el: JsxElement = { name: "", s: this.pos, nameEnd: 0, attrs: [], selfClosing: false, openEnd: 0, closeStart: -1, end: 0 };
+    this.elements.push(el);
     this.pos++;
     this.skipTrivia();
     let name = "";
-    if (s[this.pos] === ">") this.pos++;
-    else {
+    if (s[this.pos] === ">") {
+      el.nameEnd = this.pos;
+      this.pos++;
+    } else {
       name = this.jsxName();
       if (!name) return false;
+      el.name = name;
+      el.nameEnd = this.pos;
       this.skipTrivia();
       if (s[this.pos] === "<" && !this.typeArgs()) return false;
       for (;;) {
@@ -249,55 +320,74 @@ class Lexer {
         if (c === "/") {
           if (s[this.pos + 1] !== ">") return false;
           this.pos += 2;
+          el.selfClosing = true;
+          el.openEnd = el.end = this.pos;
+          this.regions.push({ kind: "tag", s: el.s, e: this.pos });
           return true;
         }
         if (c === ">") {
           this.pos++;
           break;
         }
+        const start = this.pos;
         if (c === "{") {
-          this.pos++;
-          this.code(true);
+          this.jsxExpression();
+          el.attrs.push({ name: null, s: start, e: this.pos, nameEnd: start, value: null });
           continue;
         }
-        if (!this.jsxName()) return false;
+        const attr = this.jsxName();
+        if (!attr) return false;
+        const nameEnd = this.pos;
         this.skipTrivia();
-        if (s[this.pos] !== "=") continue;
+        if (s[this.pos] !== "=") {
+          el.attrs.push({ name: attr, s: start, e: nameEnd, nameEnd, value: null });
+          continue;
+        }
         this.pos++;
         this.skipTrivia();
         const v = s[this.pos];
+        const vs = this.pos;
+        let kind: "str" | "expr" | "jsx";
         if (v === '"' || v === "'") {
           const end = s.indexOf(v, this.pos + 1);
           if (end === -1) return false;
           this.pos = end + 1;
+          this.regions.push({ kind: "string", s: vs, e: this.pos });
+          kind = "str";
         } else if (v === "{") {
-          this.pos++;
-          this.code(true);
+          this.jsxExpression();
+          kind = "expr";
         } else if (v === "<") {
           if (!this.element()) return false;
+          kind = "jsx";
         } else return false;
+        el.attrs.push({ name: attr, s: start, e: this.pos, nameEnd, value: { kind, s: vs, e: this.pos } });
       }
     }
+    el.openEnd = this.pos;
+    this.regions.push({ kind: "tag", s: el.s, e: this.pos });
     // Con: chữ (kể cả ' " // /* `), {biểu thức}, phần tử con, rồi thẻ đóng cùng tên.
     for (;;) {
       const c = s[this.pos];
       if (c === undefined) return false;
-      if (c === "{") {
-        this.pos++;
-        this.code(true);
-      } else if (c === "<") {
+      if (c === "{") this.jsxExpression();
+      else if (c === "<") {
         let i = this.pos + 1;
         while (isSpace(this.at(i))) i++;
         if (s[i] !== "/") {
           if (!this.element()) return false;
           continue;
         }
+        const closeStart = this.pos;
         this.pos = i + 1;
         this.skipTrivia();
         const close = s[this.pos] === ">" ? "" : this.jsxName();
         this.skipTrivia();
         if (close !== name || s[this.pos] !== ">") return false;
         this.pos++;
+        el.closeStart = closeStart;
+        el.end = this.pos;
+        this.regions.push({ kind: "text", s: el.openEnd, e: closeStart });
         return true;
       } else this.pos++;
     }

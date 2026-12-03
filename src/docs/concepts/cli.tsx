@@ -8,6 +8,7 @@ import {
   CLI_CONFIG,
   CLI_CREATE,
   CLI_DOCTOR,
+  CLI_MIGRATE,
   CLI_DOCTOR_OUTPUT,
   CLI_INIT,
   CLI_INIT_SOURCE,
@@ -115,6 +116,7 @@ export default function Page() {
               ["diff [tên…]", "So mã đã chép với registry và in diff; không sửa gì."],
               ["update [tên…]", "Áp bản registry cho mã đã chép: xem diff, hỏi lại rồi ghi."],
               ["remove <tên…>", "Xoá file của component mà không file nào khác còn import."],
+              ["migrate [đường dẫn…]", "Sửa code của app khỏi các API 0.x đã deprecate và 1.0 gỡ bỏ. In diff rồi hỏi; --dry-run để xem trước."],
               ["css", "Ghi yugen-ui.css: chỉ CSS của các component mà mã của app import (chế độ package)."],
               ["theme --brand <hex>", "Sinh brand ramp 16 bậc vào yugen-brand.css, cùng thuật toán với Theme Designer."],
               ["list [từ khoá]", "Danh sách component trong registry."],
@@ -270,6 +272,31 @@ export default function Page() {
             được import mà thiếu file sources khi bạn tự viết các dòng <C>theme-core.css</C>, bản <C>yugen-ui</C> đã cài so với bản mới
             nhất trên npm, thư mục component và <C>cn.ts</C> ở chế độ source, có dùng <C>YugenProvider</C>.
           </P>
+        </div>
+      </DocSection>
+
+      <DocSection id="migrate" title="Bỏ các API đã deprecate" description="Sửa code của app trước khi 1.0 gỡ những gì 0.x đã deprecate.">
+        <div className="flex flex-col gap-4">
+          <PackageManagerTabs packages={CLI_MIGRATE} command="dlx" />
+          <P>
+            Không truyền đường dẫn thì lệnh đọc <C>src</C>, <C>app</C> và <C>pages</C>; component đã chép để <C>update</C> lo. Lệnh in diff và
+            hỏi trước khi ghi; <C>--dry-run</C> dừng sau khi in diff. Chỗ nào không sửa an toàn được thì có chú thích{" "}
+            <C>// TODO(yugen 1.0)</C>, liệt kê ở cuối. Chạy lần hai không đổi gì.
+          </P>
+          <Table
+            head={["Thay đổi", "Làm gì"]}
+            rows={[
+              ["messages-vi", "dialogMessages và các export messages khác của 0.x thành dialogMessagesVi… (cùng chuỗi tiếng Việt)."],
+              ["dispatch-toast", "dispatchToast thành toast."],
+              ["dates-entry", "DatePicker, DateRangePicker, Calendar và messages của chúng chuyển từ import gốc sang /dates."],
+              ["props", "Props đổi tên: emptyMessage, circular, autoplay / prevLabel (CarouselNavContainer), variant (List), layout (TeachingPopover), onSelectedChange, onSelectDate / onSelectRange, vertical của Divider, hideValue của Rating."],
+              ["values", "Giá trị cũ: gap XS…XL của Carousel, size \"hero\" của Stat, intent \"danger\" của TimelineItem."],
+              ["provider-toaster", "withToaster của YugenProvider thành con <Toaster />."],
+              ["toast-options", "hideDismiss: true thành dismissible: false."],
+              ["spacing", "Class spacing viết hoa (p-M, gap-XS…) trong className và cn() / cva() thành thang số (p-3, gap-1…)."],
+              ["TODO", "Props của react-day-picker mà Calendar gỡ, helper nội bộ, giá trị cũ dạng biểu thức, alias spacing trong chuỗi khác."],
+            ]}
+          />
         </div>
       </DocSection>
 
