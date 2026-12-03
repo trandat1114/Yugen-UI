@@ -1,4 +1,4 @@
-import { REGISTRY_URL } from "../install";
+import { GITHUB_REGISTRY, REGISTRY_URL } from "../install";
 import { templateCommand } from "../templates";
 
 /** Code mẫu dùng chung cho Bắt đầu nhanh & shadcn CLI (bản tiếng Việt và tiếng Anh) — một nơi sửa khi đổi lệnh. */
@@ -48,6 +48,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 export const SHADCN_INIT = `shadcn@latest init ${REGISTRY_URL}/init.json`;
 export const SHADCN_INIT_NEXT = `shadcn@latest init ${REGISTRY_URL}/init-next.json`;
 export const SHADCN_ADD = `shadcn@latest add ${REGISTRY_URL}/button.json ${REGISTRY_URL}/dialog.json`;
+
+export const SHADCN_GITHUB = `shadcn@latest add ${GITHUB_REGISTRY}/button ${GITHUB_REGISTRY}/dialog`;
 
 export const SHADCN_EXISTING = `shadcn@latest add ${REGISTRY_URL}/theme.json ${REGISTRY_URL}/button.json`;
 

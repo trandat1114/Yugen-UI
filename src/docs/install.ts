@@ -1,7 +1,7 @@
 import uiExports from "virtual:yugen-ui-exports";
 import * as Ramp from "@/lib/brandRamp";
 import * as Tokens from "@/lib/tokenExport";
-import { homepage } from "../../package.json";
+import { homepage, repository } from "../../package.json";
 
 /** Mọi tên runtime mà `import { … } from "yugen-ui"` cung cấp (barrel + cn + brand ramp + token export). */
 export const exportNames = () => [...uiExports.barrel, ...Object.keys(Ramp), ...Object.keys(Tokens), "cn"];
@@ -25,6 +25,8 @@ export const DATES_PEER = "react-day-picker";
 const FOLDER_OF = uiExports.folders;
 
 export const REGISTRY_URL = `${homepage.replace(/\/$/, "")}/r`;
+/** The repository is also a shadcn GitHub registry (registry.json at its root, #68): owner/repo, e.g. trandat1114/Yugen-UI. */
+export const GITHUB_REGISTRY = new URL(repository.url.replace(/^git\+/, "")).pathname.slice(1).replace(/\.git$/, "");
 
 /** Cùng quy tắc với scripts/build-registry.mjs: "MessageScroller" → "message-scroller". */
 export const registryItemName = (folder: string) =>

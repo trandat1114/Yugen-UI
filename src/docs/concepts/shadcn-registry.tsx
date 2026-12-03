@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { MessageBar, PackageManagerTabs, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui";
 import { DocSection } from "../blocks";
 import { CodeBlock } from "../CodeBlock";
-import { REGISTRY_URL } from "../install";
-import { NAMESPACE, SHADCN_ADD, SHADCN_EXISTING, SHADCN_INIT, SHADCN_INIT_NEXT } from "./_snippets";
+import { GITHUB_REGISTRY, REGISTRY_URL } from "../install";
+import { NAMESPACE, SHADCN_ADD, SHADCN_EXISTING, SHADCN_GITHUB, SHADCN_INIT, SHADCN_INIT_NEXT } from "./_snippets";
 import { docsPath } from "../router";
 
 function P({ children }: { children: ReactNode }) {
@@ -130,6 +130,21 @@ export default function Page() {
           </P>
           <CodeBlock code={NAMESPACE} />
           <PackageManagerTabs packages="shadcn@latest add @yugen/button @yugen/chart @yugen/sheet" command="dlx" />
+        </div>
+      </DocSection>
+
+      <DocSection id="github" title="Cài từ GitHub" description="Cùng các item, gọi theo tên repo. Không cần cấu hình.">
+        <div className="flex flex-col gap-4">
+          <P>
+            Viết item theo dạng <C>{GITHUB_REGISTRY}/&lt;item&gt;</C>. Với dự án mới, init là <C>{GITHUB_REGISTRY}/init</C> (Next.js:{" "}
+            <C>init-next</C>).
+          </P>
+          <PackageManagerTabs packages={SHADCN_GITHUB} command="dlx" />
+          <P>
+            CLI tải từng file từ nhánh <C>main</C> nên chậm hơn cách dùng URL ở trên, và cần có Git. Thêm tag như <C>#v&lt;version&gt;</C> chỉ
+            ghim item bạn gọi; các item nó phụ thuộc vẫn lấy từ <C>main</C>. Cần cố định phiên bản thì dùng{" "}
+            <A href={docsPath("/concepts/cli")}>@yugen-ui/cli</A>.
+          </P>
         </div>
       </DocSection>
 
