@@ -70,6 +70,7 @@ export const CONCEPTS_EN: Record<string, { title: string; lead?: string; toc?: R
       css: "Only the CSS you use",
       theme: "Brand color",
       doctor: "Check the setup",
+      migrate: "Move off deprecated APIs",
       config: "yugen.json and the registry",
       network: "Network, files and checksums",
       options: "Common options",

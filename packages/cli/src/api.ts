@@ -11,6 +11,7 @@ import { docs } from "./commands/docs.js";
 import { info } from "./commands/info.js";
 import { init } from "./commands/init.js";
 import { list } from "./commands/list.js";
+import { migrate } from "./commands/migrate.js";
 import { remove } from "./commands/remove.js";
 import { theme } from "./commands/theme.js";
 import { update } from "./commands/update.js";
@@ -125,6 +126,15 @@ const COMMANDS: Record<string, Command> = {
     summary: "Delete copied component files that nothing else imports",
     options: { ...COMMON, "dry-run": { type: "boolean" }, registry: { type: "string" } },
     help: ["    --dry-run           List what would be deleted", "    --registry <url>    Registry URL or local directory"],
+  },
+  migrate: {
+    usage: "yugen migrate [paths...] [options]",
+    summary: "Rewrite app code that uses APIs deprecated in 0.x and removed in 1.0",
+    options: { ...COMMON, "dry-run": { type: "boolean" } },
+    help: [
+      "    (no paths)          The app code: src, app and pages (copied components are left to `yugen update`)",
+      "    --dry-run           Print the diff and the places to finish by hand, write nothing",
+    ],
   },
   css: {
     usage: "yugen css [options]",
@@ -322,6 +332,11 @@ export async function run(argv: string[]): Promise<number> {
       case "remove":
         banner();
         await remove({ cwd, names: positionals, dryRun: bool("dry-run"), registry: str("registry") }, ctx);
+        p.outro("Done");
+        return 0;
+      case "migrate":
+        banner();
+        await migrate({ cwd, paths: positionals, dryRun: bool("dry-run") }, ctx);
         p.outro("Done");
         return 0;
       case "css": {

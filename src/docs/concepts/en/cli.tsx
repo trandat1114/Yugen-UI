@@ -8,6 +8,7 @@ import {
   CLI_CONFIG,
   CLI_CREATE,
   CLI_DOCTOR,
+  CLI_MIGRATE,
   CLI_DOCTOR_OUTPUT,
   CLI_INIT,
   CLI_INIT_SOURCE,
@@ -115,6 +116,7 @@ export default function Page() {
               ["diff [names…]", "Compare copied source with the registry and print the diff. Changes nothing."],
               ["update [names…]", "Apply the registry version to copied source: shows the diff, asks, then writes."],
               ["remove <names…>", "Delete a component's files that nothing else imports."],
+              ["migrate [paths…]", "Rewrite app code off the APIs 0.x deprecated and 1.0 removes. Shows the diff and asks; --dry-run to preview."],
               ["css", "Write yugen-ui.css: only the CSS of the components your code imports (package mode)."],
               ["theme --brand <hex>", "Generate a 16-step brand ramp into yugen-brand.css, with the Theme Designer's algorithm."],
               ["list [query]", "Components in the registry."],
@@ -268,6 +270,31 @@ export default function Page() {
             date), components imported without their sources file when you write the <C>theme-core.css</C> lines by hand, the installed{" "}
             <C>yugen-ui</C> against the latest on npm, the component folder and <C>cn.ts</C> in source mode, and a <C>YugenProvider</C>.
           </P>
+        </div>
+      </DocSection>
+
+      <DocSection id="migrate" title="Move off deprecated APIs" description="Rewrites app code before 1.0 removes what 0.x deprecated.">
+        <div className="flex flex-col gap-4">
+          <PackageManagerTabs packages={CLI_MIGRATE} command="dlx" />
+          <P>
+            Without paths it reads <C>src</C>, <C>app</C> and <C>pages</C>; copied components are left to <C>update</C>. It prints the diff and
+            asks before writing; <C>--dry-run</C> stops after the diff. What it cannot rewrite safely gets a{" "}
+            <C>// TODO(yugen 1.0)</C> comment, listed at the end. Running it twice changes nothing.
+          </P>
+          <Table
+            head={["Change", "What it does"]}
+            rows={[
+              ["messages-vi", "dialogMessages and the other 0.x message exports become dialogMessagesVi… (same Vietnamese strings)."],
+              ["dispatch-toast", "dispatchToast becomes toast."],
+              ["dates-entry", "DatePicker, DateRangePicker, Calendar and their messages move from the root import to /dates."],
+              ["props", "Renamed props: emptyMessage, circular, autoplay / prevLabel (CarouselNavContainer), variant (List), layout (TeachingPopover), onSelectedChange, onSelectDate / onSelectRange, Divider vertical, Rating hideValue."],
+              ["values", "Old values: Carousel gap XS…XL, Stat size \"hero\", TimelineItem intent \"danger\"."],
+              ["provider-toaster", "YugenProvider withToaster becomes a <Toaster /> child."],
+              ["toast-options", "hideDismiss: true becomes dismissible: false."],
+              ["spacing", "Upper-case spacing classes (p-M, gap-XS…) in className and cn() / cva() become the numeric scale (p-3, gap-1…)."],
+              ["TODO", "Removed Calendar props from react-day-picker, internal helpers, dynamic old values, spacing aliases in other strings."],
+            ]}
+          />
         </div>
       </DocSection>
 
