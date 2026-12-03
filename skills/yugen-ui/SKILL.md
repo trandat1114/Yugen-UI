@@ -41,7 +41,7 @@ Use one mode per project; never mix the two import styles. Setup, CSS, the provi
 | --- | --- |
 | Pick one of many options, with search | `Combobox` (`options`, `multiselect`, `freeform`) |
 | Native dropdown | `Select` with `<option>` children |
-| Table with sorting, selection, paging | `DataGrid`; static rows: `Table` |
+| Table with sorting and selection | `DataGrid` (+ `Pagination` for pages); static rows: `Table` |
 | Date, range, time | `DatePicker`, `DateRangePicker` from the dates entry; `TimePicker` from the main one |
 | Status message in the page | `MessageBar` (`intent`) |
 | Short confirmation after an action | `toast({ intent, title, body })` with `<Toaster />` at the root |
@@ -86,7 +86,20 @@ The most common mistakes:
 - lucide icons are fine, but the Fluent look comes from `@fluentui/react-icons` (`Delete20Regular`), passed through the
   `icon` prop.
 
-## 5. Docs
+## 5. Check the code
 
-- Site: https://trandat1114.github.io/Yugen-UI/ (component pages at `/components/<slug>`).
+After writing or changing UI code, run the checker that ships with this skill (Node, no install):
+
+```bash
+node <this skill folder>/scripts/check-code.mjs src
+```
+
+It reports Tailwind palette and scale classes, `dark:` color overrides, shadcn/ui props, names Yugen does not export,
+mixed install modes, dialogs without a title and icon-only buttons without a label. Fix what it reports, then run the
+project's typecheck.
+
+## 6. Docs
+
+- Site: https://trandat1114.github.io/Yugen-UI/ (component pages at `/components/<slug>`, Markdown at
+  `/components/<slug>.md`, everything for agents at `/llms.txt`).
 - Migration from shadcn/ui: `/concepts/migration-shadcn`; theming: `/concepts/theming`; Next.js and SSR: `/concepts/ssr`.

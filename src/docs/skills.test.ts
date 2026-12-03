@@ -87,6 +87,20 @@ describe("agent skill", () => {
     expect([...unknown]).toEqual([]);
   });
 
+  it("has evals with unique ids and checkable expectations", () => {
+    const { skill_name, evals } = JSON.parse(read("evals/evals.json")) as {
+      skill_name: string;
+      evals: { id: number; prompt: string; expected_output: string; expectations: string[] }[];
+    };
+    expect(skill_name).toBe("yugen-ui");
+    expect(evals.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(evals.map((e) => e.id)).size).toBe(evals.length);
+    for (const e of evals) {
+      expect(e.prompt.length).toBeGreaterThan(30);
+      expect(e.expectations.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it("links resolve", () => {
     const broken: string[] = [];
     for (const file of files) {

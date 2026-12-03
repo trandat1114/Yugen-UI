@@ -60,7 +60,7 @@ npm run dev          # docs site at http://localhost:5173
 | `npm run check:props` | Props tables in the docs match the real types |
 | `npm run registry` | Generates the shadcn registry into `public/r/` (runs inside `build:docs`) |
 | `npm run registry:github` | Regenerates `registry.json` and `registry/` (shadcn GitHub registry). Run it after changing a component, `src/lib`, the theme CSS or a runtime dependency, and commit the result |
-| `npm run skills` | Regenerates the component reference of the agent skill (`skills/yugen-ui/references/`) from the docs registry. Run it after changing a docs page (text, examples or props) and commit the result |
+| `npm run skills` | Regenerates the component reference of the agent skill (`skills/yugen-ui/references/`) and its list of exports from the docs registry and the library entries. Run it after changing a docs page (text, examples or props) or a public export, and commit the result |
 | `npm run contributors` | Refreshes `src/docs/contributors.json` from GitHub (needs `GITHUB_TOKEN`) |
 | `npm run version-packages` | (maintainers) Versions from changesets and syncs templates, the GitHub registry and the lockfile |
 | `node scripts/sync-templates.mjs` | Regenerates `templates/` from the blocks and `src/docs/template-library/` (`--check` to verify) |
@@ -366,7 +366,7 @@ npm run dev          # trang docs tại http://localhost:5173
 | `npm run check:props` | Bảng props trên docs khớp type thật |
 | `npm run registry` | Sinh registry shadcn vào `public/r/` (tự chạy trong `build:docs`) |
 | `npm run registry:github` | Sinh lại `registry.json` và `registry/` (GitHub registry của shadcn). Chạy sau khi sửa component, `src/lib`, CSS của theme hoặc dependency runtime, rồi commit kết quả |
-| `npm run skills` | Sinh lại tài liệu component của agent skill (`skills/yugen-ui/references/`) từ docs registry. Chạy sau khi sửa trang docs (chữ, ví dụ hoặc props), rồi commit kết quả |
+| `npm run skills` | Sinh lại tài liệu component của agent skill (`skills/yugen-ui/references/`) và danh sách export từ docs registry và các entry của thư viện. Chạy sau khi sửa trang docs (chữ, ví dụ hoặc props) hoặc một export công khai, rồi commit kết quả |
 | `npm run contributors` | Làm mới `src/docs/contributors.json` từ GitHub (cần `GITHUB_TOKEN`) |
 | `npm run version-packages` | (maintainer) Đánh số phiên bản từ changeset + đồng bộ templates, GitHub registry & lockfile |
 | `node scripts/sync-templates.mjs` | Sinh lại `templates/` từ block và `src/docs/template-library/` (`--check` để kiểm tra) |
