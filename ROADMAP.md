@@ -4,7 +4,7 @@
 
 *Tiếng Việt: [xem bên dưới](#tiếng-việt).*
 
-Plans for each release, updated 2026-11-26. Each release is a GitHub milestone; priority, size and
+Plans for each release, updated 2026-12-03. Each release is a GitHub milestone; priority, size and
 dependencies are in the [GitHub Project](https://github.com/users/trandat1114/projects/6). `[x]` done, `[~]` in progress, `[ ]` planned.
 
 Want to pick something up? Comment on the issue before you start. The same roadmap is on the
@@ -31,7 +31,7 @@ Stable API. No fixed date: ships when the readiness checklist is done.
 
 Not scheduled yet.
 
-- [ ] Register @yugen in the shadcn registry index (#68)
+- [x] Install from GitHub with the shadcn CLI (instead of an @yugen entry in the registry index) (#68)
 - [ ] Under consideration: Figma kit, Sakura icon set
 
 ## Released
@@ -69,7 +69,7 @@ Details on What's new (`/news`) and in `CHANGELOG.md`.
 
 ## Tiếng Việt
 
-Kế hoạch theo từng bản phát hành, cập nhật 2026-11-26. Mỗi bản là một milestone trên GitHub; ưu tiên, độ lớn và
+Kế hoạch theo từng bản phát hành, cập nhật 2026-12-03. Mỗi bản là một milestone trên GitHub; ưu tiên, độ lớn và
 phụ thuộc nằm ở [GitHub Project](https://github.com/users/trandat1114/projects/6). `[x]` đã xong, `[~]` đang làm, `[ ]` dự kiến.
 
 Muốn nhận một mục? Bình luận vào issue trước khi bắt tay làm. Trang [Cộng đồng](https://trandat1114.github.io/Yugen-UI/vi/community) có cùng lộ trình.
@@ -95,7 +95,7 @@ API ổn định. Chưa định ngày: phát hành khi danh sách điều kiện
 
 Chưa xếp lịch.
 
-- [ ] Đăng ký @yugen vào danh mục registry của shadcn (#68)
+- [x] Cài từ GitHub bằng shadcn CLI (thay cho mục @yugen trong danh mục registry) (#68)
 - [ ] Đang cân nhắc: bộ Figma, gói icon Sakura
 
 ### Đã phát hành

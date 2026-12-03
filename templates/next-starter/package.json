@@ -14,7 +14,7 @@
     "yugen-ui": "^0.17.5"
   },
   "devDependencies": {
-    "@yugen-ui/cli": "^0.8.0",
+    "@yugen-ui/cli": "^0.9.0",
     "@tailwindcss/postcss": "^4.0.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.3.0",
