@@ -67,7 +67,8 @@ Theme / brand đổi bằng `data-theme` / `data-brand` trên bất kỳ phần 
   (`trandat1114/Yugen-UI/<item>`) thẳng từ repo. Không sửa tay.
 - **Tài liệu của agent skill**: `scripts/build-skills.ts` (`npm run skills`) ghi `skills/yugen-ui/references/` từ bản tiếng
   Anh của docs registry: một trang mục lục theo nhóm và một file Markdown cho mỗi component (dòng import, nên / không nên,
-  props, ví dụ). Được commit, CI kiểm bằng `--check`. Không sửa tay.
+  props, ví dụ). Được commit, CI kiểm bằng `--check`. Không sửa tay. `SKILL.md` và `rules/` bên cạnh được viết tay (#494);
+  `src/docs/skills.test.ts` kiểm các component và class theme mà chúng nhắc tới đều có thật.
 
 ## Quyết định thiết kế chính
 

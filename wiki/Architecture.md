@@ -68,7 +68,8 @@ Theme / brand change through `data-theme` / `data-brand` on any element, so them
   (`trandat1114/Yugen-UI/<item>`) straight from the repository. Never edit them by hand.
 - **Agent skill reference**: `scripts/build-skills.ts` (`npm run skills`) writes `skills/yugen-ui/references/` from the
   English docs registry: an index by category and one Markdown file per component (import lines, do / don't, props,
-  examples). Committed, checked in CI with `--check`. Never edit them by hand.
+  examples). Committed, checked in CI with `--check`. Never edit them by hand. `SKILL.md` and `rules/` next to it are
+  written by hand (#494); `src/docs/skills.test.ts` checks that the components and theme classes they name exist.
 
 ## Key design decisions
 
