@@ -8,6 +8,7 @@
 @source not "../.github";
 @source not "../registry";
 @source not "../registry.json";
+@source not "../skills";
 /* Tin của trang Có gì mới (#261): chữ thường, không có class. */
 @source not "./docs/news";
 
