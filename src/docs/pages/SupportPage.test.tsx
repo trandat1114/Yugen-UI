@@ -26,7 +26,10 @@ describe("support page (#183)", () => {
           links: [{ label: "Ko-fi", href: "https://ko-fi.com/example", note: { en: "One-time", vi: "Một lần" } }],
           qr: { src: "support/vietqr.png", alt: { en: "VietQR", vi: "VietQR" } },
           message: null,
-          supporters: [{ name: "Alex" }],
+          supporters: [
+            { name: "Alex" },
+            { name: "@octocat", href: "https://github.com/octocat" },
+          ],
         }}
       />,
     );
@@ -35,6 +38,8 @@ describe("support page (#183)", () => {
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
     expect(screen.getByRole("img", { name: "VietQR" })).toHaveAttribute("src", "/support/vietqr.png");
     expect(screen.getByText("Alex")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "@octocat" })).toHaveAttribute("href", "https://github.com/octocat");
+    expect(document.querySelector('img[src="https://github.com/octocat.png?size=80"]')).toBeInTheDocument();
   });
 
   it("shows GitHub Sponsors as a channel beside VietQR, not again in the link list", () => {
