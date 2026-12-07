@@ -42,6 +42,7 @@ blocks, concepts and a Theme Designer, in English and Vietnamese. What comes nex
 - [Theming](#theming)
 - [RTL](#rtl)
 - [Copy-paste mode](#copy-paste-mode)
+- [Use with AI](#use-with-ai)
 - [Next.js](#nextjs-app-router)
 - [Package contents](#package-contents)
 - [Yugen Labs](#yugen-labs)
@@ -273,6 +274,19 @@ npx @yugen-ui/cli@latest list                        # components in the registr
 npx @yugen-ui/cli@latest css                         # yugen-ui.css: only the CSS of the components you import
 npx @yugen-ui/cli@latest doctor                      # check React, Tailwind v4, the theme import, versions, YugenProvider
 ```
+
+## Use with AI
+
+Coding agents tend to write Yugen UI from memory and mix it up with shadcn/ui. The repository ships an agent skill
+(`skills/yugen-ui`: rules, a component reference generated from the docs, and a code checker) for Claude Code, Codex,
+Cursor and other agents that read `SKILL.md`:
+
+```bash
+npx skills add trandat1114/Yugen-UI
+```
+
+The docs site also publishes [`llms.txt`](https://trandat1114.github.io/Yugen-UI/llms.txt) and a Markdown version of
+every component page. More on the [Use with AI](https://trandat1114.github.io/Yugen-UI/concepts/ai) page.
 
 ## Next.js (App Router)
 
@@ -582,6 +596,19 @@ npx @yugen-ui/cli@latest list                        # danh sách component tron
 npx @yugen-ui/cli@latest css                         # yugen-ui.css: chỉ CSS của các component bạn import
 npx @yugen-ui/cli@latest doctor                      # kiểm tra React, Tailwind v4, import theme, phiên bản, YugenProvider
 ```
+
+### Dùng với AI
+
+Agent viết code thường dùng Yugen UI theo trí nhớ và nhầm với shadcn/ui. Repo có sẵn một agent skill (`skills/yugen-ui`:
+quy tắc, tài liệu component sinh từ docs và công cụ kiểm tra code) cho Claude Code, Codex, Cursor và các agent khác đọc
+được `SKILL.md`:
+
+```bash
+npx skills add trandat1114/Yugen-UI
+```
+
+Trang docs cũng có [`llms.txt`](https://trandat1114.github.io/Yugen-UI/llms.txt) và bản Markdown của mọi trang component.
+Xem thêm ở trang [Dùng với AI](https://trandat1114.github.io/Yugen-UI/vi/concepts/ai).
 
 ### Next.js (App Router)
 

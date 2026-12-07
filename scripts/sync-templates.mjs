@@ -1153,6 +1153,29 @@ src/
 ${generatedFrom(t)}
 `;
 
+/**
+ * AGENTS.md of every template (#499): what a coding agent must know before touching the app. English only, because
+ * agents read it; it points to the skill and llms.txt for the rest.
+ */
+const agents = (t) => `# Notes for coding agents
+
+This app is built with [Yugen UI](https://trandat1114.github.io/Yugen-UI/), a React component library with the Fluent 2
+design language on Tailwind CSS v4. It uses the npm package (package mode).
+
+- Import components from \`yugen-ui\`; \`HookForm\` from \`yugen-ui/form\`, date pickers from \`yugen-ui/dates\`. There is no
+  \`@/components/ui\` folder: do not create one or copy component source into the app.
+- Check the component list before writing UI: https://trandat1114.github.io/Yugen-UI/llms.txt. One component's
+  reference as Markdown: \`npx @yugen-ui/cli@latest docs <component>\`.
+- Use theme tokens (\`bg-background-1\`, \`text-foreground-3\`, \`border-stroke-2\`, \`text-body1\`, \`rounded-medium\`).
+  Tailwind's colors, text sizes, radii and shadows are not defined, and \`dark:\` color overrides are not needed.
+- Change the look with props (\`appearance\`, \`size\`, \`color\`, \`intent\`); \`className\` is for layout.
+- \`${t.framework === "next" ? "src/app/yugen-ui.css" : "src/yugen-ui.css"}\` holds only the CSS of the components the code imports.
+  ${
+  t.framework === "next" ? "The npm scripts regenerate it with `yugen css`" : "The `yugenCss()` plugin in `vite.config.ts` rewrites it"
+} when the imports change; do not edit it by hand.
+- For the full rules and a code checker, install the agent skill: \`npx skills add trandat1114/Yugen-UI\`.
+`;
+
 const readme = (t) =>
   t.app
     ? README[t.app](t)
@@ -1288,6 +1311,7 @@ process.on("SIGTERM", () => stop(0));
     "public/favicon.svg": read(path.join(root, "public/favicon.svg")),
     "public/robots.txt": "User-agent: *\nAllow: /\n",
     "README.md": readme(t),
+    "AGENTS.md": agents(t),
     ...nextAppFiles,
   };
 }
@@ -1398,6 +1422,7 @@ export default defineConfig({
     "src/yugen-ui.css": leanCss(appFiles, t.app ? "" : blocksMain(blocks)),
     "src/main.tsx": t.app ? appMain : blocksMain(blocks),
     "README.md": readme(t),
+    "AGENTS.md": agents(t),
     // vite.config.ts riêng của app (nếu có) ghi đè bản mặc định ở trên.
     ...appFiles,
     ...blockFiles,

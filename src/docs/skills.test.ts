@@ -9,6 +9,8 @@ import { describe, expect, it } from "vitest";
 import * as ui from "@/components/ui";
 import * as dates from "@/components/ui/dates";
 import * as hookForm from "@/components/ui/HookForm/HookForm";
+import { CHECK_CODE, CLI_DOCS, CLI_INFO, SKILLS_ADD } from "./concepts/_snippets";
+import { GITHUB_REGISTRY } from "./install";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const skillDir = path.join(root, "skills", "yugen-ui");
@@ -99,6 +101,15 @@ describe("agent skill", () => {
       expect(e.prompt.length).toBeGreaterThan(30);
       expect(e.expectations.length).toBeGreaterThanOrEqual(3);
     }
+  });
+
+  it("the commands on /concepts/ai point to this skill and to real CLI commands", () => {
+    expect(SKILLS_ADD).toBe(`skills add ${GITHUB_REGISTRY}`);
+    // The checker path is the one `npx skills add` uses for Claude Code; the file itself is the one in this repo.
+    const checker = CHECK_CODE.split(" ")[1].replace(/^\.claude\//, "");
+    expect(fs.existsSync(path.join(root, checker))).toBe(true);
+    const cli = fs.readFileSync(path.join(root, "packages", "cli", "src", "api.ts"), "utf8");
+    for (const command of [CLI_INFO, CLI_DOCS].map((c) => c.split(" ")[1])) expect(cli).toMatch(new RegExp(`^  ${command}: \\{`, "m"));
   });
 
   it("links resolve", () => {

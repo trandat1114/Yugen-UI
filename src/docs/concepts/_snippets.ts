@@ -59,6 +59,14 @@ export const NAMESPACE = `{
   }
 }`;
 
+/* Agent skill, llms.txt (#493) — trang /concepts/ai. */
+
+export const SKILLS_ADD = `skills add ${GITHUB_REGISTRY}`;
+export const CLI_INFO = "@yugen-ui/cli@latest info --json";
+export const CLI_DOCS = "@yugen-ui/cli@latest docs data-grid";
+export const SHADCN_MCP = "shadcn@latest mcp init --client claude";
+export const CHECK_CODE = "node .claude/skills/yugen-ui/scripts/check-code.mjs src";
+
 /* @yugen-ui/cli (packages/cli) — trang /concepts/cli. */
 
 export const CLI_CREATE = "@yugen-ui/cli@latest create my-app";

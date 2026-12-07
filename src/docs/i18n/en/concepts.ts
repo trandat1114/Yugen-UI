@@ -75,6 +75,18 @@ export const CONCEPTS_EN: Record<string, { title: string; lead?: string; toc?: R
       options: "Common options",
     },
   },
+  ai: {
+    title: "Use with AI",
+    lead: "Give coding agents what they need to use Yugen UI correctly: an agent skill, llms.txt and project context from the CLI.",
+    toc: {
+      skill: "Agent skill",
+      llms: "llms.txt and Markdown pages",
+      cli: "Project context from the CLI",
+      check: "Check generated code",
+      mcp: "shadcn MCP server",
+      templates: "Templates",
+    },
+  },
   "shadcn-registry": {
     title: "Install with the shadcn CLI",
     lead: "Copy component source into your project with the shadcn CLI. Two commands: init once (adds the theme, cn(), YugenProvider, components.json and the CSS @import), then add the components you need.",
