@@ -6,6 +6,9 @@
   TypeScript, the CSS entry and its theme import, the file that renders `YugenProvider`, and the copied components.
   Read-only and offline, for agents and scripts (#497).
 - `docs <component> [--json]`: the Markdown reference of a component from the docs site's `llms.txt` (#497).
+- `migrate [paths…] [--dry-run]`: rewrites app code that uses APIs 0.x deprecated and 1.0 removes (message exports,
+  `dispatchToast`, the dates entry, renamed props and values, `withToaster`, `hideDismiss`, upper-case spacing classes)
+  and marks the rest with `// TODO(yugen 1.0)` comments (#164).
 
 ## 0.9.0
 

@@ -74,6 +74,7 @@ export const CLI_INIT = "@yugen-ui/cli@latest init";
 export const CLI_INIT_SOURCE = "@yugen-ui/cli@latest init --mode source";
 export const CLI_ADD = "@yugen-ui/cli@latest add button dialog data-grid";
 export const CLI_DOCTOR = "@yugen-ui/cli@latest doctor";
+export const CLI_MIGRATE = "@yugen-ui/cli@latest migrate --dry-run";
 
 export const CLI_CONFIG = `{
   "mode": "source",
