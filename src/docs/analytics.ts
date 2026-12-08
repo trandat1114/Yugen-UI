@@ -17,14 +17,17 @@ export interface Beacon {
   lang: string;
   version: string;
   screen: "s" | "m" | "l";
+  /** Optional browser navigation timing for the initial page view. */
+  loadTimeMs?: number;
 }
 
 export interface AnalyticsEnv {
   url: string | undefined;
   nav: Pick<Navigator, "sendBeacon"> & { doNotTrack?: string | null; globalPrivacyControl?: boolean };
+  performance?: Pick<Performance, "getEntriesByType">;
 }
 
-const defaultEnv = (): AnalyticsEnv => ({ url: import.meta.env.VITE_ANALYTICS_URL as string | undefined, nav: navigator });
+const defaultEnv = (): AnalyticsEnv => ({ url: import.meta.env.VITE_ANALYTICS_URL as string | undefined, nav: navigator, performance: typeof performance === "undefined" ? undefined : performance });
 
 export function analyticsEnabled({ url, nav }: AnalyticsEnv = defaultEnv()) {
   return !!url && /^https:\/\//.test(url) && nav.doNotTrack !== "1" && nav.globalPrivacyControl !== true;
@@ -40,6 +43,14 @@ const referrerHost = (ref: string) => {
 };
 
 const screenSize = (): Beacon["screen"] => (innerWidth < 640 ? "s" : innerWidth < 1024 ? "m" : "l");
+
+/** Reads only the aggregate navigation timing; resource URLs and entries are never sent. */
+export function navigationLoadTimeMs(source: Pick<Performance, "getEntriesByType"> | undefined = typeof performance === "undefined" ? undefined : performance) {
+  const entry = source?.getEntriesByType("navigation")[0] as (PerformanceEntry & { loadEventEnd?: number; domContentLoadedEventEnd?: number }) | undefined;
+  const value = entry?.loadEventEnd || entry?.domContentLoadedEventEnd || entry?.duration || 0;
+  if (!Number.isFinite(value) || value < 1) return undefined;
+  return Math.min(600_000, Math.round(value));
+}
 
 const collectorPath = (path: string) => {
   const withoutHash = path.replace(/^#/, "");
@@ -59,7 +70,7 @@ const randomUuid = () => {
 const EVENT_TYPES = new Set<AnalyticsEvent>(["copy", "stackblitz-example", "stackblitz-template"]);
 
 /** Sends one beacon; returns false when analytics is off. Never throws. */
-export function send(data: Pick<Beacon, "type" | "path" | "lang" | "version">, env: AnalyticsEnv = defaultEnv()) {
+export function send(data: Pick<Beacon, "type" | "path" | "lang" | "version"> & Pick<Beacon, "loadTimeMs">, env: AnalyticsEnv = defaultEnv()) {
   if (!analyticsEnabled(env)) return false;
   try {
     const body: Beacon = {
