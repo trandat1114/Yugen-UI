@@ -1982,7 +1982,7 @@
       "description": "Yugen UI Resizable — Fluent 2-inspired, accessible, themeable (light / dark / high contrast, RTL).",
       "dependencies": [
         "@radix-ui/react-direction@^1.2.0",
-        "react-resizable-panels@^4.14.7"
+        "react-resizable-panels@^4.27.2"
       ],
       "registryDependencies": [
         "trandat1114/Yugen-UI/_internal",
