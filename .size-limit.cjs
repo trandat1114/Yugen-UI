@@ -99,7 +99,9 @@ module.exports = [
   // (#168, #238): → ~328 kB.
   // #360: mọi giới hạn đặt lại = đo được + 8%. cvx (#355) thêm 0.25–0.28 kB cho mục có Button, Input, Badge, Tag….
   // #356: Calendar / họ DatePicker và react-day-picker sang yugen-ui/dates: 325.25 → 298.50 kB.
-  js("Toàn bộ thư viện (import *)", "*", "322.5 kB"),
+  // react-resizable-panels 4.27.x: fractional flexGrow + persistence/React 19 fixes add ~1.1 kB gzip; accepted with
+  // focused tests and a dedicated Dependabot group so the runtime update is reviewed separately.
+  js("Toàn bộ thư viện (import *)", "*", "324.5 kB"),
   js("{ cn }", "{ cn }", "10 kB"),
   // cvx (#355): 12.95 → 13.22 kB.
   js("{ Button }", "{ Button }", "14.5 kB"),
