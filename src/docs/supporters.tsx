@@ -8,21 +8,45 @@ import { SakuraBlossom } from "./YugenMark";
 import { SUPPORT, type Supporter } from "./support";
 
 const GITHUB_HANDLE = /^[A-Za-z0-9-]{1,39}$/;
-const GITHUB_PROFILE = /^https:\/\/github\.com\/([A-Za-z0-9-]{1,39})\/?$/i;
-const GITHUB_AVATAR = /^https:\/\/(?:github\.com\/[A-Za-z0-9-]{1,39}\.png(?:\?.*)?|avatars\.githubusercontent\.com\/)/i;
+
+function githubProfileOf(value: string | undefined) {
+  if (!value) return undefined;
+  try {
+    const url = new URL(value);
+    const handle = url.pathname.replace(/^\//, "").replace(/\/$/, "");
+    if (url.protocol !== "https:" || url.hostname.toLowerCase() !== "github.com" || !GITHUB_HANDLE.test(handle) || url.search || url.hash) return undefined;
+    return `https://github.com/${handle}`;
+  } catch {
+    return undefined;
+  }
+}
+
+function githubAvatarOf(value: string | undefined) {
+  if (!value) return undefined;
+  try {
+    const url = new URL(value);
+    const validPath =
+      (url.hostname.toLowerCase() === "github.com" && /^\/[A-Za-z0-9-]{1,39}\.png$/i.test(url.pathname)) ||
+      (url.hostname.toLowerCase() === "avatars.githubusercontent.com" && /^\/u\/\d+$/i.test(url.pathname));
+    return url.protocol === "https:" && validPath ? value : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 export function githubHandleOf(supporter: Pick<Supporter, "href" | "githubHandle">) {
   const explicit = supporter.githubHandle?.trim().replace(/^@/, "");
   if (explicit && GITHUB_HANDLE.test(explicit)) return explicit;
-  return supporter.href?.match(GITHUB_PROFILE)?.[1];
+  return githubProfileOf(supporter.href)?.split("/").pop();
 }
 
 export function profileUrlOf(supporter: Supporter, handle: string | undefined) {
-  return supporter.href || (handle ? "https://github.com/" + handle : undefined);
+  return githubProfileOf(supporter.href) ?? (handle ? "https://github.com/" + handle : undefined);
 }
 
 export function avatarUrlOf(supporter: Supporter, handle: string | undefined) {
-  if (supporter.avatarUrl && GITHUB_AVATAR.test(supporter.avatarUrl)) return supporter.avatarUrl;
+  const avatar = githubAvatarOf(supporter.avatarUrl);
+  if (avatar) return avatar;
   return handle ? "https://github.com/" + handle + ".png?size=80" : undefined;
 }
 
@@ -30,11 +54,17 @@ export function parseRemoteSupporter(value: unknown): Supporter | undefined {
   if (!value || typeof value !== "object") return undefined;
   const item = value as Record<string, unknown>;
   if (typeof item.name !== "string" || !item.name.trim()) return undefined;
+  const name = item.name.trim();
+  const rawHref = typeof item.href === "string" ? item.href.trim() : undefined;
+  const rawHandle = typeof item.githubHandle === "string" ? item.githubHandle.trim() : undefined;
+  const handle = githubHandleOf({ href: rawHref, githubHandle: rawHandle });
+  const href = profileUrlOf({ name, ...(rawHref ? { href: rawHref } : {}), ...(rawHandle ? { githubHandle: rawHandle } : {}) }, handle);
+  const avatarUrl = githubAvatarOf(typeof item.avatarUrl === "string" ? item.avatarUrl.trim() : undefined);
   return {
-    name: item.name,
-    ...(typeof item.href === "string" && item.href.trim() ? { href: item.href } : {}),
-    ...(typeof item.githubHandle === "string" && item.githubHandle.trim() ? { githubHandle: item.githubHandle } : {}),
-    ...(typeof item.avatarUrl === "string" && item.avatarUrl.trim() ? { avatarUrl: item.avatarUrl } : {}),
+    name,
+    ...(href ? { href } : {}),
+    ...(handle ? { githubHandle: handle } : {}),
+    ...(avatarUrl ? { avatarUrl } : {}),
   };
 }
 
@@ -77,7 +107,7 @@ export function SupporterChip({ supporter }: { supporter: Supporter }) {
         />
       </span>
       <span className="min-w-0 wrap-break-word text-body2 text-foreground-1">{supporter.name}</span>
-      {handle && <GitHubMark className="size-4 shrink-0 text-foreground-3 transition-colors group-hover:text-foreground-1" />}
+      {handle && <GitHubMark aria-hidden className="size-4 shrink-0 text-foreground-3 transition-colors group-hover:text-foreground-1" />}
     </>
   );
   const className =

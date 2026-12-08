@@ -500,18 +500,18 @@ function Roadmap({ copy }: { copy: Copy }) {
 const maintainer = CONTRIBUTORS.find((person) => person.maintainer);
 const others = CONTRIBUTORS.filter((person) => !person.maintainer);
 
-export function CommunityPage() {
+export function CommunityPage({ support = SUPPORT }: { support?: typeof SUPPORT } = {}) {
   const { locale } = useLocale();
   const c = locale === "en" ? EN : VI;
-  const supporters = useSupporters(SUPPORT);
+  const supporters = useSupporters(support);
   const supportChannels = [
-    SUPPORT.qr && {
+    support.qr && {
       key: "vietqr",
       icon: <QrCode20Regular />,
       title: c.supportVietqr,
       tag: c.supportVietqrTag,
     },
-    SUPPORT.links.some((link) => /^https:\/\/github\.com\/sponsors\/[^/]+\/?$/.test(link.href)) && {
+    support.links.some((link) => /^https:\/\/github\.com\/sponsors\/[^/]+\/?$/.test(link.href)) && {
       key: "github-sponsors",
       icon: <GitHubMark className="size-4" />,
       title: c.supportSponsors,
@@ -543,11 +543,11 @@ export function CommunityPage() {
 
       <DocSection id="ways" title={c.waysTitle}>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {supportEnabled() && (
+          {supportEnabled(support) && (
             <Card size="large" className="gap-3 rounded-2xlarge border-brand-stroke/40 bg-brand-background-2">
               <div className="flex items-start gap-3">
                 <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xlarge bg-brand-background-2 text-brand-foreground-2">
-                  <Heart20Regular />
+                  <Heart20Regular aria-hidden />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-subtitle2 font-semibold">{c.supportTitle}</p>
@@ -582,7 +582,7 @@ export function CommunityPage() {
             return (
               <Card key={title} size="medium" className="h-full gap-2.5 rounded-xlarge">
                 <span className="inline-flex size-8 items-center justify-center rounded-large bg-brand-background-2 text-brand-foreground-2">
-                  <Icon />
+                  <Icon aria-hidden />
                 </span>
                 <div className="flex-1">
                   <p className="text-subtitle2 font-semibold">{title}</p>
@@ -762,7 +762,7 @@ export function CommunityPage() {
           </Accordion>
           <InnerSection id="privacy" title={c.privacyTitle} className="rounded-2xlarge border border-stroke-2 bg-background-2 p-4">
             <p className="text-body2 text-foreground-2">{import.meta.env.VITE_ANALYTICS_URL ? c.privacyOn : c.privacyOff}</p>
-            {import.meta.env.VITE_SUPPORT_API_URL && supportEnabled() && (
+            {import.meta.env.VITE_SUPPORT_API_URL && supportEnabled(support) && (
               <p className="mt-3 text-body2 text-foreground-2">
                 {c.privacyForm}
                 {import.meta.env.VITE_TURNSTILE_SITE_KEY && ` ${c.privacyChallenge}`}
