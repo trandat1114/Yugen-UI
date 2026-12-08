@@ -38,6 +38,7 @@ Not scheduled yet.
 
 Details on What's new (`/news`) and in `CHANGELOG.md`.
 
+- **0.17.6** (2026-12-08): Resizable layouts keep their saved proportions
 - **0.17.5** (2026-12-02): YugenProvider type-checks with TypeScript 5
 - **0.17.4** (2026-11-27): Sidebar collapse button that stays put
 - **0.17.3** (2026-11-26): Fix production analytics beacon paths
@@ -102,6 +103,7 @@ Chưa xếp lịch.
 
 Chi tiết ở trang Có gì mới (`/news`) và `CHANGELOG.md`.
 
+- **0.17.6** (2026-12-08): Bố cục Resizable giữ đúng tỷ lệ đã lưu
 - **0.17.5** (2026-12-02): YugenProvider qua được kiểm tra kiểu với TypeScript 5
 - **0.17.4** (2026-11-27): Nút thu gọn sidebar đứng yên khi bấm
 - **0.17.3** (2026-11-26): Sửa path beacon analytics production

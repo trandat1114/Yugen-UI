@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.6
+
+### Patch Changes
+
+- a19ffaa: Fix: keep `ResizablePanelGroup` persistence compatible with the current `react-resizable-panels` sizing output.
+
 ## 0.17.5
 
 ### Patch Changes
