@@ -4,7 +4,7 @@
 
 *Tiếng Việt: [xem bên dưới](#tiếng-việt).*
 
-Plans for each release, updated 2026-12-03. Each release is a GitHub milestone; priority, size and
+Plans for each release, updated 2026-12-08. Each release is a GitHub milestone; priority, size and
 dependencies are in the [GitHub Project](https://github.com/users/trandat1114/projects/6). `[x]` done, `[~]` in progress, `[ ]` planned.
 
 Want to pick something up? Comment on the issue before you start. The same roadmap is on the
@@ -18,7 +18,7 @@ Stable API. No fixed date: ships when the readiness checklist is done.
 
 - [ ] API review, deprecations removed, decision on upper-case spacing (#65)
 - [x] SEO: path URLs, prerendered pages, sitemap (#63)
-- [ ] Codemods 0.x → 1.0 (yugen migrate) for the renamed props and moved imports (#164)
+- [x] Codemods 0.x → 1.0 (yugen migrate) for the renamed props and moved imports (#164)
 - [ ] Block library 2.0 (marketing, app, commerce), installable with the CLI (#163)
 - [ ] Yugen's own calendar grid and splitter (#356)
 - [ ] Performance audit: bundle, CSS, runtime and build (#342)
@@ -69,7 +69,7 @@ Details on What's new (`/news`) and in `CHANGELOG.md`.
 
 ## Tiếng Việt
 
-Kế hoạch theo từng bản phát hành, cập nhật 2026-12-03. Mỗi bản là một milestone trên GitHub; ưu tiên, độ lớn và
+Kế hoạch theo từng bản phát hành, cập nhật 2026-12-08. Mỗi bản là một milestone trên GitHub; ưu tiên, độ lớn và
 phụ thuộc nằm ở [GitHub Project](https://github.com/users/trandat1114/projects/6). `[x]` đã xong, `[~]` đang làm, `[ ]` dự kiến.
 
 Muốn nhận một mục? Bình luận vào issue trước khi bắt tay làm. Trang [Cộng đồng](https://trandat1114.github.io/Yugen-UI/vi/community) có cùng lộ trình.
@@ -82,7 +82,7 @@ API ổn định. Chưa định ngày: phát hành khi danh sách điều kiện
 
 - [ ] Rà soát API, gỡ deprecation, quyết định về class spacing viết hoa (#65)
 - [x] SEO: URL theo đường dẫn, prerender từng trang, sitemap (#63)
-- [ ] Codemod 0.x → 1.0 (yugen migrate) cho các tên và đường import đã đổi (#164)
+- [x] Codemod 0.x → 1.0 (yugen migrate) cho các tên và đường import đã đổi (#164)
 - [ ] Thư viện block 2.0 (marketing, ứng dụng, thương mại), cài bằng CLI (#163)
 - [ ] Lưới lịch và splitter của riêng Yugen (#356)
 - [ ] Rà soát hiệu năng: bundle, CSS, runtime và build (#342)
