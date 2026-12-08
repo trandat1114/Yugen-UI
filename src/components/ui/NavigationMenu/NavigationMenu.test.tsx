@@ -54,33 +54,36 @@ describe("NavigationMenu", () => {
   });
 
   it("bấm nút mở bảng, link trong bảng có mô tả; Esc đóng và trả focus về nút", async () => {
+    const user = userEvent.setup();
     render(<Header />, { wrapper: english });
     const trigger = screen.getByRole("button", { name: "Products" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
-    await userEvent.click(trigger);
+    await user.click(trigger);
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     const analytics = screen.getByRole("link", { name: /Analytics/ });
     expect(analytics).toHaveTextContent("Dashboards and reports");
     expect(analytics).toHaveAttribute("href", "/analytics");
     trigger.focus();
-    await userEvent.keyboard("{Escape}");
+    await user.keyboard("{Escape}");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(trigger).toHaveFocus();
   });
 
   it("bàn phím: mũi tên chuyển mục, Enter mở, Tab vào bảng", async () => {
+    const user = userEvent.setup();
     render(<Header />, { wrapper: english });
     const trigger = screen.getByRole("button", { name: "Products" });
     trigger.focus();
-    await userEvent.keyboard("{ArrowRight}");
+    await user.keyboard("{ArrowRight}");
     expect(screen.getByRole("link", { name: "Docs" })).toHaveFocus();
-    await userEvent.keyboard("{ArrowLeft}{Enter}");
+    await user.keyboard("{ArrowLeft}{Enter}");
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    await userEvent.tab();
+    await user.tab();
     expect(screen.getByRole("link", { name: /Analytics/ })).toHaveFocus();
   });
 
   it("controlled: value / onValueChange", async () => {
+    const user = userEvent.setup();
     const onValueChange = vi.fn();
     function Controlled() {
       const [value, setValue] = React.useState("products");
@@ -97,7 +100,7 @@ describe("NavigationMenu", () => {
     render(<Controlled />, { wrapper: english });
     const trigger = screen.getByRole("button", { name: "Products" });
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    await userEvent.click(trigger);
+    await user.click(trigger);
     expect(onValueChange).toHaveBeenLastCalledWith("");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
