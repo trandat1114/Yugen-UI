@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { analyticsEnabled, send, trackClicks, type AnalyticsEnv } from "./analytics";
+import { analyticsEnabled, navigationLoadTimeMs, send, trackClicks, type AnalyticsEnv } from "./analytics";
 
 const envWith = (over: Partial<AnalyticsEnv["nav"]> = {}, url: string | undefined = "https://collect.example.com/c"): AnalyticsEnv => ({
   url,
@@ -24,6 +24,12 @@ describe("docs analytics (#190)", () => {
     expect(analyticsEnabled(envWith())).toBe(true);
   });
 
+  it("reads only the aggregate navigation load time", () => {
+    const source = { getEntriesByType: vi.fn(() => [{ name: "https://example.test/", loadEventEnd: 842, duration: 900 } as unknown as PerformanceEntry]) };
+    expect(navigationLoadTimeMs(source)).toBe(842);
+    expect(source.getEntriesByType).toHaveBeenCalledWith("navigation");
+  });
+
   it("sends JSON with the collector content type", async () => {
     vi.spyOn(document, "referrer", "get").mockReturnValue("https://github.com/trandat1114/Yugen-UI?tab=readme");
     const env = envWith();
@@ -38,6 +44,13 @@ describe("docs analytics (#190)", () => {
       referrer: "github.com",
       screen: expect.stringMatching(/^[sml]$/),
     });
+  });
+
+  it("keeps page-load timing optional on the page-view beacon", async () => {
+    const env = envWith();
+    expect(send({ ...view, loadTimeMs: 842 }, env)).toBe(true);
+    const body = (env.nav.sendBeacon as ReturnType<typeof vi.fn>).mock.calls[0][1] as Blob;
+    expect(JSON.parse(await body.text())).toMatchObject({ type: "page_view", loadTimeMs: 842 });
   });
 
   it("normalizes route paths for the collector contract", async () => {

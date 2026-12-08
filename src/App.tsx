@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ErrorBoundary, PageProgress, PageProgressFallback, YugenProvider } from "@/components/ui";
 import { useAppearance, type Appearance } from "@/hooks/useAppearance";
 import { docsPath, hrefOf, localePathOf, navigate, parseLocation, useDocsLocation } from "@/docs/router";
@@ -16,7 +16,7 @@ import { preloadComponentDoc, retryComponentDoc } from "@/docs/registry";
 import { preloadNews } from "@/docs/news";
 import { installIntentPrefetch } from "@/docs/prefetch";
 import { SITE } from "@/docs/site";
-import { send, trackClicks } from "@/docs/analytics";
+import { navigationLoadTimeMs, send, trackClicks } from "@/docs/analytics";
 import { supportEnabled } from "@/docs/support";
 import type { Route } from "@/docs/router";
 
@@ -177,8 +177,18 @@ export default function App({ path }: { path?: string }) {
   useEffect(() => setNavOpen(false), [route]);
   // Analytics (#190): no-op unless the build sets VITE_ANALYTICS_URL. One view per page, clicks on [data-analytics].
   const viewPath = localePathOf(route, lang);
+  const navigationTimingSent = useRef(false);
   useEffect(() => {
-    send({ type: "page_view", path: viewPath, lang, version: SITE.version });
+    const report = () => {
+      const loadTimeMs = navigationTimingSent.current ? undefined : navigationLoadTimeMs();
+      navigationTimingSent.current = true;
+      send({ type: "page_view", path: viewPath, lang, version: SITE.version, ...(loadTimeMs === undefined ? {} : { loadTimeMs }) });
+    };
+    if (!navigationTimingSent.current && document.readyState !== "complete") {
+      window.addEventListener("load", report, { once: true });
+      return () => window.removeEventListener("load", report);
+    }
+    report();
   }, [viewPath, lang]);
   useEffect(
     () => trackClicks(() => ({ path: localePathOf(parseLocation(window.location.pathname).route, lang), lang, version: SITE.version })),
