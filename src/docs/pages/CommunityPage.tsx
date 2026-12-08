@@ -14,6 +14,7 @@ import {
   BranchFork20Regular,
   Folder20Regular,
   HandRight20Regular,
+  QrCode20Regular,
 } from "@fluentui/react-icons";
 import {
   Accordion,
@@ -52,7 +53,10 @@ import {
 } from "../roadmap";
 import { docsPath } from "../router";
 import { avatarOf, CONTRIBUTORS } from "../contributors";
-import { supportEnabled } from "../support";
+import { GitHubMark } from "../GitHubMark";
+import { SUPPORT, supportEnabled } from "../support";
+import { SupportersWall, useSupporters } from "../supporters";
+import { cn } from "@/lib/cn";
 
 const WIKI = `${SITE.links.repository}/wiki`;
 
@@ -65,7 +69,17 @@ const VI = {
   waysTitle: "Cách tham gia",
   supportTitle: "Ủng hộ Yugen UI",
   supportText: "Bạn có thể ủng hộ bằng VND qua VietQR hoặc dùng GitHub Sponsors cho đóng góp quốc tế.",
+  supportVietqr: "VietQR",
+  supportVietqrTag: "VND · ngân hàng Việt Nam",
+  supportSponsors: "GitHub Sponsors",
+  supportSponsorsTag: "USD · quốc tế",
   supportAction: "Mở trang ủng hộ",
+  supportersTitle: "Những người đã tiếp sức",
+  supportersDescription: "Mỗi lần ủng hộ giúp Yugen UI có thêm thời gian sửa lỗi, viết tài liệu và chăm chút khả năng tiếp cận.",
+  supportersWallTitle: "Cảm ơn vì đã đồng hành",
+  supportersWallDescription: "Sự ủng hộ của bạn giữ cho những chi tiết nhỏ của Yugen UI có thời gian được làm thật tốt.",
+  supportersCountLabel: "người đã đồng hành",
+  supportersAction: "Xem cách ủng hộ",
   ways: [
     { title: "Đóng góp code", text: "Sửa lỗi, thêm component hoặc block. Đọc CONTRIBUTING.md và Design.md trước khi mở PR.", action: "Mở repository" },
     {
@@ -217,7 +231,17 @@ const EN: Copy = {
   waysTitle: "Ways to get involved",
   supportTitle: "Support Yugen UI",
   supportText: "Contribute in VND through VietQR, or use GitHub Sponsors for international support.",
+  supportVietqr: "VietQR",
+  supportVietqrTag: "VND · Vietnamese banking",
+  supportSponsors: "GitHub Sponsors",
+  supportSponsorsTag: "USD · international",
   supportAction: "Open Support",
+  supportersTitle: "People behind Yugen UI",
+  supportersDescription: "Every contribution gives Yugen UI more time for fixes, documentation and accessibility.",
+  supportersWallTitle: "Thank you for being here",
+  supportersWallDescription: "Your support gives Yugen UI time to make the small details feel genuinely good.",
+  supportersCountLabel: "people supporting the project",
+  supportersAction: "See how to support",
   ways: [
     { title: "Contribute code", text: "Fix bugs, add components or blocks. Read CONTRIBUTING.md and Design.md before opening a PR.", action: "Open repository" },
     {
@@ -402,6 +426,28 @@ function ExternalOrSoon({ link, fallback, copy, children }: { link: SiteLinkKey;
   );
 }
 
+function InnerSection({
+  id,
+  title,
+  description,
+  className,
+  children,
+}: {
+  id: string;
+  title: string;
+  description?: ReactNode;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} data-doc-section={title} className={cn("scroll-mt-24", className)}>
+      <h3 className="font-display text-title3 font-semibold text-foreground-1">{title}</h3>
+      {description && <p className="mt-1.5 text-body2 text-foreground-2">{description}</p>}
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+}
+
 function Roadmap({ copy }: { copy: Copy }) {
   const { locale } = useLocale();
   const lang = locale === "en" ? "en" : "vi";
@@ -454,25 +500,75 @@ function Roadmap({ copy }: { copy: Copy }) {
 const maintainer = CONTRIBUTORS.find((person) => person.maintainer);
 const others = CONTRIBUTORS.filter((person) => !person.maintainer);
 
-export function CommunityPage() {
+export function CommunityPage({ support = SUPPORT }: { support?: typeof SUPPORT } = {}) {
   const { locale } = useLocale();
   const c = locale === "en" ? EN : VI;
+  const supporters = useSupporters(support);
+  const supportChannels = [
+    support.qr && {
+      key: "vietqr",
+      icon: <QrCode20Regular />,
+      title: c.supportVietqr,
+      tag: c.supportVietqrTag,
+    },
+    support.links.some((link) => /^https:\/\/github\.com\/sponsors\/[^/]+\/?$/.test(link.href)) && {
+      key: "github-sponsors",
+      icon: <GitHubMark className="size-4" />,
+      title: c.supportSponsors,
+      tag: c.supportSponsorsTag,
+    },
+  ].filter(Boolean) as { key: string; icon: ReactNode; title: string; tag: string }[];
+  const quickLinks = [
+    { href: "#ways", label: c.waysTitle },
+    ...(supporters.length > 0 ? [{ href: "#supporters", label: c.supportersTitle }] : []),
+    { href: "#how", label: c.howTitle },
+    { href: "#roadmap", label: c.roadmapTitle },
+    { href: "#faq", label: c.faqTitle },
+  ];
 
   return (
     <div className="pb-8">
       <PageHeader eyebrow={c.eyebrow} title={c.title} lead={c.lead} />
+      <nav aria-label={c.eyebrow} className="flex flex-wrap gap-2 border-y border-stroke-2 py-3">
+        {quickLinks.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            className="rounded-circular border border-stroke-2 px-3 py-1.5 text-caption1 font-semibold text-foreground-2 transition-colors hover:border-stroke-1-hover hover:bg-background-2 hover:text-foreground-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stroke-focus motion-reduce:transition-none"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
 
       <DocSection id="ways" title={c.waysTitle}>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {supportEnabled() && (
-            <Card size="large" className="gap-3 rounded-2xlarge">
-              <span className="inline-flex size-10 items-center justify-center rounded-xlarge bg-brand-background-2 text-brand-foreground-2">
-                <Heart20Regular />
-              </span>
-              <div className="flex-1">
-                <p className="text-subtitle2 font-semibold">{c.supportTitle}</p>
-                <p className="mt-1 text-body1 text-foreground-2">{c.supportText}</p>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {supportEnabled(support) && (
+            <Card size="large" className="gap-3 rounded-2xlarge border-brand-stroke/40 bg-brand-background-2">
+              <div className="flex items-start gap-3">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xlarge bg-brand-background-2 text-brand-foreground-2">
+                  <Heart20Regular aria-hidden />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-subtitle2 font-semibold">{c.supportTitle}</p>
+                  <p className="mt-1 text-body1 text-foreground-2">{c.supportText}</p>
+                </div>
               </div>
+              {supportChannels.length > 0 && (
+                <ul className="grid gap-2" aria-label={c.supportTitle}>
+                  {supportChannels.map((channel) => (
+                    <li key={channel.key} className="flex min-w-0 items-center gap-2 rounded-large bg-background-2 px-2.5 py-2">
+                      <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-medium bg-background-1 text-brand-foreground-1 [&_svg]:size-4" aria-hidden>
+                        {channel.icon}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-body2 font-semibold text-foreground-1">{channel.title}</span>
+                        <span className="block truncate text-caption1 text-foreground-3">{channel.tag}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <div>
                 <Button asChild size="small" appearance="primary">
                   <a href={docsPath("/support")}>{c.supportAction}</a>
@@ -484,13 +580,13 @@ export function CommunityPage() {
             const Icon = WAY_ICONS[i];
             const link = WAY_LINKS[i];
             return (
-              <Card key={title} size="large" className="gap-3 rounded-2xlarge">
-                <span className="inline-flex size-10 items-center justify-center rounded-xlarge bg-brand-background-2 text-brand-foreground-2">
-                  <Icon />
+              <Card key={title} size="medium" className="h-full gap-2.5 rounded-xlarge">
+                <span className="inline-flex size-8 items-center justify-center rounded-large bg-brand-background-2 text-brand-foreground-2">
+                  <Icon aria-hidden />
                 </span>
                 <div className="flex-1">
                   <p className="text-subtitle2 font-semibold">{title}</p>
-                  <p className="mt-1 text-body1 text-foreground-2">{text}</p>
+                  <p className="mt-1 text-body2 text-foreground-2">{text}</p>
                 </div>
                 <div>
                   {link ? (
@@ -509,45 +605,58 @@ export function CommunityPage() {
         </div>
       </DocSection>
 
-      <DocSection id="how" title={c.howTitle} description={c.howDesc}>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {c.how.map(({ title, text, action }, i) => {
-            const Icon = HOW_ICONS[i];
-            return (
-              <div key={title} className="flex gap-3 rounded-2xlarge border border-stroke-2 bg-background-1 p-4">
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xlarge bg-background-3 text-foreground-2">
-                  <Icon />
-                </span>
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <p className="text-subtitle2 font-semibold">{title}</p>
-                  <p className="text-body1 text-foreground-2">{text}</p>
-                  <a
-                    href={HOW_LINKS[i]}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-0.5 self-start text-body1 text-link hover:text-link-hover hover:underline"
-                  >
-                    {action} <ArrowRight16Regular className="rtl:-scale-x-100" />
-                  </a>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </DocSection>
+      {supporters.length > 0 && (
+        <DocSection id="supporters" title={c.supportersTitle} description={c.supportersDescription}>
+          <SupportersWall
+            supporters={supporters}
+            title={c.supportersWallTitle}
+            description={c.supportersWallDescription}
+            countLabel={c.supportersCountLabel}
+            action={c.supportersAction}
+          />
+        </DocSection>
+      )}
 
-      <DocSection id="start" title={c.startTitle} description={c.startDesc}>
-        <CodeBlock code={c.startCode} />
-        <ul className="mt-4 flex max-w-3xl list-disc flex-col gap-1 ps-5 text-body2 text-foreground-2">
-          <li>
-            {c.startComponent[0]} <code className="font-mono text-caption1">src/components/ui/&lt;Name&gt;</code> {c.startComponent[1]}{" "}
-            <code className="font-mono text-caption1">src/docs/registry</code>.
-          </li>
-          <li>
-            {c.startBlock} <code className="font-mono text-caption1">src/docs/block-library</code>.
-          </li>
-          <li>{c.startCheck}</li>
-        </ul>
+      <DocSection id="how" title={c.howTitle} description={c.howDesc}>
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)]">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {c.how.map(({ title, text, action }, i) => {
+              const Icon = HOW_ICONS[i];
+              return (
+                <div key={title} className="flex gap-3 rounded-xlarge border border-stroke-2 bg-background-1 p-3">
+                  <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-large bg-background-3 text-foreground-2">
+                    <Icon />
+                  </span>
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <p className="text-body1-strong">{title}</p>
+                    <p className="text-body2 text-foreground-2">{text}</p>
+                    <a
+                      href={HOW_LINKS[i]}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-auto inline-flex items-center gap-0.5 self-start pt-1 text-body2 text-link hover:text-link-hover hover:underline"
+                    >
+                      {action} <ArrowRight16Regular className="rtl:-scale-x-100" />
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <InnerSection id="start" title={c.startTitle} description={c.startDesc} className="rounded-2xlarge border border-stroke-2 bg-background-2 p-4">
+            <CodeBlock code={c.startCode} />
+            <ul className="mt-3 flex list-disc flex-col gap-1 ps-4 text-caption1 text-foreground-2">
+              <li>
+                {c.startComponent[0]} <code className="font-mono">src/components/ui/&lt;Name&gt;</code> {c.startComponent[1]}{" "}
+                <code className="font-mono">src/docs/registry</code>.
+              </li>
+              <li>
+                {c.startBlock} <code className="font-mono">src/docs/block-library</code>.
+              </li>
+              <li>{c.startCheck}</li>
+            </ul>
+          </InnerSection>
+        </div>
       </DocSection>
 
       <DocSection id="roadmap" title={c.roadmapTitle} description={c.roadmapDesc(formatDate(ROADMAP_UPDATED, locale))}>
@@ -569,95 +678,98 @@ export function CommunityPage() {
       </DocSection>
 
       <DocSection id="showcase" title={c.showcaseTitle}>
-        <Empty variant="outline">
-          <EmptyHeader>
-            <EmptyMedia>
-              <Rocket20Regular />
-            </EmptyMedia>
-            <EmptyTitle>{c.showcaseEmpty}</EmptyTitle>
-            <EmptyDescription>{c.showcaseEmptyDesc}</EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
-            <ExternalOrSoon link="discussions" copy={c}>
-              {c.showcaseAction}
-            </ExternalOrSoon>
-          </EmptyContent>
-        </Empty>
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)]">
+          <Empty variant="outline">
+            <EmptyHeader>
+              <EmptyMedia>
+                <Rocket20Regular />
+              </EmptyMedia>
+              <EmptyTitle>{c.showcaseEmpty}</EmptyTitle>
+              <EmptyDescription>{c.showcaseEmptyDesc}</EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <ExternalOrSoon link="discussions" copy={c}>
+                {c.showcaseAction}
+              </ExternalOrSoon>
+            </EmptyContent>
+          </Empty>
+          <InnerSection id="people" title={c.peopleTitle} className="rounded-2xlarge border border-stroke-2 bg-background-2 p-4">
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-wrap items-center gap-3">
+                <Persona
+                  name={SITE.author}
+                  primaryText={<AuthorLink className="text-foreground-1" />}
+                  secondaryText={c.authorRole}
+                  avatar={{ color: "brand", src: maintainer && avatarOf(maintainer, 96) }}
+                  size="medium"
+                />
+                {others.length > 0 && (
+                  <AvatarGroup layout="stack" size={32} maxAvatars={8}>
+                    {others.map((person) => (
+                      <AvatarGroupItem key={person.login} name={person.name} src={avatarOf(person, 64)} />
+                    ))}
+                  </AvatarGroup>
+                )}
+              </div>
+              <p className="text-body2 text-foreground-2">{c.peopleNote}</p>
+              <Button asChild size="small" className="self-start">
+                <a href={docsPath("/contributors")}>{c.peopleAction}</a>
+              </Button>
+            </div>
+          </InnerSection>
+        </div>
       </DocSection>
 
       <DocSection id="conduct" title={c.conductTitle} description={c.conductDesc}>
-        <ul className="grid max-w-4xl gap-2 sm:grid-cols-2">
-          {c.conduct.map((rule) => (
-            <li key={rule} className="flex items-start gap-2 rounded-large bg-background-2 p-3 text-body1">
-              <HeartPulse20Regular className="mt-0.5 shrink-0 text-brand-foreground-1" />
-              {rule}
-            </li>
-          ))}
-        </ul>
-      </DocSection>
-
-      <DocSection id="people" title={c.peopleTitle}>
-        <div className="flex flex-wrap items-center gap-6">
-          <Persona
-            name={SITE.author}
-            primaryText={<AuthorLink className="text-foreground-1" />}
-            secondaryText={c.authorRole}
-            avatar={{ color: "brand", src: maintainer && avatarOf(maintainer, 96) }}
-            size="large"
-          />
-          {others.length > 0 && (
-            <AvatarGroup layout="stack" size={32} maxAvatars={8}>
-              {others.map((person) => (
-                <AvatarGroupItem key={person.login} name={person.name} src={avatarOf(person, 64)} />
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)]">
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {c.conduct.map((rule) => (
+              <li key={rule} className="flex items-start gap-2 rounded-large bg-background-2 p-3 text-body2">
+                <HeartPulse20Regular className="mt-0.5 shrink-0 text-brand-foreground-1" />
+                {rule}
+              </li>
+            ))}
+          </ul>
+          <InnerSection id="credits" title={c.creditsTitle} className="rounded-2xlarge border border-stroke-2 bg-background-2 p-4">
+            <ul className="grid gap-2 text-body2 text-foreground-2">
+              {c.credits.map((line) => (
+                <li key={line}>{line}</li>
               ))}
-            </AvatarGroup>
-          )}
-          <div className="flex max-w-md flex-col items-start gap-3">
-            <p className="text-body1 text-foreground-3">{c.peopleNote}</p>
-            <Button asChild size="small">
-              <a href={docsPath("/contributors")}>{c.peopleAction}</a>
-            </Button>
-          </div>
+            </ul>
+          </InnerSection>
         </div>
       </DocSection>
 
       <DocSection id="faq" title={c.faqTitle}>
-        <Accordion type="single" collapsible className="max-w-3xl">
-          {c.faq.map((item, i) => (
-            <AccordionItem key={i} value={`faq-${i}`}>
-              <AccordionHeader>{item.q}</AccordionHeader>
-              <AccordionPanel>
-                <p className="text-body1 text-foreground-2">
-                  {item.a.length > 1 ? (
-                    <>
-                      {item.a[0]} <AuthorLink className="text-link hover:text-link-hover" /> {item.a[1]}
-                    </>
-                  ) : (
-                    item.a[0]
-                  )}
-                </p>
-              </AccordionPanel>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </DocSection>
-
-      <DocSection id="credits" title={c.creditsTitle}>
-        <ul className="grid max-w-4xl gap-2 text-body1 text-foreground-2 sm:grid-cols-2">
-          {c.credits.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      </DocSection>
-
-      <DocSection id="privacy" title={c.privacyTitle}>
-        <p className="max-w-3xl text-body1 text-foreground-2">{import.meta.env.VITE_ANALYTICS_URL ? c.privacyOn : c.privacyOff}</p>
-        {import.meta.env.VITE_SUPPORT_API_URL && supportEnabled() && (
-          <p className="mt-3 max-w-3xl text-body1 text-foreground-2">
-            {c.privacyForm}
-            {import.meta.env.VITE_TURNSTILE_SITE_KEY && ` ${c.privacyChallenge}`}
-          </p>
-        )}
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)]">
+          <Accordion type="single" collapsible>
+            {c.faq.map((item, i) => (
+              <AccordionItem key={i} value={`faq-${i}`}>
+                <AccordionHeader>{item.q}</AccordionHeader>
+                <AccordionPanel>
+                  <p className="text-body2 text-foreground-2">
+                    {item.a.length > 1 ? (
+                      <>
+                        {item.a[0]} <AuthorLink className="text-link hover:text-link-hover" /> {item.a[1]}
+                      </>
+                    ) : (
+                      item.a[0]
+                    )}
+                  </p>
+                </AccordionPanel>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <InnerSection id="privacy" title={c.privacyTitle} className="rounded-2xlarge border border-stroke-2 bg-background-2 p-4">
+            <p className="text-body2 text-foreground-2">{import.meta.env.VITE_ANALYTICS_URL ? c.privacyOn : c.privacyOff}</p>
+            {import.meta.env.VITE_SUPPORT_API_URL && supportEnabled(support) && (
+              <p className="mt-3 text-body2 text-foreground-2">
+                {c.privacyForm}
+                {import.meta.env.VITE_TURNSTILE_SITE_KEY && ` ${c.privacyChallenge}`}
+              </p>
+            )}
+          </InnerSection>
+        </div>
       </DocSection>
     </div>
   );

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Yugen UI"
+  short_description: "Builds and fixes React UI with Yugen UI components, theme tokens and the Yugen CLI."

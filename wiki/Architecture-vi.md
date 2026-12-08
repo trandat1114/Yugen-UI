@@ -65,6 +65,13 @@ Theme / brand đổi bằng `data-theme` / `data-brand` trên bất kỳ phần 
 - **Registry shadcn**: `scripts/build-registry.mjs` suy ra dependency npm và component phụ thuộc từ import của từng file.
   Với `--github`, script ghi `registry.json` và `registry/`. Hai phần này được commit vì shadcn CLI đọc GitHub registry
   (`trandat1114/Yugen-UI/<item>`) thẳng từ repo. Không sửa tay.
+- **Tài liệu của agent skill**: `scripts/build-skills.ts` (`npm run skills`) ghi `skills/yugen-ui/references/` từ bản tiếng
+  Anh của docs registry: một trang mục lục theo nhóm và một file Markdown cho mỗi component (dòng import, nên / không nên,
+  props, ví dụ). Được commit, CI kiểm bằng `--check`. Không sửa tay. `SKILL.md` và `rules/` bên cạnh được viết tay (#494);
+  `src/docs/skills.test.ts` kiểm các component và class theme mà chúng nhắc tới đều có thật.
+- **llms.txt**: bước cuối của `build:docs`, `scripts/build-llms.mjs`, đưa cùng tài liệu đó lên site: `llms.txt` (hướng dẫn
+  và mọi component, URL tuyệt đối của bản build), `llms-full.txt` và `components/<slug>.md`. Trang component trỏ tới bản
+  Markdown bằng `<link rel="alternate" type="text/markdown">` (#496).
 
 ## Quyết định thiết kế chính
 

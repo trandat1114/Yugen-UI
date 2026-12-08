@@ -19,6 +19,10 @@ export interface SupportLink {
 export interface Supporter {
   name: string;
   href?: string;
+  /** Public GitHub handle, when the supporter chose GitHub recognition. */
+  githubHandle?: string;
+  /** A GitHub-hosted avatar URL, when available from the public feed. */
+  avatarUrl?: string;
 }
 
 export interface SupportQr {

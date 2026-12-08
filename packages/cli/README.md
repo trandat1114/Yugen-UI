@@ -22,6 +22,9 @@ rejects the name `yugen` as too similar to an existing package.
 | `yugen theme --brand <hex>` | Generate a brand ramp into `yugen-brand.css` next to your main CSS and import it. |
 | `yugen list [query]` | List the components in the registry; `✓` marks the ones you already have. |
 | `yugen doctor` | Check React, Tailwind CSS v4, the theme import, `yugen-ui.css`, the `yugen-ui` version and `YugenProvider`. |
+| `yugen migrate [paths…]` | Rewrite APIs deprecated in 0.x and removed in 1.0; `--dry-run` previews the diff. |
+| `yugen info [--json]` | Print the project mode, versions, CSS entry, provider and copied components. Read-only and offline. |
+| `yugen docs <component> [--json]` | Print a component's Markdown reference from the docs site. |
 
 ## create
 
@@ -109,6 +112,38 @@ project), `--out <file>`, `--check`, `--watch`, `--precompile` (uses the project
 
 Projects set up with `npx shadcn init …/r/init.json` work without it: `add` reads `components.json` instead. A project
 with `yugen-ui` in its dependencies and no `yugen.json` (an app made by `create`) is treated as package mode.
+
+## migrate
+
+Preview and update app code that still uses APIs deprecated in 0.x and removed in 1.0:
+
+```bash
+npx @yugen-ui/cli@latest migrate --dry-run   # show the diff and write nothing
+npx @yugen-ui/cli@latest migrate             # ask before writing the changes
+```
+
+With no paths, the command scans `src`, `app` and `pages`. It leaves copied components for `yugen update`; anything it cannot
+rewrite safely is marked with `// TODO(yugen 1.0)`.
+
+## info
+
+`info` is a read-only, offline snapshot of the project. It reports the install mode, framework, versions, CSS entry and
+theme import, the file that renders `YugenProvider`, and copied components in source mode. Use `--json` for agents and scripts:
+
+```bash
+npx @yugen-ui/cli@latest info
+npx @yugen-ui/cli@latest info --json
+```
+
+## docs
+
+`docs` reads the docs site's `llms.txt` and prints the Markdown reference for one component. Names are matched loosely,
+so `data-grid`, `DataGrid` and `datagrid` all work. Use `--json` to receive the name, slug, URL, lead and Markdown:
+
+```bash
+npx @yugen-ui/cli@latest docs data-grid
+npx @yugen-ui/cli@latest docs data-grid --json
+```
 
 ## Registry
 

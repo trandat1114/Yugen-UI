@@ -70,9 +70,22 @@ export const CONCEPTS_EN: Record<string, { title: string; lead?: string; toc?: R
       css: "Only the CSS you use",
       theme: "Brand color",
       doctor: "Check the setup",
+      migrate: "Move off deprecated APIs",
       config: "yugen.json and the registry",
       network: "Network, files and checksums",
       options: "Common options",
+    },
+  },
+  ai: {
+    title: "Use with AI",
+    lead: "Give coding agents what they need to use Yugen UI correctly: an agent skill, llms.txt and project context from the CLI.",
+    toc: {
+      skill: "Agent skill",
+      llms: "llms.txt and Markdown pages",
+      cli: "Project context from the CLI",
+      check: "Check generated code",
+      mcp: "shadcn MCP server",
+      templates: "Templates",
     },
   },
   "shadcn-registry": {

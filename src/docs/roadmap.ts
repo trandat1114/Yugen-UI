@@ -29,7 +29,7 @@ export interface RoadmapRelease {
   items: RoadmapItem[];
 }
 
-export const ROADMAP_UPDATED = "2026-12-03";
+export const ROADMAP_UPDATED = "2026-12-08";
 export const PROJECT_URL = "https://github.com/users/trandat1114/projects/6";
 
 export const ROADMAP: Record<RoadmapStage, RoadmapRelease[]> = {
@@ -43,7 +43,7 @@ export const ROADMAP: Record<RoadmapStage, RoadmapRelease[]> = {
       items: [
         { status: "planned", issue: 65, vi: "Rà soát API, gỡ deprecation, quyết định về class spacing viết hoa", en: "API review, deprecations removed, decision on upper-case spacing" },
         { status: "done", issue: 63, vi: "SEO: URL theo đường dẫn, prerender từng trang, sitemap", en: "SEO: path URLs, prerendered pages, sitemap" },
-        { status: "planned", issue: 164, vi: "Codemod 0.x → 1.0 (yugen migrate) cho các tên và đường import đã đổi", en: "Codemods 0.x → 1.0 (yugen migrate) for the renamed props and moved imports" },
+        { status: "done", issue: 164, vi: "Codemod 0.x → 1.0 (yugen migrate) cho các tên và đường import đã đổi", en: "Codemods 0.x → 1.0 (yugen migrate) for the renamed props and moved imports" },
         { status: "planned", issue: 163, vi: "Thư viện block 2.0 (marketing, ứng dụng, thương mại), cài bằng CLI", en: "Block library 2.0 (marketing, app, commerce), installable with the CLI" },
         { status: "planned", issue: 356, vi: "Lưới lịch và splitter của riêng Yugen", en: "Yugen's own calendar grid and splitter" },
         { status: "planned", issue: 342, vi: "Rà soát hiệu năng: bundle, CSS, runtime và build", en: "Performance audit: bundle, CSS, runtime and build" },

@@ -66,6 +66,13 @@ Theme / brand change through `data-theme` / `data-brand` on any element, so them
 - **shadcn registry**: `scripts/build-registry.mjs` infers npm dependencies and component dependencies from each file's imports.
   With `--github` it writes `registry.json` and `registry/`, committed because the shadcn CLI reads a GitHub registry
   (`trandat1114/Yugen-UI/<item>`) straight from the repository. Never edit them by hand.
+- **Agent skill reference**: `scripts/build-skills.ts` (`npm run skills`) writes `skills/yugen-ui/references/` from the
+  English docs registry: an index by category and one Markdown file per component (import lines, do / don't, props,
+  examples). Committed, checked in CI with `--check`. Never edit them by hand. `SKILL.md` and `rules/` next to it are
+  written by hand (#494); `src/docs/skills.test.ts` checks that the components and theme classes they name exist.
+- **llms.txt**: the last step of `build:docs`, `scripts/build-llms.mjs`, publishes the same reference on the site:
+  `llms.txt` (guides and every component, absolute URLs of the build), `llms-full.txt` and `components/<slug>.md`.
+  Component pages link their Markdown version with `<link rel="alternate" type="text/markdown">` (#496).
 
 ## Key design decisions
 

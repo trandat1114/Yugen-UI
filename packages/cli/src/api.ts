@@ -7,8 +7,11 @@ import { css } from "./commands/css.js";
 import { watchCss } from "./commands/css-watch.js";
 import { diff } from "./commands/diff.js";
 import { doctor } from "./commands/doctor.js";
+import { docs } from "./commands/docs.js";
+import { info } from "./commands/info.js";
 import { init } from "./commands/init.js";
 import { list } from "./commands/list.js";
+import { migrate } from "./commands/migrate.js";
 import { remove } from "./commands/remove.js";
 import { theme } from "./commands/theme.js";
 import { update } from "./commands/update.js";
@@ -124,6 +127,15 @@ const COMMANDS: Record<string, Command> = {
     options: { ...COMMON, "dry-run": { type: "boolean" }, registry: { type: "string" } },
     help: ["    --dry-run           List what would be deleted", "    --registry <url>    Registry URL or local directory"],
   },
+  migrate: {
+    usage: "yugen migrate [paths...] [options]",
+    summary: "Rewrite app code that uses APIs deprecated in 0.x and removed in 1.0",
+    options: { ...COMMON, "dry-run": { type: "boolean" } },
+    help: [
+      "    (no paths)          The app code: src, app and pages (copied components are left to `yugen update`)",
+      "    --dry-run           Print the diff and the places to finish by hand, write nothing",
+    ],
+  },
   css: {
     usage: "yugen css [options]",
     summary: "Write yugen-ui.css: the CSS of the yugen-ui components your code imports",
@@ -176,6 +188,18 @@ const COMMANDS: Record<string, Command> = {
     summary: "Check the project setup",
     options: { ...COMMON },
     help: [],
+  },
+  info: {
+    usage: "yugen info [options]",
+    summary: "Print the install mode, versions, CSS entry and provider of this project (read-only)",
+    options: { ...COMMON, json: { type: "boolean" } },
+    help: ["    --json              Print JSON (for agents and scripts)"],
+  },
+  docs: {
+    usage: "yugen docs <component> [options]",
+    summary: "Print the Markdown reference of a component from the docs site",
+    options: { ...COMMON, json: { type: "boolean" } },
+    help: ["    --json              Print JSON: name, slug, url, lead and markdown"],
   },
 };
 
@@ -310,6 +334,11 @@ export async function run(argv: string[]): Promise<number> {
         await remove({ cwd, names: positionals, dryRun: bool("dry-run"), registry: str("registry") }, ctx);
         p.outro("Done");
         return 0;
+      case "migrate":
+        banner();
+        await migrate({ cwd, paths: positionals, dryRun: bool("dry-run") }, ctx);
+        p.outro("Done");
+        return 0;
       case "css": {
         banner();
         const options = {
@@ -351,6 +380,13 @@ export async function run(argv: string[]): Promise<number> {
       case "doctor":
         banner();
         return await doctor({ cwd });
+      case "info":
+        info({ cwd, json: bool("json") });
+        return 0;
+      case "docs":
+        if (!positionals[0]) throw new CliError("Name a component: yugen docs <component>", "For example: yugen docs data-grid");
+        await docs({ name: positionals[0], json: bool("json") });
+        return 0;
     }
     return 1;
   } catch (e) {
