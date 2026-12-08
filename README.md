@@ -273,6 +273,9 @@ npx @yugen-ui/cli@latest add button dialog           # copy component source + i
 npx @yugen-ui/cli@latest list                        # components in the registry
 npx @yugen-ui/cli@latest css                         # yugen-ui.css: only the CSS of the components you import
 npx @yugen-ui/cli@latest doctor                      # check React, Tailwind v4, the theme import, versions, YugenProvider
+npx @yugen-ui/cli@latest info --json                 # project context for agents and scripts
+npx @yugen-ui/cli@latest docs data-grid --json       # component reference for agents
+npx @yugen-ui/cli@latest migrate --dry-run           # preview the 0.x → 1.0 API migration
 ```
 
 ## Use with AI
@@ -595,6 +598,9 @@ npx @yugen-ui/cli@latest add button dialog           # chép mã nguồn compone
 npx @yugen-ui/cli@latest list                        # danh sách component trong registry
 npx @yugen-ui/cli@latest css                         # yugen-ui.css: chỉ CSS của các component bạn import
 npx @yugen-ui/cli@latest doctor                      # kiểm tra React, Tailwind v4, import theme, phiên bản, YugenProvider
+npx @yugen-ui/cli@latest info --json                 # thông tin dự án cho agent và script
+npx @yugen-ui/cli@latest docs data-grid --json       # tài liệu component cho agent
+npx @yugen-ui/cli@latest migrate --dry-run           # xem trước việc đổi API 0.x → 1.0
 ```
 
 ### Dùng với AI
