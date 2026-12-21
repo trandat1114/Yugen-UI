@@ -1,0 +1,206 @@
+# Seasonal themes
+
+*Tiếng Việt: [xem bên dưới](#tiếng-việt).*
+
+Design notes for the seasonal theme packs on the docs home page: [#517](https://github.com/trandat1114/Yugen-UI/issues/517)
+(epic), [#518](https://github.com/trandat1114/Yugen-UI/issues/518) (Winter and Tết packs),
+[#519](https://github.com/trandat1114/Yugen-UI/issues/519) (manifest and fallback) and
+[#520](https://github.com/trandat1114/Yugen-UI/issues/520) (Halloween and Mid-Autumn packs).
+
+| Pack | Hero effect | Hero scene | Object pictures |
+| --- | --- | --- | --- |
+| `winter` | snow | `winter-christmas` | `winter-christmas-tree`, `winter-christmas-gifts` |
+| `tet` | mai blossoms | `tet-nam-bo` | `tet-lucky-envelopes`, `tet-mai-sprig` |
+| `halloween` | slow fog | `halloween` | `halloween-pumpkins`, `halloween-moon-bats` |
+| `mid-autumn` | star lanterns | `mid-autumn` | `mid-autumn-lanterns`, `mid-autumn-moon-cloud` |
+
+Every pack can also run with no effect.
+
+## How a theme reaches the page
+
+1. A maintainer edits a theme in the private analytics dashboard (yugen-analytics-api #45): colors, window and time zone,
+   languages, effect and artwork. The dashboard checks contrast before it lets the theme be published.
+2. The collector serves the published themes at `GET /seasonal/manifest` (schema 1, cached for 60 s).
+3. `src/docs/seasonal/runtime.ts` loads after the first paint, validates the manifest (`manifest.ts`), keeps the last
+   good copy in `localStorage` for up to 7 days and sets `data-seasonal-theme` on `<html>`. `index.html` applies that copy
+   before the first paint so repeat visits do not flash.
+4. `SeasonalSlots.tsx` renders the hero effect and the seasonal section only while a theme is active. Both are lazy
+   chunks; a visitor on Sakura downloads neither. The SVG art of each pack is a further chunk of its own
+   (`art/load.ts`), so a Tết visitor never downloads the Halloween art.
+
+The docs build needs `VITE_SEASONAL_THEME_URL` (repository variable `SEASONAL_THEME_URL`). Without it the site stays on
+Sakura and makes no request. `VITE_SEASONAL_PREVIEW_ORIGINS` lists the dashboard origins that may drive
+`?seasonal-preview=1` in a frame.
+
+### Rollback without redeploying the docs
+
+- In the dashboard: **Back to Sakura** (publishes an empty manifest) or **Restore** an earlier release. Open pages pick it
+  up on their next manifest request; cached copies are replaced on the next visit.
+- For one page load: add `?seasonal=off` to the URL.
+- Last resort: remove the `SEASONAL_THEME_URL` variable and redeploy the docs.
+
+## Artwork
+
+Two kinds of artwork, each with its own job:
+
+- **Raster scenes** (`public/seasonal/*.webp`): one hero scene and two object pictures per pack. The manifest picks
+  which ones a theme shows (`PACK_ALLOWLIST` in `manifest.ts`, `SEASONAL_ASSETS` in `packs.ts`).
+- **SVG art** (`src/docs/seasonal/art/`): small flat pieces for details: a divider, a mark in the corner of each card,
+  the blossoms and lanterns in the hero effect, and tile patterns. They are fixed decoration of each pack, not manifest
+  options. Each `art/<pack>.tsx` exports `DECOR`: the divider, the card marks in order and, for effects that need one, the
+  sprite. `usePackDecor(pack)` loads it; the section and the hero effect render without it until it arrives.
+
+### SVG assets
+
+Sizes are the rendered markup at the default size, as `svg-preview.html` reports them.
+
+| Pack | Component | viewBox | Size | Used in |
+| --- | --- | --- | --- | --- |
+| winter | `SnowflakeFern` | 24 x 24 | 647 B | card mark |
+| winter | `SnowflakePlate` | 24 x 24 | 650 B | card mark |
+| winter | `SnowflakeDot` | 24 x 24 | 409 B | card mark |
+| winter | `PineBranch` | 48 x 24 | 1027 B | available |
+| winter | `WinterStar` | 24 x 24 | 492 B | available |
+| winter | `GarlandDivider` | 120 x 24 | 871 B | divider under the label |
+| winter | `GiftWrapTile` | 24 x 24 tile | 528 B | available; CSS `.yg-pattern-giftwrap` |
+| tet | `MaiBlossom` | 24 x 24 | 1201 B | card mark, hero effect |
+| tet | `MaiBud` | 24 x 24 | 1318 B | card mark |
+| tet | `MaiSprig` | 48 x 24 | 2002 B | available |
+| tet | `LuckyEnvelope` | 24 x 24 | 594 B | card mark |
+| tet | `TetDivider` | 120 x 24 | 1164 B | divider under the label |
+| tet | `TetTile` | 24 x 24 tile | 658 B | available; CSS `.yg-pattern-tet` |
+| halloween | `Pumpkin` | 24 x 24 | 1098 B | card mark |
+| halloween | `Bat` | 24 x 24 | 397 B | card mark |
+| halloween | `CrescentMoon` | 24 x 24 | 541 B | card mark |
+| halloween | `SpiderWeb` | 24 x 24 | 853 B | available |
+| halloween | `HalloweenDivider` | 120 x 24 | 1491 B | divider under the label |
+| mid-autumn | `StarLantern` | 24 x 24 | 1033 B | card mark, hero effect |
+| mid-autumn | `FullMoon` | 24 x 24 | 596 B | card mark |
+| mid-autumn | `MoonRabbit` | 24 x 24 | 639 B | card mark |
+| mid-autumn | `PaperCloud` | 40 x 24 | 629 B | available |
+| mid-autumn | `MidAutumnDivider` | 120 x 24 | 672 B | divider under the label |
+
+Rules the pieces follow:
+
+- Flat shapes and lines, no gradients, shadows, text or religious symbols. Mai always has five petals and a red center;
+  the lucky envelope has no lettering. Halloween stays friendly: a smiling pumpkin, a bat, a moon, no skulls or blood.
+- Colors come from the theme palette through CSS variables: `--seasonal-ink`, `--seasonal-accent`,
+  `--seasonal-accent-alt`, each falling back to `currentColor`. No hex values in the components. The section and the hero
+  effect map the manifest palette to these variables and lift them in dark mode (`seasonal.css`, `effects.css`).
+- Inline React components, because an `<img src="*.svg">` cannot read CSS variables. Every `<svg>` is
+  `aria-hidden="true"` and `focusable="false"`.
+- At most 2 kB of markup per piece and 12 kB per pack (checked in `art/art.test.tsx`). Each pack is its own lazy chunk.
+- High contrast and forced colors hide them. The pieces themselves do not move; the hero effect that uses them stops
+  under reduced motion, Save-Data and when the hero is off screen.
+- `patterns.css` holds the two tiles as encoded SVG masks. The `#000` inside does not show: the visible color is the
+  element's `background-color`, the palette accent by default.
+
+### Adding an SVG piece
+
+1. Draw it in `art/<pack>.tsx` on a round viewBox (24 x 24 for marks, 120 x 24 for dividers), coordinates rounded to
+   one or two decimals. Use `Svg`, `ROUND` and the color roles from `art/svg.tsx`; write shapes with rotational symmetry
+   as one precomputed path.
+2. Add it to the pack's `*_ART` export so the test and the preview pick it up, and to `DECOR` if the page should show it.
+3. Run `npx vite-node design/seasonal-themes/svg-preview.tsx` and check `svg-preview.html` at 24, 64 and 160 px, light
+   and dark.
+4. Only if the dashboard should choose it, add its key to `PACK_ALLOWLIST` here and to `src/seasonal-schema.ts` in
+   yugen-analytics-api.
+
+### Adding a pack
+
+An entry in `SEASONAL_PACKS` and `PACK_ALLOWLIST` (`manifest.ts`), its copy and cards in `packs.ts`, an
+`art/<pack>.tsx` with `*_ART` and `DECOR` plus a line in `LOADERS` (`art/load.ts`) and, if it has one, its effect in
+`SeasonalHeroEffect.tsx` and `effects.css`; its pictures under `public/seasonal/`; the same pack in the analytics
+schema. The bootstrap in `index.html` lists the pack names too.
+
+### License and sources
+
+- The SVG pieces were drawn by hand for this repository and are covered by its license (MIT).
+- The raster scenes in `public/seasonal/` were made by the maintainer for #517 and #520 and are covered by the same
+  license. The files here are WebP exports (720 and 1280 px for scenes, 640 px for objects); the source PNGs are not
+  kept in the repository.
+
+---
+
+## Tiếng Việt
+
+*Bản tiếng Việt của nội dung phía trên.*
+
+Ghi chú thiết kế cho các pack theme theo mùa trên trang chủ docs: [#517](https://github.com/trandat1114/Yugen-UI/issues/517)
+(epic), [#518](https://github.com/trandat1114/Yugen-UI/issues/518) (pack Mùa đông và Tết),
+[#519](https://github.com/trandat1114/Yugen-UI/issues/519) (manifest và fallback) và
+[#520](https://github.com/trandat1114/Yugen-UI/issues/520) (pack Halloween và Trung thu). Hiệu ứng và hình của từng pack:
+xem bảng ở phần tiếng Anh. Pack nào cũng chạy được khi tắt hiệu ứng.
+
+### Theme đi tới trang như thế nào
+
+1. Maintainer chỉnh theme trong dashboard analytics riêng (yugen-analytics-api #45): màu, khung giờ và múi giờ, ngôn ngữ,
+   hiệu ứng, hình. Dashboard kiểm tra độ tương phản trước khi cho xuất bản.
+2. Collector trả các theme đã xuất bản ở `GET /seasonal/manifest` (schema 1, cache 60 giây).
+3. `src/docs/seasonal/runtime.ts` nạp sau first paint, kiểm tra manifest (`manifest.ts`), giữ bản hợp lệ gần nhất trong
+   `localStorage` tối đa 7 ngày và đặt `data-seasonal-theme` lên `<html>`. `index.html` áp bản đó trước first paint để lần
+   ghé sau không bị nháy.
+4. `SeasonalSlots.tsx` chỉ render hiệu ứng hero và section theo mùa khi có theme đang chạy. Cả hai là chunk lazy; người
+   xem Sakura không tải gì thêm. SVG của mỗi pack lại là một chunk riêng (`art/load.ts`), người xem Tết không tải hình
+   Halloween.
+
+Bản build docs cần `VITE_SEASONAL_THEME_URL` (biến repo `SEASONAL_THEME_URL`). Không có biến này, site giữ Sakura và
+không gửi request nào. `VITE_SEASONAL_PREVIEW_ORIGINS` liệt kê origin của dashboard được điều khiển
+`?seasonal-preview=1` trong khung.
+
+#### Quay lại Sakura không cần deploy lại docs
+
+- Trong dashboard: **Back to Sakura** (xuất bản manifest rỗng) hoặc **Restore** một bản trước. Trang đang mở nhận ở lần
+  gọi manifest tiếp theo; bản cache được thay ở lần ghé sau.
+- Cho một lần tải trang: thêm `?seasonal=off` vào URL.
+- Cách cuối: xoá biến `SEASONAL_THEME_URL` rồi deploy lại docs.
+
+### Hình
+
+Hai loại hình, mỗi loại một việc:
+
+- **Tranh raster** (`public/seasonal/*.webp`): mỗi pack một cảnh hero và hai hình vật thể. Manifest chọn theme hiện hình
+  nào (`PACK_ALLOWLIST` trong `manifest.ts`, `SEASONAL_ASSETS` trong `packs.ts`).
+- **SVG** (`src/docs/seasonal/art/`): chi tiết nhỏ, phẳng: divider, dấu ở góc mỗi card, hoa mai và đèn ông sao trong
+  hiệu ứng hero, pattern dạng tile. Đây là trang trí cố định của từng pack, không phải tuỳ chọn trong manifest. Mỗi
+  `art/<pack>.tsx` export `DECOR`: divider, các dấu card theo thứ tự và sprite cho hiệu ứng cần nó. `usePackDecor(pack)`
+  nạp phần này; section và hiệu ứng hero vẫn hiện, chưa có trang trí, cho tới khi chunk về.
+
+Danh sách asset SVG và kích thước: xem bảng ở phần tiếng Anh (kích thước là markup khi render ở cỡ mặc định).
+
+Quy tắc:
+
+- Hình phẳng, nét gọn, không gradient, không bóng, không chữ, không biểu tượng tôn giáo. Mai luôn 5 cánh, nhụy đỏ; bao
+  lì xì không có chữ. Halloween giữ vẻ thân thiện: bí ngô cười, dơi, trăng; không đầu lâu, không máu.
+- Màu lấy từ palette của theme qua biến CSS `--seasonal-ink`, `--seasonal-accent`, `--seasonal-accent-alt`, mặc định
+  `currentColor`. Component không chứa mã hex. Section và hiệu ứng hero chuyển palette của manifest sang các biến này và
+  nâng độ sáng ở dark mode (`seasonal.css`, `effects.css`).
+- Viết thành component React inline vì `<img src="*.svg">` không đọc được biến CSS. Mọi `<svg>` đều `aria-hidden="true"`
+  và `focusable="false"`.
+- Tối đa 2 kB markup mỗi hình, 12 kB mỗi pack (kiểm tra trong `art/art.test.tsx`). Mỗi pack là một chunk lazy riêng.
+- High contrast và forced colors ẩn chúng. Bản thân hình không chuyển động; hiệu ứng hero dùng chúng dừng khi bật
+  reduced motion, Save-Data hoặc khi hero ra khỏi màn hình.
+- `patterns.css` chứa hai tile dưới dạng mask SVG đã encode. Màu `#000` bên trong không hiện: màu nhìn thấy là
+  `background-color` của phần tử, mặc định là màu accent của palette.
+
+#### Thêm một hình SVG
+
+1. Vẽ trong `art/<pack>.tsx` trên viewBox chẵn (24 x 24 cho dấu, 120 x 24 cho divider), toạ độ làm tròn 1–2 chữ số thập
+   phân. Dùng `Svg`, `ROUND` và các vai trò màu trong `art/svg.tsx`; hình đối xứng xoay viết thành một path tính sẵn.
+2. Thêm vào export `*_ART` của pack để test và trang preview nhận, và vào `DECOR` nếu trang cần hiện hình đó.
+3. Chạy `npx vite-node design/seasonal-themes/svg-preview.tsx` rồi xem `svg-preview.html` ở 24, 64 và 160 px, sáng và tối.
+4. Chỉ khi dashboard cần chọn hình đó: thêm key vào `PACK_ALLOWLIST` ở đây và vào `src/seasonal-schema.ts` bên
+   yugen-analytics-api.
+
+#### Thêm một pack
+
+Một mục trong `SEASONAL_PACKS` và `PACK_ALLOWLIST` (`manifest.ts`), nội dung và card trong `packs.ts`, một file
+`art/<pack>.tsx` có `*_ART` và `DECOR` cùng một dòng trong `LOADERS` (`art/load.ts`), hiệu ứng (nếu có) trong
+`SeasonalHeroEffect.tsx` và `effects.css`; hình trong `public/seasonal/`; cùng pack đó trong schema bên analytics. Đoạn
+bootstrap trong `index.html` cũng liệt kê tên pack.
+
+#### License và nguồn
+
+- Các hình SVG được vẽ tay cho repo này và theo license của repo (MIT).
+- Tranh raster trong `public/seasonal/` do maintainer tự làm cho #517 và #520, theo cùng license. File trong repo là bản
+  xuất WebP (cảnh 720 và 1280 px, vật thể 640 px); ảnh PNG gốc không giữ trong repo.

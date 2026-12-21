@@ -19,6 +19,7 @@ import { HomeCreate } from "./HomeCreate";
 import { HomeShowcase } from "./HomeShowcase";
 import { HomeComponents } from "./HomeComponents";
 import { FallingPetals, YugenKanji } from "../HeroArt";
+import { SeasonalChapterSlot, SeasonalHeroSlot } from "../seasonal/SeasonalSlots";
 import { CopyButton } from "../CodeBlock";
 import { useLocale } from "../i18n";
 import { docsPath } from "../router";
@@ -129,6 +130,7 @@ export function HomePage() {
         {/* Ánh sáng mờ dần ở cả bốn cạnh, không dừng thành khung chữ nhật. */}
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-hero-glow mask-x-from-80% mask-t-from-75% mask-b-from-70%" />
         <FallingPetals />
+        <SeasonalHeroSlot />
 
         {/* lg: chữ 幽玄 chiếm 2 hàng — hàng cuối co giãn để khung cài đặt nằm sát dưới mô tả. */}
         <div className="relative grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 lg:grid-rows-[auto_auto_1fr] lg:gap-x-6">
@@ -176,6 +178,9 @@ export function HomePage() {
           />
         </div>
       </section>
+
+      {/* Theme theo mùa (#518): chỉ hiện khi manifest có theme đang chạy cho ngôn ngữ này. */}
+      <SeasonalChapterSlot />
 
       {/* Tạo dự án nhanh (CLI) — khung cài đặt trong hero dành cho dự án có sẵn */}
       <section className="mt-12 md:mt-16 lg:mt-20">

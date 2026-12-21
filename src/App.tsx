@@ -55,6 +55,9 @@ const PAGES = {
   "not-found": NotFoundPage,
 } as const;
 
+/** Runtime theme theo mùa chạy một lần cho cả phiên trang (StrictMode gọi effect hai lần khi dev). */
+let seasonalStarted = false;
+
 const pageOf = (route: Route) => PAGES[route.kind];
 const conceptPageOf = (slug: string, lang: Locale) => (lang === "en" && CONCEPT_EN_PAGES[slug]) || CONCEPT_BY_SLUG[slug]?.Page;
 
@@ -167,6 +170,14 @@ export default function App({ path }: { path?: string }) {
       AppearancePicker.prefetch();
     });
     const uninstall = installIntentPrefetch(prefetchRoute);
+    // Theme theo mùa (#518, #519): chỉ khi build có URL manifest hoặc trang đang trong khung xem trước của dashboard.
+    // Nạp sau first paint, không chặn render; Safari chưa có requestIdleCallback nên dùng setTimeout.
+    if (!seasonalStarted && (import.meta.env.VITE_SEASONAL_THEME_URL || window.location.search.includes("seasonal-preview=1"))) {
+      seasonalStarted = true;
+      const start = () => void import("@/docs/seasonal/runtime").then((m) => m.startSeasonal());
+      if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 3000 });
+      else window.setTimeout(start, 1);
+    }
     return () => {
       window.removeEventListener("keydown", onKey);
       if (idle !== undefined) window.cancelIdleCallback(idle);
