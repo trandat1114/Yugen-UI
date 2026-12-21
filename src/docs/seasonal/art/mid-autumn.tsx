@@ -100,4 +100,4 @@ export function MidAutumnDivider(props: ArtProps) {
 
 export const MID_AUTUMN_ART = { StarLantern, FullMoon, PaperCloud, MoonRabbit, MidAutumnDivider } as const;
 
-export const DECOR: PackDecor = { divider: MidAutumnDivider, marks: [StarLantern, FullMoon, MoonRabbit], sprite: StarLantern };
+export const DECOR: PackDecor = { divider: MidAutumnDivider, sprite: StarLantern };

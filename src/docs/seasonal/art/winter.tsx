@@ -108,4 +108,4 @@ export function GiftWrapTile(props: ArtProps) {
 
 export const WINTER_ART = { SnowflakeFern, SnowflakePlate, SnowflakeDot, PineBranch, WinterStar, GarlandDivider, GiftWrapTile } as const;
 
-export const DECOR: PackDecor = { divider: GarlandDivider, marks: [SnowflakeFern, SnowflakePlate, SnowflakeDot] };
+export const DECOR: PackDecor = { divider: GarlandDivider };

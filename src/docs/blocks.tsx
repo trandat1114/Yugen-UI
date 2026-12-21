@@ -21,6 +21,7 @@ import { openInStackBlitz } from "./stackblitz";
 import { useLocale } from "./i18n";
 
 import type { Example, PropDoc } from "./types";
+import { SeasonalPageArtSlot } from "./seasonal/SiteSlots";
 export type { Example, PropDoc };
 
 /* ---------- Page header ---------- */
@@ -48,7 +49,7 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <header className="pt-8 pb-5">
+    <header className="relative pt-8 pb-5">
       {eyebrow && (
         <p className="mb-2 text-caption1 font-semibold tracking-[0.12em] text-foreground-3 uppercase">{eyebrow}</p>
       )}
@@ -57,6 +58,7 @@ export function PageHeader({
       </h1>
       <p className="mt-4 max-w-3xl whitespace-pre-line text-subtitle1 font-normal text-foreground-1">{lead}</p>
       {children && <div className="mt-4 max-w-3xl text-body2 text-foreground-2">{children}</div>}
+      <SeasonalPageArtSlot />
     </header>
   );
 }

@@ -19,6 +19,7 @@ import { SITE } from "@/docs/site";
 import { navigationLoadTimeMs, send, trackClicks } from "@/docs/analytics";
 import { supportEnabled } from "@/docs/support";
 import type { Route } from "@/docs/router";
+import { SeasonalFooterSlot } from "@/docs/seasonal/SiteSlots";
 
 // Mọi trang nạp lười theo route: phần dùng chung (khung, sidebar) không kéo theo component riêng của từng trang. Trang chủ
 // cũng vậy — showcase của nó dùng lịch, biểu đồ, NotificationCenter…, không nên tải ở mọi trang.
@@ -113,7 +114,8 @@ const FOOTER_LINKS = [
 function Footer() {
   const { t } = useLocale();
   return (
-    <footer className="mx-auto mt-8 flex max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-stroke-2 px-4 py-5 text-caption1 text-foreground-3 md:px-12">
+    <footer className="relative mx-auto mt-8 flex max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-stroke-2 px-4 py-5 text-caption1 text-foreground-3 md:px-12">
+      <SeasonalFooterSlot />
       <span className="flex items-center gap-2">
         <YugenMark size={18} />
         <span>

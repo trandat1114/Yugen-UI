@@ -1,0 +1,98 @@
+/*
+ * Seasonal art outside the home page (#518): the object picture in page headers (wide screens only, in the header's
+ * inline-end padding so it never sits under the text) and the pack's divider on the footer rule. High contrast and
+ * forced colors drop both and give the header its padding back.
+ */
+
+.yg-page-art {
+  display: none;
+}
+
+@media (min-width: 80rem) and (forced-colors: none) {
+  html:not([data-theme="high-contrast"]) header:has(> .yg-page-art) {
+    padding-inline-end: 15rem;
+  }
+
+  html:not([data-theme="high-contrast"]) .yg-page-art {
+    position: absolute;
+    bottom: 1.25rem;
+    inset-inline-end: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    width: 14rem;
+    height: 9rem;
+    pointer-events: none;
+  }
+}
+
+.yg-page-art__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  user-select: none;
+  animation: yg-page-art-in 700ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+[data-theme="dark"] .yg-page-art__img {
+  opacity: 0.85;
+}
+
+/* Same palette roles and dark lift as the home section (seasonal.css), so the divider reads the theme colors. */
+.yg-footer-ornament {
+  --seasonal-ink: var(--palette-ink);
+  --seasonal-accent: var(--palette-accent);
+  --seasonal-accent-alt: var(--palette-accent-alt);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: block;
+  padding-inline: 0.75rem;
+  translate: -50% -50%;
+  background: var(--colorShellBackground);
+  line-height: 0;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .yg-footer-ornament {
+  --seasonal-ink: color-mix(in oklab, var(--palette-ink) 45%, #fff);
+  --seasonal-accent: color-mix(in oklab, var(--palette-accent) 70%, #fff);
+  --seasonal-accent-alt: color-mix(in oklab, var(--palette-accent-alt) 70%, #fff);
+}
+
+@supports (color: oklch(from red l c h)) {
+  [data-theme="dark"] .yg-footer-ornament {
+    --seasonal-ink: oklch(from var(--palette-ink) max(l, 0.66) c h);
+    --seasonal-accent: oklch(from var(--palette-accent) max(l, 0.6) c h);
+    --seasonal-accent-alt: oklch(from var(--palette-accent-alt) max(l, 0.6) c h);
+  }
+}
+
+@keyframes yg-page-art-in {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+html[data-seasonal-reduce] .yg-page-art__img {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yg-page-art__img {
+    animation: none;
+  }
+}
+
+[data-theme="high-contrast"] .yg-footer-ornament {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .yg-footer-ornament {
+    display: none;
+  }
+}
