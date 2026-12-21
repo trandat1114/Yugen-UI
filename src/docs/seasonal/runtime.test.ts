@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   PREVIEW_MESSAGE,
@@ -6,6 +8,7 @@ import {
   SEASONAL_STYLE_ID,
   applySeasonalRoot,
   previewOriginsFrom,
+  seasonalShellCss,
   startSeasonal,
   type SeasonalRuntimeEnv,
 } from "./runtime";
@@ -227,6 +230,28 @@ describe("seasonal runtime (#519)", () => {
     expect(root().getAttribute("data-seasonal-theme")).toBe("winter");
     expect(root().hasAttribute("data-seasonal-brand")).toBe(false);
     expect(document.getElementById(SEASONAL_STYLE_ID)).toBeNull();
+  });
+
+  it("tints the page shell from the palette, with or without a brand ramp", () => {
+    const palette = { surface: "#eaf6ff", ink: "#14313c", accent: "#1d514a", accentAlt: "#b52e43" };
+    applySeasonalRoot(document, { brand: null, pack: "winter", palette } as never, null, false);
+    const css = document.getElementById(SEASONAL_STYLE_ID)?.textContent ?? "";
+    expect(css).toBe(seasonalShellCss(palette));
+    expect(css).toContain('html[data-brand="sakura"][data-seasonal-theme]{--shell-light:color-mix(in oklab,#eaf6ff 60%,#fff)');
+    expect(css).toContain("--shell-dark:color-mix(in oklab,#1d514a 12%,#1c191b)");
+    expect(root().hasAttribute("data-seasonal-brand")).toBe(false);
+    expect(seasonalShellCss({ surface: "red;}", accent: "#1d514a" })).toBe("");
+
+    applySeasonalRoot(document, null, null, false);
+    expect(document.getElementById(SEASONAL_STYLE_ID)).toBeNull();
+  });
+
+  it("writes the same shell rule as the index.html bootstrap", () => {
+    const html = readFileSync(resolve(__dirname, "../../../index.html"), "utf8");
+    for (const part of ["60%,#fff);--shell-nav-light", " 90%,#fff);--shell-dark", " 12%,#1c191b);--shell-nav-dark", " 9%,#141213)}"]) {
+      expect(html, part).toContain(part);
+      expect(seasonalShellCss({ surface: "#eaf6ff", accent: "#1d514a" }), part).toContain(part.replace(/^ /, ""));
+    }
   });
 });
 

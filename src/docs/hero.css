@@ -83,6 +83,13 @@ html[data-seasonal-theme] .yg-petal {
   display: none;
 }
 
+/* Hoa và ấn Sakura nhường chỗ cho hình của gói (seasonal/SiteArt › HeroSeasonArt), trừ high contrast và forced colors. */
+@media (forced-colors: none) {
+  html[data-seasonal-theme]:not([data-theme="high-contrast"]) :is(.yg-bloom, .yg-stamp) {
+    display: none;
+  }
+}
+
 /* Phần trang chủ đã ra khỏi màn hình (HomePage › usePauseOffscreen): dừng animation lặp vô hạn bên trong (#308). */
 [data-offscreen] *,
 [data-offscreen] *::before,

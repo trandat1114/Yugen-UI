@@ -106,6 +106,52 @@ export function GiftWrapTile(props: ArtProps) {
   );
 }
 
-export const WINTER_ART = { SnowflakeFern, SnowflakePlate, SnowflakeDot, PineBranch, WinterStar, GarlandDivider, GiftWrapTile } as const;
+/** Pine wreath, 48 x 48: two rings of needles swept one way, four berry clusters and a ribbon bow. */
+export function Wreath(props: ArtProps) {
+  return (
+    <Svg width={48} height={48} {...props}>
+      <path
+        {...ROUND}
+        stroke={ACCENT}
+        strokeWidth={1.6}
+        d="M36 24l6.08 7.3M35.59 27.11l3.98 8.63M34.39 30l1.61 9.37M32.49 32.49l-.87 9.46M30 34.39l-3.29 8.92M27.11 35.59l-5.48 7.76M24 36l-7.3 6.08M20.89 35.59l-8.63 3.98M18 34.39l-9.37 1.61M15.51 32.49l-9.46-.87M13.61 30l-8.92-3.29M12.41 27.11l-7.76-5.48M12 24l-6.08-7.3M12.41 20.89l-3.98-8.63M13.61 18l-1.61-9.37M15.51 15.51l.87-9.46M18 13.61l3.29-8.92M20.89 12.41l5.48-7.76M24 12l7.3-6.08M27.11 12.41l8.63-3.98M30 13.61l9.37-1.61M32.49 15.51l9.46.87M34.39 18l8.92 3.29M35.59 20.89l7.76 5.48"
+      />
+      <path
+        {...ROUND}
+        stroke={`color-mix(in oklab, ${ACCENT} 62%, white)`}
+        strokeWidth={1.2}
+        d="M36.89 25.7l2.78 7.17M36.01 28.97l.83 7.64M34.31 31.91l-1.18 7.6M31.91 34.31l-3.1 7.03M28.97 36.01l-4.82 5.99M25.7 36.89l-6.2 4.54M22.3 36.89l-7.17 2.78M19.03 36.01l-7.64.83M16.09 34.31l-7.6-1.18M13.69 31.91l-7.03-3.1M11.99 28.97l-5.99-4.82M11.11 25.7l-4.54-6.2M11.11 22.3l-2.78-7.17M11.99 19.03l-.83-7.64M13.69 16.09l1.18-7.6M16.09 13.69l3.1-7.03M19.03 11.99l4.82-5.99M22.3 11.11l6.2-4.54M25.7 11.11l7.17-2.78M28.97 11.99l7.64-.83M31.91 13.69l7.6 1.18M34.31 16.09l7.03 3.1M36.01 19.03l5.99 4.82M36.89 22.3l4.54 6.2"
+      />
+      <path {...ROUND} stroke={ALT} strokeWidth={3} d="M10.98 13.07h0M12.19 12.49h0M10.61 11.16h0M37.02 13.07h0M37.39 14.36h0M38.97 13.04h0M39.97 29.81h0M39.04 30.78h0M40.97 31.48h0M8.03 29.81h0M8.12 28.48h0M6.19 29.18h0" />
+      <path
+        fill={ALT}
+        stroke={ALT}
+        strokeLinejoin="round"
+        d="M24 40.6C20.6 37 15.6 36.4 15.8 39.4S20.6 42.4 24 40.6C27.4 42.4 32.4 42.4 32.2 39.4S27.4 37 24 40.6ZM22.6 41.2 19.4 46.6 21.8 46 22.8 47.6 24 41.6 25.2 47.6 26.2 46 28.6 46.6 25.4 41.2Z"
+      />
+      <circle cx={24} cy={40.6} r={1.9} fill={`color-mix(in oklab, ${ALT} 70%, ${INK})`} />
+    </Svg>
+  );
+}
 
-export const DECOR: PackDecor = { divider: GarlandDivider };
+/** Glass bauble: round body with two wavy bands, a cap and a loop. */
+export function Bauble(props: ArtProps) {
+  return (
+    <Svg width={24} height={24} {...props}>
+      <circle cx={12} cy={3.2} r={1.5} fill="none" stroke={INK} strokeWidth={1} />
+      <circle cx={12} cy={14.4} r={7.6} fill={ALT} />
+      <path
+        {...ROUND}
+        stroke={`color-mix(in oklab, ${ALT} 35%, white)`}
+        strokeWidth={1.3}
+        d="M4.6 13.4q1.85-2 3.7 0t3.7 0 3.7 0 3.7 0M4.9 16.6q1.78 1.8 3.55 0t3.55 0 3.55 0 3.55 0"
+      />
+      <path {...ROUND} stroke="white" strokeOpacity={0.7} strokeWidth={1.2} d="M7.6 10.4a5.4 5.4 0 0 1 2.4-2" />
+      <rect x={9.6} y={4.6} width={4.8} height={3} rx={0.6} fill={INK} />
+    </Svg>
+  );
+}
+
+export const WINTER_ART = { SnowflakeFern, SnowflakePlate, SnowflakeDot, PineBranch, WinterStar, GarlandDivider, GiftWrapTile, Wreath, Bauble } as const;
+
+export const DECOR: PackDecor = { divider: GarlandDivider, crest: Wreath, marks: [SnowflakeFern, Bauble, WinterStar, SnowflakePlate] };

@@ -42,14 +42,22 @@ export function PageHeader({
   title,
   lead,
   children,
+  seasonalArt = "object",
 }: {
   eyebrow?: string;
   title: string;
   lead: string;
   children?: React.ReactNode;
+  /** Seasonal theme art: the object picture at the side, or the scene as a band above the title (room kept before paint). */
+  seasonalArt?: "object" | "scene";
 }) {
   return (
-    <header className="relative pt-8 pb-5">
+    <header
+      className={cn(
+        "relative pt-8 pb-5",
+        seasonalArt === "scene" && "[html[data-seasonal-theme]:not([data-theme=high-contrast])_&]:pt-[calc(clamp(7rem,16vw,11rem)+3.25rem)]",
+      )}
+    >
       {eyebrow && (
         <p className="mb-2 text-caption1 font-semibold tracking-[0.12em] text-foreground-3 uppercase">{eyebrow}</p>
       )}
@@ -58,7 +66,7 @@ export function PageHeader({
       </h1>
       <p className="mt-4 max-w-3xl whitespace-pre-line text-subtitle1 font-normal text-foreground-1">{lead}</p>
       {children && <div className="mt-4 max-w-3xl text-body2 text-foreground-2">{children}</div>}
-      <SeasonalPageArtSlot />
+      <SeasonalPageArtSlot variant={seasonalArt} />
     </header>
   );
 }

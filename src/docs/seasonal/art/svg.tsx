@@ -36,8 +36,14 @@ export function Svg({ width, height, size = 24, className, children }: ArtProps 
 /** Stroke defaults for line art; a zero-length segment (`M x y h0`) then draws a round dot. */
 export const ROUND = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
-/** What a pack's art module gives the page: a divider under the label, one mark per card, and the hero sprite if its effect uses one. */
+/** What a pack's art module gives the site. */
 export interface PackDecor {
-  divider: ComponentType<ArtProps>;
+  /** Under the home greeting and on the footer rule. */
+  divider: ComponentType<ArtProps>;
+  /** The hero effect's sprite, for packs whose effect uses one. */
   sprite?: ComponentType<ArtProps>;
+  /** The large drawing that takes the sakura's place on the home hero (48 x 48). */
+  crest: ComponentType<ArtProps>;
+  /** Small square pieces: the first fills the hero seal, all of them dress the support panel. */
+  marks: readonly [ComponentType<ArtProps>, ...ComponentType<ArtProps>[]];
 }

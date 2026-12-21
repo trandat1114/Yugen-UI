@@ -33,7 +33,9 @@ describe("seasonal SVG art (#518)", () => {
         expect(markup, name).toMatch(/^<svg viewBox="0 0 \d+ \d+" style="height:32px;width:auto;aspect-ratio:\d+ \/ \d+" class="x" aria-hidden="true" focusable="false">/);
         expect(withoutVars(markup), name).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(|hsl\(/i);
         expect(markup, name).not.toMatch(/<(image|foreignObject|script|filter|text)\b/);
-        expect(Buffer.byteLength(renderToStaticMarkup(<Art />)), name).toBeLessThanOrEqual(2048);
+        // A 48 x 48 crest has four times the area of a 24 x 24 piece: 3 kB instead of 2.
+        const limit = markup.includes('viewBox="0 0 48 48"') ? 3072 : 2048;
+        expect(Buffer.byteLength(renderToStaticMarkup(<Art />)), name).toBeLessThanOrEqual(limit);
       }
       expect(total).toBeLessThanOrEqual(12 * 1024);
     });
@@ -45,6 +47,13 @@ describe("seasonal SVG art (#518)", () => {
       const art = Object.values(PACKS[pack]);
       expect(art, pack).toContain(decor.divider);
       if (decor.sprite) expect(art, pack).toContain(decor.sprite);
+      expect(art, pack).toContain(decor.crest);
+      expect(renderToStaticMarkup(<decor.crest />), pack).toContain('viewBox="0 0 48 48"');
+      expect(decor.marks.length, pack).toBeGreaterThanOrEqual(3);
+      for (const Mark of decor.marks) {
+        expect(art, pack).toContain(Mark);
+        expect(renderToStaticMarkup(<Mark />), pack).toContain('viewBox="0 0 24 24"');
+      }
     }
     // Packs with a sprite effect ship the sprite.
     expect((await loadPackDecor("tet")).sprite).toBe(TET_ART.MaiBlossom);

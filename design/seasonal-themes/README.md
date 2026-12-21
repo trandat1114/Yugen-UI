@@ -27,9 +27,20 @@ Every pack can also run with no effect.
 4. `SeasonalSlots.tsx` renders the hero effect and the seasonal section only while a theme is active. Both are lazy
    chunks; a visitor on Sakura downloads neither. The SVG art of each pack is a further chunk of its own
    (`art/load.ts`), so a Tết visitor never downloads the Halloween art.
-5. `SiteSlots.tsx` adds the same theme to every other page while it is active: the pack's object picture in each page
-   header (screens 1280 px and wider, in the header's own padding so it never covers text) and the pack's divider on the
-   footer rule. One more lazy chunk (`SiteArt.tsx`); nothing renders on Sakura.
+5. `SiteSlots.tsx` adds the same theme to the rest of the site while it is active. One more lazy chunk
+   (`SiteArt.tsx`); nothing renders on Sakura.
+   - Home hero: the pack's crest takes the place of the sakura behind 幽玄 and the pack's mark fills the seal (the 桜
+     seal and the sakura hide while a theme is on; `hero.css`).
+   - Page headers: the pack's object picture (screens 1280 px and wider, in the header's own padding so it never covers
+     text). The community page shows the pack's scene as a band above its title instead; `PageHeader` keeps the room
+     for it before the first paint.
+   - Support page: the pack's giving picture in place of the coffee cup (`supportArtAsset` in `packs.ts`) and the
+     pack's marks on the GitHub Sponsors panel in place of the sakura blossoms.
+   - Footer: the pack's divider on the footer rule.
+6. Colors follow the theme across the whole site, but only while the reader keeps the Sakura brand: the manifest's
+   `brand` replaces the brand ramp, and the page background takes the palette's `surface` in light mode and a touch of
+   its `accent` in dark mode (`seasonalShellCss` in `runtime.ts`, repeated in the `index.html` bootstrap so the first
+   paint already has them). A reader's own brand choice wins over both.
 
 ### What the seasonal section says
 
@@ -55,10 +66,12 @@ Two kinds of artwork, each with its own job:
 
 - **Raster scenes** (`public/seasonal/*.webp`): one hero scene and two object pictures per pack. The manifest picks
   which ones the home section shows (`PACK_ALLOWLIST` in `manifest.ts`, `SEASONAL_ASSETS` in `packs.ts`). Page headers
-  show the pack's other object picture (`pageArtAsset` in `packs.ts`), so the two never repeat.
-- **SVG art** (`src/docs/seasonal/art/`): small flat pieces for details: the divider above the greeting and on the footer
-  rule, the blossoms and lanterns in the hero effect, and tile patterns. They are fixed decoration of each pack, not
-  manifest options. Each `art/<pack>.tsx` exports `DECOR`: the divider and, for effects that need one, the sprite.
+  show the pack's other object picture (`pageArtAsset` in `packs.ts`), so the two never repeat. The support page
+  shows the pack's giving picture (`supportArtAsset`), the community page the hero scene.
+- **SVG art** (`src/docs/seasonal/art/`): flat pieces for details: the crest and seal on the home hero, the divider above
+  the greeting and on the footer rule, the blossoms and lanterns in the hero effect, the marks on the support panel, and
+  tile patterns. They are fixed decoration of each pack, not manifest options. Each `art/<pack>.tsx` exports `DECOR`:
+  the divider, the sprite for effects that need one, the 48 x 48 crest and the marks (the first one fills the seal).
   `usePackDecor(pack)` loads it; the page renders without it until it arrives.
 
 ### SVG assets
@@ -67,29 +80,39 @@ Sizes are the rendered markup at the default size, as `svg-preview.html` reports
 
 | Pack | Component | viewBox | Size | Used in |
 | --- | --- | --- | --- | --- |
-| winter | `SnowflakeFern` | 24 x 24 | 647 B | available |
-| winter | `SnowflakePlate` | 24 x 24 | 650 B | available |
+| winter | `Wreath` | 48 x 48 | 2220 B | hero crest |
+| winter | `SnowflakeFern` | 24 x 24 | 647 B | hero seal, support panel |
+| winter | `Bauble` | 24 x 24 | 852 B | support panel |
+| winter | `WinterStar` | 24 x 24 | 492 B | support panel |
+| winter | `SnowflakePlate` | 24 x 24 | 650 B | support panel |
 | winter | `SnowflakeDot` | 24 x 24 | 409 B | available |
 | winter | `PineBranch` | 48 x 24 | 1027 B | available |
-| winter | `WinterStar` | 24 x 24 | 492 B | available |
-| winter | `GarlandDivider` | 120 x 24 | 871 B | divider under the label |
+| winter | `GarlandDivider` | 120 x 24 | 871 B | home greeting, footer rule |
 | winter | `GiftWrapTile` | 24 x 24 tile | 528 B | available; CSS `.yg-pattern-giftwrap` |
-| tet | `MaiBlossom` | 24 x 24 | 1201 B | hero effect |
-| tet | `MaiBud` | 24 x 24 | 1318 B | available |
+| tet | `MaiBranch` | 48 x 48 | 2795 B | hero crest |
+| tet | `MaiBlossom` | 24 x 24 | 1201 B | hero effect, hero seal, support panel |
+| tet | `LuckyEnvelope` | 24 x 24 | 594 B | support panel |
+| tet | `Firework` | 24 x 24 | 649 B | support panel |
+| tet | `MaiBud` | 24 x 24 | 1318 B | support panel |
 | tet | `MaiSprig` | 48 x 24 | 2002 B | available |
-| tet | `LuckyEnvelope` | 24 x 24 | 594 B | available |
-| tet | `TetDivider` | 120 x 24 | 1164 B | divider under the label |
+| tet | `TetDivider` | 120 x 24 | 1164 B | home greeting, footer rule |
 | tet | `TetTile` | 24 x 24 tile | 658 B | available; CSS `.yg-pattern-tet` |
-| halloween | `Pumpkin` | 24 x 24 | 1098 B | available |
-| halloween | `Bat` | 24 x 24 | 397 B | available |
+| halloween | `MoonPumpkin` | 48 x 48 | 1922 B | hero crest |
+| halloween | `Bat` | 24 x 24 | 397 B | hero seal, support panel |
+| halloween | `Ghost` | 24 x 24 | 900 B | support panel |
+| halloween | `Candy` | 24 x 24 | 609 B | support panel |
+| halloween | `Pumpkin` | 24 x 24 | 1098 B | support panel |
 | halloween | `CrescentMoon` | 24 x 24 | 541 B | available |
 | halloween | `SpiderWeb` | 24 x 24 | 853 B | available |
-| halloween | `HalloweenDivider` | 120 x 24 | 1491 B | divider under the label |
-| mid-autumn | `StarLantern` | 24 x 24 | 1033 B | hero effect |
-| mid-autumn | `FullMoon` | 24 x 24 | 596 B | available |
-| mid-autumn | `MoonRabbit` | 24 x 24 | 639 B | available |
+| halloween | `HalloweenDivider` | 120 x 24 | 1491 B | home greeting, footer rule |
+| mid-autumn | `MoonFestival` | 48 x 48 | 1971 B | hero crest |
+| mid-autumn | `StarLantern` | 24 x 24 | 1033 B | hero effect, hero seal, support panel |
+| mid-autumn | `Mooncake` | 24 x 24 | 1104 B | support panel |
+| mid-autumn | `CarpLantern` | 24 x 24 | 942 B | support panel |
+| mid-autumn | `FullMoon` | 24 x 24 | 596 B | support panel |
+| mid-autumn | `MoonRabbit` | 24 x 24 | 646 B | available |
 | mid-autumn | `PaperCloud` | 40 x 24 | 629 B | available |
-| mid-autumn | `MidAutumnDivider` | 120 x 24 | 672 B | divider under the label |
+| mid-autumn | `MidAutumnDivider` | 120 x 24 | 672 B | home greeting, footer rule |
 
 Rules the pieces follow:
 
@@ -100,7 +123,8 @@ Rules the pieces follow:
   effect map the manifest palette to these variables and lift them in dark mode (`seasonal.css`, `effects.css`).
 - Inline React components, because an `<img src="*.svg">` cannot read CSS variables. Every `<svg>` is
   `aria-hidden="true"` and `focusable="false"`.
-- At most 2 kB of markup per piece and 12 kB per pack (checked in `art/art.test.tsx`). Each pack is its own lazy chunk.
+- At most 2 kB of markup per piece (3 kB for a 48 x 48 crest) and 12 kB per pack (checked in `art/art.test.tsx`). Each
+  pack is its own lazy chunk.
 - High contrast and forced colors hide them. The pieces themselves do not move; the hero effect that uses them stops
   under reduced motion, Save-Data and when the hero is off screen.
 - `patterns.css` holds the two tiles as encoded SVG masks. The `#000` inside does not show: the visible color is the
@@ -108,8 +132,8 @@ Rules the pieces follow:
 
 ### Adding an SVG piece
 
-1. Draw it in `art/<pack>.tsx` on a round viewBox (24 x 24 for marks, 120 x 24 for dividers), coordinates rounded to
-   one or two decimals. Use `Svg`, `ROUND` and the color roles from `art/svg.tsx`; write shapes with rotational symmetry
+1. Draw it in `art/<pack>.tsx` on a round viewBox (24 x 24 for marks, 48 x 48 for crests, 120 x 24 for dividers),
+   coordinates rounded to one or two decimals. Use `Svg`, `ROUND` and the color roles from `art/svg.tsx`; write shapes with rotational symmetry
    as one precomputed path.
 2. Add it to the pack's `*_ART` export so the test and the preview pick it up, and to `DECOR` if the page should show it.
 3. Run `npx vite-node design/seasonal-themes/svg-preview.tsx` and check `svg-preview.html` at 24, 64 and 160 px, light
@@ -154,9 +178,19 @@ xem bảng ở phần tiếng Anh. Pack nào cũng chạy được khi tắt hi�
 4. `SeasonalSlots.tsx` chỉ render hiệu ứng hero và section theo mùa khi có theme đang chạy. Cả hai là chunk lazy; người
    xem Sakura không tải gì thêm. SVG của mỗi pack lại là một chunk riêng (`art/load.ts`), người xem Tết không tải hình
    Halloween.
-5. `SiteSlots.tsx` đưa cùng theme đó sang mọi trang khác khi theme đang chạy: hình vật thể của pack ở đầu mỗi trang (màn
-   hình từ 1280 px, nằm trong phần đệm của header nên không đè chữ) và divider của pack trên đường kẻ footer. Thêm một
-   chunk lazy (`SiteArt.tsx`); khi ở Sakura không render gì.
+5. `SiteSlots.tsx` đưa cùng theme đó sang phần còn lại của site khi theme đang chạy. Thêm một chunk lazy
+   (`SiteArt.tsx`); khi ở Sakura không render gì.
+   - Hero trang chủ: hình chính của pack thay hoa anh đào sau 幽玄, dấu của pack nằm trong ô ấn (ấn 桜 và hoa anh đào ẩn
+     khi có theme; `hero.css`).
+   - Đầu trang: hình vật thể của pack (màn hình từ 1280 px, nằm trong phần đệm của header nên không đè chữ). Trang cộng
+     đồng thay bằng cảnh của pack thành một dải phía trên tiêu đề; `PageHeader` giữ sẵn chỗ từ lần vẽ đầu.
+   - Trang ủng hộ: hình về quà tặng của pack thay tách cà phê (`supportArtAsset` trong `packs.ts`), các dấu của pack thay
+     hoa anh đào trên khung GitHub Sponsors.
+   - Footer: divider của pack trên đường kẻ footer.
+6. Màu đi theo theme trên toàn site, nhưng chỉ khi người đọc giữ brand Sakura: `brand` trong manifest thay dải màu brand,
+   nền trang lấy `surface` của palette ở chế độ sáng và một chút `accent` ở chế độ tối (`seasonalShellCss` trong
+   `runtime.ts`, lặp lại trong đoạn bootstrap của `index.html` để lần vẽ đầu đã có). Brand người đọc tự chọn luôn được
+   ưu tiên.
 
 #### Section theo mùa nói gì
 
@@ -181,10 +215,12 @@ Hai loại hình, mỗi loại một việc:
 
 - **Tranh raster** (`public/seasonal/*.webp`): mỗi pack một cảnh hero và hai hình vật thể. Manifest chọn theme hiện hình
   nào ở section trang chủ (`PACK_ALLOWLIST` trong `manifest.ts`, `SEASONAL_ASSETS` trong `packs.ts`). Đầu các trang khác
-  dùng hình vật thể còn lại của pack (`pageArtAsset` trong `packs.ts`) để hai chỗ không lặp nhau.
-- **SVG** (`src/docs/seasonal/art/`): chi tiết nhỏ, phẳng: divider phía trên lời chúc và trên đường kẻ footer, hoa mai và
-  đèn ông sao trong hiệu ứng hero, pattern dạng tile. Đây là trang trí cố định của từng pack, không phải tuỳ chọn trong
-  manifest. Mỗi `art/<pack>.tsx` export `DECOR`: divider và sprite cho hiệu ứng cần nó. `usePackDecor(pack)` nạp phần
+  dùng hình vật thể còn lại của pack (`pageArtAsset` trong `packs.ts`) để hai chỗ không lặp nhau. Trang ủng hộ dùng hình
+  về quà tặng (`supportArtAsset`), trang cộng đồng dùng cảnh hero.
+- **SVG** (`src/docs/seasonal/art/`): chi tiết phẳng: hình chính và ô ấn ở hero trang chủ, divider phía trên lời chúc và
+  trên đường kẻ footer, hoa mai và đèn ông sao trong hiệu ứng hero, các dấu trên khung ủng hộ, pattern dạng tile. Đây là
+  trang trí cố định của từng pack, không phải tuỳ chọn trong manifest. Mỗi `art/<pack>.tsx` export `DECOR`: divider,
+  sprite cho hiệu ứng cần nó, hình chính 48 x 48 và các dấu (dấu đầu tiên nằm trong ô ấn). `usePackDecor(pack)` nạp phần
   này; trang vẫn hiện, chưa có trang trí, cho tới khi chunk về.
 
 Danh sách asset SVG và kích thước: xem bảng ở phần tiếng Anh (kích thước là markup khi render ở cỡ mặc định).
@@ -198,7 +234,8 @@ Quy tắc:
   nâng độ sáng ở dark mode (`seasonal.css`, `effects.css`).
 - Viết thành component React inline vì `<img src="*.svg">` không đọc được biến CSS. Mọi `<svg>` đều `aria-hidden="true"`
   và `focusable="false"`.
-- Tối đa 2 kB markup mỗi hình, 12 kB mỗi pack (kiểm tra trong `art/art.test.tsx`). Mỗi pack là một chunk lazy riêng.
+- Tối đa 2 kB markup mỗi hình (3 kB cho hình chính 48 x 48), 12 kB mỗi pack (kiểm tra trong `art/art.test.tsx`). Mỗi pack
+  là một chunk lazy riêng.
 - High contrast và forced colors ẩn chúng. Bản thân hình không chuyển động; hiệu ứng hero dùng chúng dừng khi bật
   reduced motion, Save-Data hoặc khi hero ra khỏi màn hình.
 - `patterns.css` chứa hai tile dưới dạng mask SVG đã encode. Màu `#000` bên trong không hiện: màu nhìn thấy là
@@ -206,8 +243,9 @@ Quy tắc:
 
 #### Thêm một hình SVG
 
-1. Vẽ trong `art/<pack>.tsx` trên viewBox chẵn (24 x 24 cho dấu, 120 x 24 cho divider), toạ độ làm tròn 1–2 chữ số thập
-   phân. Dùng `Svg`, `ROUND` và các vai trò màu trong `art/svg.tsx`; hình đối xứng xoay viết thành một path tính sẵn.
+1. Vẽ trong `art/<pack>.tsx` trên viewBox chẵn (24 x 24 cho dấu, 48 x 48 cho hình chính, 120 x 24 cho divider), toạ độ
+   làm tròn 1–2 chữ số thập phân. Dùng `Svg`, `ROUND` và các vai trò màu trong `art/svg.tsx`; hình đối xứng xoay viết
+   thành một path tính sẵn.
 2. Thêm vào export `*_ART` của pack để test và trang preview nhận, và vào `DECOR` nếu trang cần hiện hình đó.
 3. Chạy `npx vite-node design/seasonal-themes/svg-preview.tsx` rồi xem `svg-preview.html` ở 24, 64 và 160 px, sáng và tối.
 4. Chỉ khi dashboard cần chọn hình đó: thêm key vào `PACK_ALLOWLIST` ở đây và vào `src/seasonal-schema.ts` bên

@@ -528,7 +528,7 @@ export function CommunityPage({ support = SUPPORT }: { support?: typeof SUPPORT 
 
   return (
     <div className="pb-8">
-      <PageHeader eyebrow={c.eyebrow} title={c.title} lead={c.lead} />
+      <PageHeader eyebrow={c.eyebrow} title={c.title} lead={c.lead} seasonalArt="scene" />
       <nav aria-label={c.eyebrow} className="flex flex-wrap gap-2 border-y border-stroke-2 py-3">
         {quickLinks.map((link) => (
           <a
