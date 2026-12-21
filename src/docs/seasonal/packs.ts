@@ -48,6 +48,18 @@ export function pageArtAsset(entry: Pick<SeasonalEntry, "pack" | "supportingAsse
   return objects.find((key) => key !== entry.supportingAsset) ?? objects[0] ?? null;
 }
 
+/** The support page's picture: the pack's object about giving (gifts, lucky envelopes) or its most festive one. */
+const SUPPORT_ASSET: Record<SeasonalEntry["pack"], string> = {
+  winter: "winter-christmas-gifts",
+  tet: "tet-lucky-envelopes",
+  halloween: "halloween-pumpkins",
+  "mid-autumn": "mid-autumn-lanterns",
+};
+
+export function supportArtAsset(entry: Pick<SeasonalEntry, "pack">) {
+  return SUPPORT_ASSET[entry.pack];
+}
+
 export const SEASONAL_CONTENT: Record<SeasonalPack, SeasonalPackContent> = {
   winter: { title: { en: "Happy holidays from Yugen UI", vi: "Yugen UI chúc mùa lễ an lành" } },
   tet: { title: { en: "Happy Lunar New Year", vi: "Chúc mừng năm mới" } },

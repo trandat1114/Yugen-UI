@@ -20,6 +20,7 @@ import { HomeShowcase } from "./HomeShowcase";
 import { HomeComponents } from "./HomeComponents";
 import { FallingPetals, YugenKanji } from "../HeroArt";
 import { SeasonalChapterSlot, SeasonalHeroSlot } from "../seasonal/SeasonalSlots";
+import { SeasonalHeroArtSlot } from "../seasonal/SiteSlots";
 import { CopyButton } from "../CodeBlock";
 import { useLocale } from "../i18n";
 import { docsPath } from "../router";
@@ -150,7 +151,7 @@ export function HomePage() {
             </h1>
             <p className="mt-4 max-w-xl text-subtitle1 font-normal text-foreground-2 md:text-title3 md:font-normal">{t("home.lead")}</p>
           </div>
-          <YugenKanji className="h-40 w-auto sm:h-60 lg:row-span-2 lg:h-88 xl:h-112" />
+          <YugenKanji className="h-40 w-auto sm:h-60 lg:row-span-2 lg:h-88 xl:h-112" seasonal={<SeasonalHeroArtSlot />} />
           <InstallSnippet className="col-span-2 mt-5 max-w-xl lg:col-span-1" />
         </div>
 

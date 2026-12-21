@@ -72,14 +72,22 @@
             }).sort(function (x, y) { return Date.parse(x.startsAt) - Date.parse(y.startsAt); })[0];
             if (th) {
               root.setAttribute("data-seasonal-theme", th.pack);
+              // Cùng quy tắc với seasonalShellCss trong runtime.ts: nền trang theo màu surface/accent của theme.
+              var pl = th.palette || {}, css = hex.test(pl.surface) && hex.test(pl.accent)
+                ? 'html[data-brand="sakura"][data-seasonal-theme]{--shell-light:color-mix(in oklab,' + pl.surface + " 60%,#fff);--shell-nav-light:color-mix(in oklab," +
+                  pl.surface + " 90%,#fff);--shell-dark:color-mix(in oklab," + pl.accent + " 12%,#1c191b);--shell-nav-dark:color-mix(in oklab," + pl.accent + " 9%,#141213)}"
+                : "";
               var rp = hex.test(th.brand) && sc.ramps && sc.ramps[th.brand.toLowerCase()];
               if (rp && rp.length === 16 && rp.every(function (h) { return hex.test(h); })) {
+                css += 'html[data-brand="sakura"][data-seasonal-brand]{' +
+                  rp.map(function (h, i) { return "--brand-" + (i + 1) * 10 + ":" + h; }).join(";") + "}";
+                root.setAttribute("data-seasonal-brand", "");
+              }
+              if (css) {
                 var st = document.createElement("style");
                 st.id = "yugen-seasonal-style";
-                st.textContent = 'html[data-brand="sakura"][data-seasonal-brand]{' +
-                  rp.map(function (h, i) { return "--brand-" + (i + 1) * 10 + ":" + h; }).join(";") + "}";
+                st.textContent = css;
                 document.head.appendChild(st);
-                root.setAttribute("data-seasonal-brand", "");
               }
             }
           }
