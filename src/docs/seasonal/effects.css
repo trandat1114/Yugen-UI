@@ -1,0 +1,228 @@
+/*
+ * Seasonal hero effects (#518, #520). One absolute layer behind the hero content, clipped to the hero, no pointer events.
+ * Snow: two pseudo-elements with repeating radial gradients, moved by transform one tile per loop (composited, no
+ * per-flake nodes). Fog: two soft gradient bands drifting sideways (18 s and 24 s). Blossom and lanterns: a few SVG
+ * sprites from the pack's art chunk that appear once (0.7 s and 1.2 s) and stay still.
+ * Movement stops with prefers-reduced-motion, the dashboard's reduced-motion preview or Save-Data
+ * (html[data-seasonal-reduce]), hidden tabs (html[data-seasonal-paused]) and an off-screen hero ([data-offscreen]).
+ */
+
+.yg-season-effect {
+  --seasonal-accent: var(--palette-accent);
+  --seasonal-accent-alt: var(--palette-accent-alt);
+  --yg-flake: #8fb8d4;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+[data-theme="dark"] .yg-season-effect {
+  --seasonal-accent: color-mix(in oklab, var(--palette-accent) 70%, #fff);
+  --yg-flake: #f4f9ff;
+}
+
+/* Same lift as the seasonal section (seasonal.css), so the blossom centers stay visible on a dark hero. */
+@supports (color: oklch(from red l c h)) {
+  [data-theme="dark"] .yg-season-effect {
+    --seasonal-accent: oklch(from var(--palette-accent) max(l, 0.6) c h);
+  }
+}
+
+.yg-season-effect[data-effect="snow"]::before,
+.yg-season-effect[data-effect="snow"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  will-change: transform;
+}
+
+/* Far layer: 240 px tile, small flakes, slow. */
+.yg-season-effect[data-effect="snow"]::before {
+  top: -240px;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle at 12% 18%, var(--yg-flake) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 58% 42%, var(--yg-flake) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 83% 77%, var(--yg-flake) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 33% 88%, var(--yg-flake) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 71% 9%, var(--yg-flake) 0 1.2px, transparent 1.8px);
+  background-size: 240px 240px;
+  animation: yg-snow-far 16s linear infinite;
+}
+
+/* Near layer: medium and high only; 180 px tile, larger flakes, a little faster. */
+.yg-season-effect[data-effect="snow"]::after {
+  display: none;
+  top: -180px;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(circle at 24% 30%, var(--yg-flake) 0 2.2px, transparent 2.9px),
+    radial-gradient(circle at 66% 64%, var(--yg-flake) 0 1.8px, transparent 2.5px),
+    radial-gradient(circle at 88% 20%, var(--yg-flake) 0 1.5px, transparent 2.2px);
+  background-size: 180px 180px;
+  animation: yg-snow-near 12s linear infinite;
+}
+
+.yg-season-effect[data-intensity="medium"]::after,
+.yg-season-effect[data-intensity="high"]::after {
+  display: block;
+}
+
+.yg-season-effect[data-effect="snow"][data-intensity="high"]::before {
+  opacity: 0.8;
+}
+
+.yg-season-effect[data-effect="snow"][data-intensity="high"]::after {
+  opacity: 0.7;
+}
+
+@keyframes yg-snow-far {
+  to {
+    transform: translateY(240px);
+  }
+}
+
+@keyframes yg-snow-near {
+  to {
+    transform: translateY(180px);
+  }
+}
+
+/* Halloween: two soft fog bands drifting sideways at different speeds, in the lower half of the hero. */
+.yg-season-effect[data-effect="fog"] {
+  --yg-fog: color-mix(in oklab, var(--seasonal-accent-alt) 16%, transparent);
+  mask-image: linear-gradient(to bottom, transparent 30%, #000 70%, transparent);
+}
+
+[data-theme="dark"] .yg-season-effect[data-effect="fog"] {
+  --yg-fog: color-mix(in oklab, var(--seasonal-accent-alt) 30%, transparent);
+}
+
+.yg-season-effect[data-effect="fog"]::before,
+.yg-season-effect[data-effect="fog"]::after {
+  content: "";
+  position: absolute;
+  inset-block: 35% 0;
+  inset-inline: -25%;
+  background:
+    radial-gradient(ellipse 22% 40% at 20% 60%, var(--yg-fog), transparent 70%),
+    radial-gradient(ellipse 28% 35% at 55% 45%, var(--yg-fog), transparent 70%),
+    radial-gradient(ellipse 20% 45% at 85% 65%, var(--yg-fog), transparent 70%);
+  will-change: transform;
+  animation: yg-fog 18s ease-in-out infinite alternate;
+}
+
+.yg-season-effect[data-effect="fog"]::after {
+  inset-block: 50% 0;
+  scale: -1 1;
+  opacity: 0;
+  animation-duration: 24s;
+}
+
+.yg-season-effect[data-effect="fog"][data-intensity="medium"]::after {
+  opacity: 0.7;
+}
+
+.yg-season-effect[data-effect="fog"][data-intensity="high"]::after {
+  opacity: 1;
+}
+
+.yg-season-effect[data-effect="fog"][data-intensity="high"] {
+  --yg-fog: color-mix(in oklab, var(--seasonal-accent-alt) 24%, transparent);
+}
+
+@keyframes yg-fog {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+
+/* Tết: a warm light in the corner, then the blossoms open once. Mid-Autumn: moonlight, then the lanterns rise once. */
+.yg-season-effect[data-effect="blossom"],
+.yg-season-effect[data-effect="lanterns"] {
+  mask-image: none;
+  background: radial-gradient(circle at calc(100% - 4rem) 3rem, color-mix(in oklab, var(--seasonal-accent-alt) 26%, transparent), transparent 18rem);
+}
+
+.yg-sprite {
+  position: absolute;
+  display: block;
+  translate: -50% -50%;
+  rotate: var(--r, 0deg);
+  animation: yg-sprite-open 700ms cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--i, 0) * 40ms) both;
+}
+
+.yg-sprite svg {
+  display: block;
+}
+
+@keyframes yg-sprite-open {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+/* Lanterns hang from the top edge: rotate around the string, rise into place with one small settle. */
+.yg-season-effect[data-effect="lanterns"] .yg-sprite {
+  translate: -50% 0;
+  transform-origin: 50% 0;
+  animation: yg-lantern-rise 1.2s cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--i, 0) * 90ms) both;
+}
+
+@keyframes yg-lantern-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-0.2rem);
+  }
+}
+
+/*
+ * Stopping rules. Selectors carry [data-effect] so they outrank the per-effect animation rules above (the animation
+ * shorthand there also resets animation-play-state).
+ */
+html[data-seasonal-paused] .yg-season-effect[data-effect]::before,
+html[data-seasonal-paused] .yg-season-effect[data-effect]::after,
+[data-offscreen] .yg-season-effect[data-effect]::before,
+[data-offscreen] .yg-season-effect[data-effect]::after {
+  animation-play-state: paused;
+}
+
+html[data-seasonal-reduce] .yg-season-effect[data-effect]::before,
+html[data-seasonal-reduce] .yg-season-effect[data-effect]::after,
+html[data-seasonal-reduce] .yg-season-effect[data-effect] .yg-sprite,
+.yg-season-effect[data-effect][data-reduce]::before,
+.yg-season-effect[data-effect][data-reduce]::after,
+.yg-season-effect[data-effect][data-reduce] .yg-sprite {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yg-season-effect[data-effect]::before,
+  .yg-season-effect[data-effect]::after,
+  .yg-season-effect[data-effect] .yg-sprite {
+    animation: none;
+  }
+}
+
+/* Decoration only: high contrast and forced colors drop it. */
+[data-theme="high-contrast"] .yg-season-effect {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .yg-season-effect {
+    display: none;
+  }
+}
