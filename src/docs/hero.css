@@ -78,6 +78,11 @@
   }
 }
 
+/* Có theme theo mùa (#518): lớp hiệu ứng của theme thay cho cánh hoa Sakura. */
+html[data-seasonal-theme] .yg-petal {
+  display: none;
+}
+
 /* Phần trang chủ đã ra khỏi màn hình (HomePage › usePauseOffscreen): dừng animation lặp vô hạn bên trong (#308). */
 [data-offscreen] *,
 [data-offscreen] *::before,

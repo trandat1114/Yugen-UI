@@ -89,6 +89,10 @@ jobs:
           VITE_SUPPORT_API_URL: ${{ vars.SUPPORT_API_URL }}
           # Cloudflare Turnstile on that form: repository variable TURNSTILE_SITE_KEY (public site key); unset = no check.
           VITE_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+          # Seasonal themes (#518, #519): SEASONAL_THEME_URL = collector /seasonal/manifest (unset = Sakura only);
+          # SEASONAL_PREVIEW_ORIGINS = the analytics dashboard origin(s) that may preview drafts in a frame.
+          VITE_SEASONAL_THEME_URL: ${{ vars.SEASONAL_THEME_URL }}
+          VITE_SEASONAL_PREVIEW_ORIGINS: ${{ vars.SEASONAL_PREVIEW_ORIGINS }}
 
       # One Open Graph image per page (dist-docs/og/, read from routes.json), drawn with Playwright's Chromium.
       - name: Open Graph images

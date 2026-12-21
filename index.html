@@ -59,6 +59,31 @@
         var w = typeof s.width === "number" ? Math.min(400, Math.max(240, s.width)) : 320;
         root.style.setProperty("--docs-sidebar-width", (s.collapsed === true ? 56 : w) + "px");
         if (s.collapsed === true) root.setAttribute("data-docs-sidebar", "rail");
+        // Theme theo mùa (#519): áp theme đã lưu (≤ 7 ngày, đúng khung giờ và ngôn ngữ) trước khi vẽ để không nháy Sakura.
+        // src/docs/seasonal/runtime.ts đối chiếu lại với manifest mới sau first paint. Build không có URL manifest: bỏ qua.
+        try {
+          var sc = "%VITE_SEASONAL_THEME_URL%".indexOf("http") === 0 && q.get("seasonal") !== "off" && q.get("seasonal-preview") !== "1"
+            ? JSON.parse(localStorage.getItem("yugen-docs-seasonal") || "null") : null;
+          var now = Date.now(), hex = /^#[0-9a-f]{6}$/i;
+          if (sc && now - sc.fetchedAt <= 6048e5 && sc.manifest && sc.manifest.schema === 1 && sc.manifest.themes) {
+            var th = sc.manifest.themes.slice(0, 8).filter(function (x) {
+              return x && (["winter", "tet", "halloween", "mid-autumn"].indexOf(x.pack) >= 0) && x.locales && x.locales.indexOf(lang) >= 0 &&
+                Date.parse(x.startsAt) <= now && now < Date.parse(x.endsAt);
+            }).sort(function (x, y) { return Date.parse(x.startsAt) - Date.parse(y.startsAt); })[0];
+            if (th) {
+              root.setAttribute("data-seasonal-theme", th.pack);
+              var rp = hex.test(th.brand) && sc.ramps && sc.ramps[th.brand.toLowerCase()];
+              if (rp && rp.length === 16 && rp.every(function (h) { return hex.test(h); })) {
+                var st = document.createElement("style");
+                st.id = "yugen-seasonal-style";
+                st.textContent = 'html[data-brand="sakura"][data-seasonal-brand]{' +
+                  rp.map(function (h, i) { return "--brand-" + (i + 1) * 10 + ":" + h; }).join(";") + "}";
+                document.head.appendChild(st);
+                root.setAttribute("data-seasonal-brand", "");
+              }
+            }
+          }
+        } catch (e) {}
         // HTML prerender dựng theo LTR, ở trang đường dẫn chỉ tới: ẩn tới khi React render nếu sẽ hiện thứ khác (ngôn ngữ kia,
         // RTL, link #/… cũ). App bỏ data-pending sau lần render đầu; hẹn giờ phòng khi JS lỗi.
         if (pre && (lang !== htmlLang || a.dir === "rtl" || location.hash.indexOf("#/") === 0)) {
