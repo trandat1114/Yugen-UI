@@ -65,9 +65,9 @@ export function PaperCloud(props: ArtProps) {
 }
 
 /** The moon rabbit, sitting: one ink silhouette with a gold eye. */
-export function MoonRabbit(props: ArtProps) {
+function RabbitShape({ transform }: { transform?: string }) {
   return (
-    <Svg width={24} height={24} {...props}>
+    <g transform={transform}>
       <g fill={INK}>
         <ellipse cx={10.6} cy={16} rx={6.2} ry={4.6} />
         <circle cx={16.4} cy={10.8} r={3.3} />
@@ -77,6 +77,14 @@ export function MoonRabbit(props: ArtProps) {
         <ellipse cx={14.4} cy={20.3} rx={2.6} ry={1.1} />
       </g>
       <circle cx={17.6} cy={10.2} r={0.75} fill={ALT} />
+    </g>
+  );
+}
+
+export function MoonRabbit(props: ArtProps) {
+  return (
+    <Svg width={24} height={24} {...props}>
+      <RabbitShape />
     </Svg>
   );
 }
@@ -98,6 +106,63 @@ export function MidAutumnDivider(props: ArtProps) {
   );
 }
 
-export const MID_AUTUMN_ART = { StarLantern, FullMoon, PaperCloud, MoonRabbit, MidAutumnDivider } as const;
+/** Mooncake: scalloped rim, a ring and a four-petal stamp. */
+export function Mooncake(props: ArtProps) {
+  return (
+    <Svg width={24} height={24} {...props}>
+      <path
+        fill={ALT}
+        stroke={CRATER}
+        strokeWidth={0.8}
+        strokeLinejoin="round"
+        d="M12 3.6a2.39 2.39 0 0 1 4.2 1.13 2.39 2.39 0 0 1 3.07 3.07A2.39 2.39 0 0 1 20.4 12a2.39 2.39 0 0 1-1.13 4.2 2.39 2.39 0 0 1-3.07 3.07A2.39 2.39 0 0 1 12 20.4a2.39 2.39 0 0 1-4.2-1.13 2.39 2.39 0 0 1-3.07-3.07A2.39 2.39 0 0 1 3.6 12a2.39 2.39 0 0 1 1.13-4.2A2.39 2.39 0 0 1 7.8 4.73 2.39 2.39 0 0 1 12 3.6Z"
+      />
+      <path
+        fill="none"
+        stroke={CRATER}
+        strokeWidth={0.8}
+        d="M17.6 12a5.6 5.6 0 1 1-11.2 0 5.6 5.6 0 1 1 11.2 0M12 8.4a2.4 2.4 0 0 1 3.6 3.6 2.4 2.4 0 0 1-3.6 3.6 2.4 2.4 0 0 1-3.6-3.6A2.4 2.4 0 0 1 12 8.4Z"
+      />
+      <circle cx={12} cy={12} r={1} fill={CRATER} />
+    </Svg>
+  );
+}
 
-export const DECOR: PackDecor = { divider: MidAutumnDivider, sprite: StarLantern };
+/** Carp lantern (đèn cá chép): red body, gold fins and scales, hanging from a string. */
+export function CarpLantern(props: ArtProps) {
+  return (
+    <Svg width={24} height={24} {...props}>
+      <path {...ROUND} stroke={INK} strokeWidth={0.9} d="M12 8.4V1" />
+      <path
+        fill={ACCENT}
+        stroke={ACCENT}
+        strokeWidth={0.8}
+        strokeLinejoin="round"
+        d="M2.6 13C5 8.6 10.6 7.2 15 9.4l5.6-3.6-1 7.2 1 7.2-5.6-3.6C10.6 18.8 5 17.4 2.6 13Z"
+      />
+      <path fill={ALT} d="M7.6 9.4 9.4 6.4 11.4 8.4ZM10 16.8l1.4 2.6 1.6-2.2Z" />
+      <path {...ROUND} stroke={ALT} strokeWidth={0.8} d="M9 11.2q1.3 1.8 0 3.6M11.6 10.8q1.4 2.2 0 4.4M14.2 11q1.2 2 0 4M17.4 9.4 18 13l-.6 3.6" />
+      <circle cx={5.6} cy={12.2} r={0.9} fill={ALT} />
+    </Svg>
+  );
+}
+
+/** Crest, 48 x 48: the full moon, the rabbit sitting at its lower right and a star lantern hanging above it. */
+export function MoonFestival(props: ArtProps) {
+  return (
+    <Svg width={48} height={48} {...props}>
+      <circle cx={21} cy={21} r={17} fill={ALT} />
+      <g fill={CRATER}>
+        <circle cx={15} cy={13} r={2.6} />
+        <circle cx={27} cy={17} r={1.8} />
+        <circle cx={24} cy={9.5} r={1.4} />
+      </g>
+      <LanternShape transform="translate(27 -.4) scale(.82)" />
+      <RabbitShape transform="translate(23 22) scale(1.05)" />
+    </Svg>
+  );
+}
+
+export const MID_AUTUMN_ART = { StarLantern, FullMoon, PaperCloud, MoonRabbit, MidAutumnDivider, Mooncake, CarpLantern, MoonFestival } as const;
+
+export const DECOR: PackDecor = { divider: MidAutumnDivider, sprite: StarLantern, crest: MoonFestival, marks: [StarLantern, Mooncake, CarpLantern, FullMoon] };

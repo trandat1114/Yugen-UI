@@ -1,8 +1,9 @@
 import { act, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseSeasonalEntry, type SeasonalEntry } from "./manifest";
-import { pageArtAsset } from "./packs";
-import { SeasonalFooterSlot, SeasonalPageArtSlot } from "./SiteSlots";
+import { PACK_ALLOWLIST, SEASONAL_PACKS } from "./manifest";
+import { pageArtAsset, supportArtAsset } from "./packs";
+import { SeasonalFooterSlot, SeasonalHeroArtSlot, SeasonalPageArtSlot, SeasonalSupportMarksSlot, SeasonalSupportPictureSlot } from "./SiteSlots";
 import { resetSeasonal, setSeasonal } from "./store";
 
 const entryOf = (patch: Record<string, unknown> = {}) =>
@@ -32,10 +33,17 @@ describe("seasonal art on every page (#518)", () => {
     const { container } = render(
       <header>
         <SeasonalPageArtSlot />
+        <SeasonalPageArtSlot variant="scene" />
         <SeasonalFooterSlot />
+        <SeasonalSupportPictureSlot className="x" />
+        <SeasonalSupportMarksSlot />
+        <svg>
+          <SeasonalHeroArtSlot />
+        </svg>
       </header>,
     );
-    expect(container.querySelector("header")).toBeEmptyDOMElement();
+    expect(container.querySelector("header")!.children).toHaveLength(1);
+    expect(container.querySelector("svg")).toBeEmptyDOMElement();
   });
 
   it("puts the pack's other object picture in page headers", async () => {
@@ -72,5 +80,50 @@ describe("seasonal art on every page (#518)", () => {
     expect(ornament).toHaveAttribute("aria-hidden");
     expect(ornament.style.getPropertyValue("--palette-accent")).toBe("#1d514a");
     expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("puts the scene as a band in the community header", async () => {
+    setSeasonal({ entry: entryOf(), source: "live" });
+    const { container } = render(
+      <header>
+        <SeasonalPageArtSlot variant="scene" />
+      </header>,
+    );
+    await vi.waitFor(() => expect(container.querySelector(".yg-page-scene img")).not.toBeNull());
+    expect(container.querySelector(".yg-page-art")).toBeNull();
+    expect(container.querySelector("img")).toHaveAttribute("src", "/seasonal/winter-christmas-1280.webp");
+  });
+
+  it("draws the crest and the seal inside the home hero's SVG", async () => {
+    setSeasonal({ entry: entryOf(), source: "live" });
+    const { container } = render(
+      <svg viewBox="-270 -480 1830 2480">
+        <SeasonalHeroArtSlot />
+      </svg>,
+    );
+    await vi.waitFor(() => expect(container.querySelector(".yg-season-crest svg")).not.toBeNull());
+    const hero = container.querySelector<SVGGElement>(".yg-season-hero")!;
+    expect(hero.parentElement!.tagName.toLowerCase()).toBe("svg");
+    expect(hero.style.getPropertyValue("--palette-accent-alt")).toBe("#b52e43");
+    expect(container.querySelector(".yg-season-crest svg")).toHaveAttribute("viewBox", "0 0 48 48");
+    expect(container.querySelector(".yg-season-seal rect")).toHaveAttribute("stroke", "currentColor");
+    expect(container.querySelector(".yg-season-seal svg")).toHaveAttribute("viewBox", "0 0 24 24");
+  });
+
+  it("dresses the support page: the pack's giving picture and its marks", async () => {
+    setSeasonal({ entry: entryOf(), source: "live" });
+    const { container } = render(
+      <div>
+        <SeasonalSupportPictureSlot className="w-40" />
+        <div className="relative">
+          <SeasonalSupportMarksSlot />
+        </div>
+      </div>,
+    );
+    await vi.waitFor(() => expect(container.querySelectorAll(".yg-support-marks svg")).toHaveLength(4));
+    expect(container.querySelector("img")).toHaveAttribute("src", "/seasonal/winter-christmas-gifts-640.webp");
+    expect(container.querySelector("img")).toHaveClass("w-40");
+    expect(container.querySelector(".yg-support-marks")).toHaveAttribute("aria-hidden");
+    for (const pack of SEASONAL_PACKS) expect(PACK_ALLOWLIST[pack].assets, pack).toContain(supportArtAsset({ pack }));
   });
 });

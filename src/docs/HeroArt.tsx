@@ -1,4 +1,4 @@
-import { useId, type CSSProperties } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { GEN, KANA_GE, KANA_N, KANA_U, KANA_YU, SAKURA, YU } from "./kanji";
 import { PETAL, SakuraBlossom } from "./YugenMark";
@@ -10,7 +10,7 @@ const KANA = [KANA_YU, KANA_U, KANA_GE, KANA_N];
  * 幽玄 viết dọc kèm furigana ゆうげん và ấn 桜. Chữ hiện dần từ trên xuống (mặt nạ gradient trượt), ấn đóng xuống sau cùng.
  * Trang trí thuần tuý: aria-hidden, tắt chuyển động khi prefers-reduced-motion.
  */
-export function YugenKanji({ className }: { className?: string }) {
+export function YugenKanji({ className, seasonal }: { className?: string; seasonal?: ReactNode }) {
   const id = useId().replace(/:/g, "");
   return (
     <svg viewBox="-270 -480 1830 2480" className={cn("overflow-visible", className)} aria-hidden>
@@ -27,6 +27,8 @@ export function YugenKanji({ className }: { className?: string }) {
       <g className="yg-bloom">
         <SakuraBlossom transform="translate(1000 110) scale(56) rotate(-10)" stamenWidth={0.14} />
       </g>
+      {/* Theme theo mùa: hình của gói thay hoa và ấn (hero.css ẩn hai thứ đó khi có theme). */}
+      {seasonal}
       <g className="yg-kana fill-foreground-2">
         {KANA.map((d, i) => (
           <path key={i} d={d} transform={`translate(-250 ${30 + i * 190}) scale(0.17)`} />

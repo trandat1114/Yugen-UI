@@ -135,6 +135,37 @@ export function TetTile(props: ArtProps) {
   );
 }
 
-export const TET_ART = { MaiBlossom, MaiBud, MaiSprig, LuckyEnvelope, TetDivider, TetTile } as const;
+/** Firework burst: twelve rays, gold sparks at the long ones. */
+export function Firework(props: ArtProps) {
+  return (
+    <Svg width={24} height={24} {...props}>
+      <path
+        {...ROUND}
+        stroke={ACCENT}
+        strokeWidth={1.3}
+        d="M15 12h6M14.6 13.5l3.46 2M13.5 14.6l3 5.19M12 15v4M10.5 14.6l-3 5.19M9.4 13.5l-3.46 2M9 12H3M9.4 10.5l-3.46-2M10.5 9.4l-3-5.19M12 9V5M13.5 9.4l3-5.19M14.6 10.5l3.46-2"
+      />
+      <path {...ROUND} stroke={ALT} strokeWidth={2.2} d="M22.6 12h0M17.3 21.18h0M6.7 21.18h0M1.4 12h0M6.7 2.82h0M17.3 2.82h0M12 12h0" />
+    </Svg>
+  );
+}
 
-export const DECOR: PackDecor = { divider: TetDivider, sprite: MaiBlossom };
+/** Crest, 48 x 48: a mai branch rising to the right, one open flower in front, one beside it and two buds. */
+export function MaiBranch(props: ArtProps) {
+  return (
+    <Svg width={48} height={48} {...props}>
+      <path fill="none" strokeLinecap="round" stroke={INK} strokeWidth={1.8} d="M3 46C11 39 17 32 23 25S35 11 45 4M14.5 35.6 8.6 33.4M33 14.4l5.4 2.6M36.4 12 37 5.4" />
+      <Blossom transform="translate(23 25) scale(.84) translate(-12 -12)" />
+      <g {...GOLD}>
+        <Blossom transform="translate(9 33) scale(.52) translate(-12 -12)" gold={false} stamens={false} center={false} />
+        <Bud transform="translate(38.4 17) rotate(105) scale(.5) translate(-12 -12)" gold={false} />
+        <Bud transform="translate(37 5.4) rotate(15) scale(.46) translate(-12 -12)" gold={false} />
+      </g>
+      <path strokeLinecap="round" stroke={ACCENT} strokeWidth={2.6} d="M9 33h0" />
+    </Svg>
+  );
+}
+
+export const TET_ART = { MaiBlossom, MaiBud, MaiSprig, LuckyEnvelope, TetDivider, TetTile, Firework, MaiBranch } as const;
+
+export const DECOR: PackDecor = { divider: TetDivider, sprite: MaiBlossom, crest: MaiBranch, marks: [MaiBlossom, LuckyEnvelope, Firework, MaiBud] };

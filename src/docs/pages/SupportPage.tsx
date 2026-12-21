@@ -7,6 +7,7 @@ import { docsPath } from "../router";
 import { GitHubMark } from "../GitHubMark";
 import { SupporterChip, useSupporters } from "../supporters";
 import { SakuraBlossom } from "../YugenMark";
+import { SeasonalSupportMarksSlot, SeasonalSupportPictureSlot } from "../seasonal/SiteSlots";
 import { SUPPORT } from "../support";
 import { useTurnstile } from "../turnstile";
 
@@ -101,10 +102,13 @@ const TRY_LATER = new Set(["rate_limited", "too_many_submissions", "queue_full"]
 /** Cùng nền, viền, bo góc và padding cho mọi card của trang. */
 const CARD = "rounded-2xlarge border border-stroke-2 bg-background-2 p-4 sm:p-5";
 
+/** Ẩn trước khi vẽ khi có theme theo mùa (thuộc tính do index.html đặt), để hình của theme thay vào mà không nháy. */
+const SAKURA_ONLY = "[html[data-seasonal-theme]_&]:hidden";
+
 /** Bông anh đào trang trí (hình chung với logo và hero). */
 function Blossom({ className }: { className: string }) {
   return (
-    <svg viewBox="-11 -11 22 22" aria-hidden className={cn("pointer-events-none absolute", className)}>
+    <svg viewBox="-11 -11 22 22" aria-hidden className={cn("pointer-events-none absolute", SAKURA_ONLY, className)}>
       <SakuraBlossom />
     </svg>
   );
@@ -288,7 +292,7 @@ export function SupportPage({
             </MessageBar>
           )}
         </div>
-        {/* Điểm nhấn nhỏ; ẩn trên di động (ảnh lazy không tải khi bị ẩn). */}
+        {/* Điểm nhấn nhỏ; ẩn trên di động (ảnh lazy không tải khi bị ẩn). Có theme theo mùa: ảnh của theme thay tách cà phê. */}
         <img
           src={`${import.meta.env.BASE_URL}support/coffee-sakura.png`}
           alt=""
@@ -296,8 +300,9 @@ export function SupportPage({
           height={1086}
           loading="lazy"
           decoding="async"
-          className="hidden h-auto w-28 shrink-0 sm:block md:w-40"
+          className={cn("hidden h-auto w-28 shrink-0 sm:block md:w-40", SAKURA_ONLY)}
         />
+        <SeasonalSupportPictureSlot className="hidden h-auto w-28 shrink-0 sm:block md:w-40" />
       </header>
       {/*
         Thứ tự đọc, cũng là thứ tự trên màn hẹp: hai kênh ủng hộ (VietQR, GitHub Sponsors) → form ghi nhận VietQR (không bắt
@@ -326,6 +331,7 @@ export function SupportPage({
           {sponsors && (
             <Channel id="github-sponsors" icon={<Heart24Filled />} title={sponsors.label} tag={c.sponsorsTag} steps={c.sponsorsSteps}>
               <div className="relative flex flex-1 flex-col items-center justify-center gap-4 overflow-hidden rounded-xlarge bg-brand-background-2 px-4 py-10 text-center">
+                <SeasonalSupportMarksSlot />
                 <Blossom className="-top-3 -left-3 size-16 -rotate-12 opacity-70" />
                 <Blossom className="bottom-6 left-6 size-6 rotate-45 opacity-50" />
                 <Blossom className="-right-5 -bottom-5 size-20 rotate-12 opacity-60 sm:-right-6 sm:-bottom-6 sm:size-32" />

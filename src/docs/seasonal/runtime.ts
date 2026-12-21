@@ -83,25 +83,36 @@ function defaultEnv(): SeasonalRuntimeEnv {
 
 const validRamp = (ramp: unknown): ramp is string[] => Array.isArray(ramp) && ramp.length === 16 && ramp.every((hex) => typeof hex === "string" && HEX.test(hex));
 
-/** Writes the theme to <html>. The ramp only applies with the Sakura brand, so a reader's own brand choice wins. */
+/**
+ * The page shell takes the theme's surface (light) or a little of its accent (dark). The bootstrap in index.html writes
+ * the same rule before first paint: keep the two in step.
+ */
+export function seasonalShellCss(palette: Pick<SeasonalEntry["palette"], "surface" | "accent"> | undefined) {
+  if (!palette || !HEX.test(palette.surface) || !HEX.test(palette.accent)) return "";
+  const { surface, accent } = palette;
+  return `html[data-brand="sakura"][data-seasonal-theme]{--shell-light:color-mix(in oklab,${surface} 60%,#fff);--shell-nav-light:color-mix(in oklab,${surface} 90%,#fff);--shell-dark:color-mix(in oklab,${accent} 12%,#1c191b);--shell-nav-dark:color-mix(in oklab,${accent} 9%,#141213)}`;
+}
+
+/** Writes the theme to <html>. Ramp and shell tint only apply with the Sakura brand, so a reader's own brand choice wins. */
 export function applySeasonalRoot(doc: Document, entry: SeasonalEntry | null, ramp: string[] | null, reduce: boolean) {
   const root = doc.documentElement;
   if (entry) root.setAttribute("data-seasonal-theme", entry.pack);
   else root.removeAttribute("data-seasonal-theme");
   root.toggleAttribute("data-seasonal-reduce", Boolean(entry) && reduce);
+  const brand = entry?.brand && validRamp(ramp) ? ramp : null;
+  const css =
+    (entry ? seasonalShellCss(entry.palette) : "") +
+    (brand ? `html[data-brand="sakura"][data-seasonal-brand]{${brand.map((hex, index) => `--brand-${(index + 1) * 10}:${hex}`).join(";")}}` : "");
   let style = doc.getElementById(SEASONAL_STYLE_ID);
-  if (entry?.brand && validRamp(ramp)) {
+  if (css) {
     if (!style) {
       style = doc.createElement("style");
       style.id = SEASONAL_STYLE_ID;
       doc.head.append(style);
     }
-    style.textContent = `html[data-brand="sakura"][data-seasonal-brand]{${ramp.map((hex, index) => `--brand-${(index + 1) * 10}:${hex}`).join(";")}}`;
-    root.setAttribute("data-seasonal-brand", "");
-  } else {
-    style?.remove();
-    root.removeAttribute("data-seasonal-brand");
-  }
+    style.textContent = css;
+  } else style?.remove();
+  root.toggleAttribute("data-seasonal-brand", Boolean(brand));
 }
 
 function readCache(env: SeasonalRuntimeEnv): SeasonalCache | null {
