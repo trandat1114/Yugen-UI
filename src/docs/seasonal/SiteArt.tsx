@@ -1,7 +1,8 @@
-import type { CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { usePackDecor } from "./art/load";
-import { PACK_ALLOWLIST, type SeasonalEntry } from "./manifest";
-import { pageArtAsset, SEASONAL_ASSETS, supportArtAsset } from "./packs";
+import type { SeasonalEntry } from "./manifest";
+import { communityArtAsset, pageArtAsset, supportArtAsset } from "./packs";
+import { startSeasonalCursor } from "./cursor";
 import { SeasonalPicture } from "./Picture";
 import "./site.css";
 
@@ -13,6 +14,7 @@ import "./site.css";
 /** The theme's colors for the SVG art; site.css › .yg-season-palette maps them to the art's roles, lifted in dark. */
 function paletteStyle(entry: SeasonalEntry) {
   return {
+    "--palette-surface": entry.palette.surface,
     "--palette-ink": entry.palette.ink,
     "--palette-accent": entry.palette.accent,
     "--palette-accent-alt": entry.palette.accentAlt,
@@ -30,15 +32,22 @@ export function PageHeaderArt({ entry }: { entry: SeasonalEntry }) {
   );
 }
 
-/** Community page header: the pack's scene as a band above the title. */
+/** Community page header: the pack's banner as a band above the title. */
 export function PageSceneArt({ entry }: { entry: SeasonalEntry }) {
-  const asset = entry.heroAsset ?? PACK_ALLOWLIST[entry.pack].assets.find((key) => (SEASONAL_ASSETS[key]?.widths.length ?? 0) > 1) ?? null;
-  if (!asset) return null;
+  const asset = communityArtAsset(entry);
   return (
-    <span aria-hidden className="yg-page-scene" data-pack={entry.pack}>
+    <span aria-hidden className="yg-page-scene" data-pack={entry.pack} style={paletteStyle(entry)}>
       <SeasonalPicture assetKey={asset} className="yg-page-scene__img" sizes="(min-width: 64rem) 60rem, 100vw" />
     </span>
   );
+}
+
+/** Every page: the theme's mouse cursors (cursor.ts). Renders nothing. */
+export function SeasonalCursor({ entry }: { entry: SeasonalEntry }) {
+  const { pack } = entry;
+  const { surface, ink, accent, accentAlt } = entry.palette;
+  useEffect(() => startSeasonalCursor(document, pack, { surface, ink, accent, accentAlt }), [pack, surface, ink, accent, accentAlt]);
+  return null;
 }
 
 /** Every page: the pack's divider set on the footer rule, in the theme's colors. */

@@ -82,7 +82,7 @@ describe("seasonal art on every page (#518)", () => {
     expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("puts the scene as a band in the community header", async () => {
+  it("puts the pack's banner as a band in the community header", async () => {
     setSeasonal({ entry: entryOf(), source: "live" });
     const { container } = render(
       <header>
@@ -91,7 +91,7 @@ describe("seasonal art on every page (#518)", () => {
     );
     await vi.waitFor(() => expect(container.querySelector(".yg-page-scene img")).not.toBeNull());
     expect(container.querySelector(".yg-page-art")).toBeNull();
-    expect(container.querySelector("img")).toHaveAttribute("src", "/seasonal/winter-christmas-1280.webp");
+    expect(container.querySelector("img")).toHaveAttribute("src", "/seasonal/winter-christmas-community-1600.webp");
   });
 
   it("draws the crest and the seal inside the home hero's SVG", async () => {

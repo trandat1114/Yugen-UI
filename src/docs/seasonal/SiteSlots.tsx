@@ -2,9 +2,9 @@ import { lazy, Suspense, type ReactNode } from "react";
 import { useSeasonal } from "./store";
 
 /**
- * Slots for the seasonal art across the docs (#518): page headers, the footer, the home hero and the support page. They
- * render nothing without an active theme, so Sakura visitors and the prerendered HTML are unchanged; the art itself is
- * one lazy chunk (SiteArt).
+ * Slots for the seasonal art across the docs (#518): page headers, the footer, the home hero, the support page and the
+ * mouse cursors. They render nothing without an active theme, so Sakura visitors and the prerendered HTML are unchanged;
+ * the art itself is one lazy chunk (SiteArt).
  */
 const art = () => import("./SiteArt");
 const PageHeaderArt = lazy(() => art().then((module) => ({ default: module.PageHeaderArt })));
@@ -13,6 +13,7 @@ const FooterOrnament = lazy(() => art().then((module) => ({ default: module.Foot
 const HeroSeasonArt = lazy(() => art().then((module) => ({ default: module.HeroSeasonArt })));
 const SupportPicture = lazy(() => art().then((module) => ({ default: module.SupportPicture })));
 const SupportMarks = lazy(() => art().then((module) => ({ default: module.SupportMarks })));
+const SeasonalCursor = lazy(() => art().then((module) => ({ default: module.SeasonalCursor })));
 
 /** Children only while a theme is active, each behind its own Suspense so the page never waits for the art. */
 function WithTheme({ children }: { children: (entry: NonNullable<ReturnType<typeof useSeasonal>["entry"]>) => ReactNode }) {
@@ -32,6 +33,11 @@ export function SeasonalPageArtSlot({ variant = "object" }: { variant?: "object"
 /** Inside the site footer (`position: relative`), on its top rule. */
 export function SeasonalFooterSlot() {
   return <WithTheme>{(entry) => <FooterOrnament entry={entry} />}</WithTheme>;
+}
+
+/** Once per page (in the site footer): the theme's mouse cursors. Renders nothing itself. */
+export function SeasonalCursorSlot() {
+  return <WithTheme>{(entry) => <SeasonalCursor entry={entry} />}</WithTheme>;
 }
 
 /** Inside the home hero's SVG (HeroArt › YugenKanji `seasonal`). */
