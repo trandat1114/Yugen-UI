@@ -38,7 +38,6 @@ export const ROUND = { fill: "none", strokeLinecap: "round", strokeLinejoin: "ro
 
 /** What a pack's art module gives the page: a divider under the label, one mark per card, and the hero sprite if its effect uses one. */
 export interface PackDecor {
-  divider: ComponentType<ArtProps>;
-  marks: readonly ComponentType<ArtProps>[];
+  divider: ComponentType<ArtProps>;
   sprite?: ComponentType<ArtProps>;
 }

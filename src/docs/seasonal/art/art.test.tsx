@@ -44,8 +44,6 @@ describe("seasonal SVG art (#518)", () => {
       const decor = await loadPackDecor(pack);
       const art = Object.values(PACKS[pack]);
       expect(art, pack).toContain(decor.divider);
-      expect(decor.marks.length, pack).toBeGreaterThan(0);
-      for (const mark of decor.marks) expect(art, pack).toContain(mark);
       if (decor.sprite) expect(art, pack).toContain(decor.sprite);
     }
     // Packs with a sprite effect ship the sprite.
