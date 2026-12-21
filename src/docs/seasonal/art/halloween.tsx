@@ -82,4 +82,4 @@ export function HalloweenDivider(props: ArtProps) {
 
 export const HALLOWEEN_ART = { Pumpkin, CrescentMoon, Bat, SpiderWeb, HalloweenDivider } as const;
 
-export const DECOR: PackDecor = { divider: HalloweenDivider, marks: [Pumpkin, Bat, CrescentMoon] };
+export const DECOR: PackDecor = { divider: HalloweenDivider };

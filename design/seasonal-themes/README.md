@@ -27,6 +27,16 @@ Every pack can also run with no effect.
 4. `SeasonalSlots.tsx` renders the hero effect and the seasonal section only while a theme is active. Both are lazy
    chunks; a visitor on Sakura downloads neither. The SVG art of each pack is a further chunk of its own
    (`art/load.ts`), so a Tết visitor never downloads the Halloween art.
+5. `SiteSlots.tsx` adds the same theme to every other page while it is active: the pack's object picture in each page
+   header (screens 1280 px and wider, in the header's own padding so it never covers text) and the pack's divider on the
+   footer rule. One more lazy chunk (`SiteArt.tsx`); nothing renders on Sakura.
+
+### What the seasonal section says
+
+The home section shows the greeting and the artwork. Nothing else is written there by default: no label, no text about
+how the theme is built, no links. A visitor does not need to know that the colors share tokens or that snow is a CSS
+layer (Design.md §6.7: internal rules stay out of the home page). The dashboard can set a title and one line of text
+per language when an occasion calls for it.
 
 The docs build needs `VITE_SEASONAL_THEME_URL` (repository variable `SEASONAL_THEME_URL`). Without it the site stays on
 Sakura and makes no request. `VITE_SEASONAL_PREVIEW_ORIGINS` lists the dashboard origins that may drive
@@ -44,11 +54,12 @@ Sakura and makes no request. `VITE_SEASONAL_PREVIEW_ORIGINS` lists the dashboard
 Two kinds of artwork, each with its own job:
 
 - **Raster scenes** (`public/seasonal/*.webp`): one hero scene and two object pictures per pack. The manifest picks
-  which ones a theme shows (`PACK_ALLOWLIST` in `manifest.ts`, `SEASONAL_ASSETS` in `packs.ts`).
-- **SVG art** (`src/docs/seasonal/art/`): small flat pieces for details: a divider, a mark in the corner of each card,
-  the blossoms and lanterns in the hero effect, and tile patterns. They are fixed decoration of each pack, not manifest
-  options. Each `art/<pack>.tsx` exports `DECOR`: the divider, the card marks in order and, for effects that need one, the
-  sprite. `usePackDecor(pack)` loads it; the section and the hero effect render without it until it arrives.
+  which ones the home section shows (`PACK_ALLOWLIST` in `manifest.ts`, `SEASONAL_ASSETS` in `packs.ts`). Page headers
+  show the pack's other object picture (`pageArtAsset` in `packs.ts`), so the two never repeat.
+- **SVG art** (`src/docs/seasonal/art/`): small flat pieces for details: the divider above the greeting and on the footer
+  rule, the blossoms and lanterns in the hero effect, and tile patterns. They are fixed decoration of each pack, not
+  manifest options. Each `art/<pack>.tsx` exports `DECOR`: the divider and, for effects that need one, the sprite.
+  `usePackDecor(pack)` loads it; the page renders without it until it arrives.
 
 ### SVG assets
 
@@ -56,27 +67,27 @@ Sizes are the rendered markup at the default size, as `svg-preview.html` reports
 
 | Pack | Component | viewBox | Size | Used in |
 | --- | --- | --- | --- | --- |
-| winter | `SnowflakeFern` | 24 x 24 | 647 B | card mark |
-| winter | `SnowflakePlate` | 24 x 24 | 650 B | card mark |
-| winter | `SnowflakeDot` | 24 x 24 | 409 B | card mark |
+| winter | `SnowflakeFern` | 24 x 24 | 647 B | available |
+| winter | `SnowflakePlate` | 24 x 24 | 650 B | available |
+| winter | `SnowflakeDot` | 24 x 24 | 409 B | available |
 | winter | `PineBranch` | 48 x 24 | 1027 B | available |
 | winter | `WinterStar` | 24 x 24 | 492 B | available |
 | winter | `GarlandDivider` | 120 x 24 | 871 B | divider under the label |
 | winter | `GiftWrapTile` | 24 x 24 tile | 528 B | available; CSS `.yg-pattern-giftwrap` |
-| tet | `MaiBlossom` | 24 x 24 | 1201 B | card mark, hero effect |
-| tet | `MaiBud` | 24 x 24 | 1318 B | card mark |
+| tet | `MaiBlossom` | 24 x 24 | 1201 B | hero effect |
+| tet | `MaiBud` | 24 x 24 | 1318 B | available |
 | tet | `MaiSprig` | 48 x 24 | 2002 B | available |
-| tet | `LuckyEnvelope` | 24 x 24 | 594 B | card mark |
+| tet | `LuckyEnvelope` | 24 x 24 | 594 B | available |
 | tet | `TetDivider` | 120 x 24 | 1164 B | divider under the label |
 | tet | `TetTile` | 24 x 24 tile | 658 B | available; CSS `.yg-pattern-tet` |
-| halloween | `Pumpkin` | 24 x 24 | 1098 B | card mark |
-| halloween | `Bat` | 24 x 24 | 397 B | card mark |
-| halloween | `CrescentMoon` | 24 x 24 | 541 B | card mark |
+| halloween | `Pumpkin` | 24 x 24 | 1098 B | available |
+| halloween | `Bat` | 24 x 24 | 397 B | available |
+| halloween | `CrescentMoon` | 24 x 24 | 541 B | available |
 | halloween | `SpiderWeb` | 24 x 24 | 853 B | available |
 | halloween | `HalloweenDivider` | 120 x 24 | 1491 B | divider under the label |
-| mid-autumn | `StarLantern` | 24 x 24 | 1033 B | card mark, hero effect |
-| mid-autumn | `FullMoon` | 24 x 24 | 596 B | card mark |
-| mid-autumn | `MoonRabbit` | 24 x 24 | 639 B | card mark |
+| mid-autumn | `StarLantern` | 24 x 24 | 1033 B | hero effect |
+| mid-autumn | `FullMoon` | 24 x 24 | 596 B | available |
+| mid-autumn | `MoonRabbit` | 24 x 24 | 639 B | available |
 | mid-autumn | `PaperCloud` | 40 x 24 | 629 B | available |
 | mid-autumn | `MidAutumnDivider` | 120 x 24 | 672 B | divider under the label |
 
@@ -108,7 +119,7 @@ Rules the pieces follow:
 
 ### Adding a pack
 
-An entry in `SEASONAL_PACKS` and `PACK_ALLOWLIST` (`manifest.ts`), its copy and cards in `packs.ts`, an
+An entry in `SEASONAL_PACKS` and `PACK_ALLOWLIST` (`manifest.ts`), its greeting in `packs.ts`, an
 `art/<pack>.tsx` with `*_ART` and `DECOR` plus a line in `LOADERS` (`art/load.ts`) and, if it has one, its effect in
 `SeasonalHeroEffect.tsx` and `effects.css`; its pictures under `public/seasonal/`; the same pack in the analytics
 schema. The bootstrap in `index.html` lists the pack names too.
@@ -143,6 +154,15 @@ xem bảng ở phần tiếng Anh. Pack nào cũng chạy được khi tắt hi�
 4. `SeasonalSlots.tsx` chỉ render hiệu ứng hero và section theo mùa khi có theme đang chạy. Cả hai là chunk lazy; người
    xem Sakura không tải gì thêm. SVG của mỗi pack lại là một chunk riêng (`art/load.ts`), người xem Tết không tải hình
    Halloween.
+5. `SiteSlots.tsx` đưa cùng theme đó sang mọi trang khác khi theme đang chạy: hình vật thể của pack ở đầu mỗi trang (màn
+   hình từ 1280 px, nằm trong phần đệm của header nên không đè chữ) và divider của pack trên đường kẻ footer. Thêm một
+   chunk lazy (`SiteArt.tsx`); khi ở Sakura không render gì.
+
+#### Section theo mùa nói gì
+
+Section ở trang chủ chỉ có lời chúc và hình. Mặc định không có chữ nào khác: không nhãn, không câu giải thích theme làm
+thế nào, không link. Người xem không cần biết màu dùng chung token hay tuyết là một lớp CSS (Design.md §6.7: quy tắc nội
+bộ không đưa lên trang chủ). Khi một dịp cần, dashboard có thể đặt tiêu đề và một dòng chữ cho từng ngôn ngữ.
 
 Bản build docs cần `VITE_SEASONAL_THEME_URL` (biến repo `SEASONAL_THEME_URL`). Không có biến này, site giữ Sakura và
 không gửi request nào. `VITE_SEASONAL_PREVIEW_ORIGINS` liệt kê origin của dashboard được điều khiển
@@ -160,11 +180,12 @@ không gửi request nào. `VITE_SEASONAL_PREVIEW_ORIGINS` liệt kê origin c�
 Hai loại hình, mỗi loại một việc:
 
 - **Tranh raster** (`public/seasonal/*.webp`): mỗi pack một cảnh hero và hai hình vật thể. Manifest chọn theme hiện hình
-  nào (`PACK_ALLOWLIST` trong `manifest.ts`, `SEASONAL_ASSETS` trong `packs.ts`).
-- **SVG** (`src/docs/seasonal/art/`): chi tiết nhỏ, phẳng: divider, dấu ở góc mỗi card, hoa mai và đèn ông sao trong
-  hiệu ứng hero, pattern dạng tile. Đây là trang trí cố định của từng pack, không phải tuỳ chọn trong manifest. Mỗi
-  `art/<pack>.tsx` export `DECOR`: divider, các dấu card theo thứ tự và sprite cho hiệu ứng cần nó. `usePackDecor(pack)`
-  nạp phần này; section và hiệu ứng hero vẫn hiện, chưa có trang trí, cho tới khi chunk về.
+  nào ở section trang chủ (`PACK_ALLOWLIST` trong `manifest.ts`, `SEASONAL_ASSETS` trong `packs.ts`). Đầu các trang khác
+  dùng hình vật thể còn lại của pack (`pageArtAsset` trong `packs.ts`) để hai chỗ không lặp nhau.
+- **SVG** (`src/docs/seasonal/art/`): chi tiết nhỏ, phẳng: divider phía trên lời chúc và trên đường kẻ footer, hoa mai và
+  đèn ông sao trong hiệu ứng hero, pattern dạng tile. Đây là trang trí cố định của từng pack, không phải tuỳ chọn trong
+  manifest. Mỗi `art/<pack>.tsx` export `DECOR`: divider và sprite cho hiệu ứng cần nó. `usePackDecor(pack)` nạp phần
+  này; trang vẫn hiện, chưa có trang trí, cho tới khi chunk về.
 
 Danh sách asset SVG và kích thước: xem bảng ở phần tiếng Anh (kích thước là markup khi render ở cỡ mặc định).
 
@@ -194,7 +215,7 @@ Quy tắc:
 
 #### Thêm một pack
 
-Một mục trong `SEASONAL_PACKS` và `PACK_ALLOWLIST` (`manifest.ts`), nội dung và card trong `packs.ts`, một file
+Một mục trong `SEASONAL_PACKS` và `PACK_ALLOWLIST` (`manifest.ts`), lời chúc trong `packs.ts`, một file
 `art/<pack>.tsx` có `*_ART` và `DECOR` cùng một dòng trong `LOADERS` (`art/load.ts`), hiệu ứng (nếu có) trong
 `SeasonalHeroEffect.tsx` và `effects.css`; hình trong `public/seasonal/`; cùng pack đó trong schema bên analytics. Đoạn
 bootstrap trong `index.html` cũng liệt kê tên pack.

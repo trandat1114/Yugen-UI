@@ -137,4 +137,4 @@ export function TetTile(props: ArtProps) {
 
 export const TET_ART = { MaiBlossom, MaiBud, MaiSprig, LuckyEnvelope, TetDivider, TetTile } as const;
 
-export const DECOR: PackDecor = { divider: TetDivider, marks: [MaiBlossom, MaiBud, LuckyEnvelope], sprite: MaiBlossom };
+export const DECOR: PackDecor = { divider: TetDivider, sprite: MaiBlossom };

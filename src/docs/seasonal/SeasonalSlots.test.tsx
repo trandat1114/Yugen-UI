@@ -34,7 +34,7 @@ describe("seasonal home slots (#518)", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("shows the pack copy, links and decorative artwork", async () => {
+  it("shows the greeting and decorative artwork, nothing else to read", async () => {
     setSeasonal({ entry: entryOf(), source: "live" });
     const { container } = render(
       <LocaleProvider locale="en">
@@ -45,8 +45,9 @@ describe("seasonal home slots (#518)", () => {
     const section = heading.closest("section")!;
     expect(section).toHaveAttribute("aria-labelledby", heading.id);
     expect(section.style.getPropertyValue("--palette-accent")).toBe("#a62639");
-    expect(screen.getByText("Lunar New Year · Southern Vietnam")).toBeInTheDocument();
-    expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(["/foundations/color", "/foundations/motion", "/theme-designer"]);
+    // No label, no text about the theme itself, no links: the greeting is the only text.
+    expect(section.textContent).toBe("Happy Lunar New Year");
+    expect(screen.queryAllByRole("link")).toHaveLength(0);
     // Artwork is decoration: hidden from assistive tech, empty alt, lazy.
     const images = container.querySelectorAll("img");
     expect(images).toHaveLength(2);
@@ -56,30 +57,33 @@ describe("seasonal home slots (#518)", () => {
       expect(image.closest("[aria-hidden]")).not.toBeNull();
     }
     expect(images[0].getAttribute("srcset")).toBe("/seasonal/tet-nam-bo-720.webp 720w, /seasonal/tet-nam-bo-1280.webp 1280w");
-    // SVG decoration from the Tết art chunk: the divider and one mark per card, all hidden from assistive tech.
-    await vi.waitFor(() => expect(section.querySelectorAll(".yg-season__mark")).toHaveLength(3));
-    const svgs = section.querySelectorAll("svg:not(.yg-season__card-icon)");
-    expect(svgs).toHaveLength(4);
-    for (const svg of svgs) expect(svg).toHaveAttribute("aria-hidden", "true");
-    expect(section.querySelector(".yg-season__divider")).not.toBeNull();
-    expect(section.querySelectorAll(".yg-season__mark")).toHaveLength(3);
+    // The divider from the Tết art chunk, hidden from assistive tech.
+    await vi.waitFor(() => expect(section.querySelector("svg.yg-season__divider")).not.toBeNull());
+    expect(section.querySelector("svg.yg-season__divider")).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("uses the manifest copy and the page language", async () => {
+  it("shows a text line only when the manifest sets one, in the page language", async () => {
     setSeasonal({
       entry: entryOf({ copy: { title: { en: "", vi: "Xuân an khang" }, body: { en: "", vi: "Chúc bạn một năm mới nhiều niềm vui." } }, supportingAsset: null }),
       source: "live",
     });
-    const { container } = render(
+    const { container, unmount } = render(
       <LocaleProvider locale="vi">
         <SeasonalChapterSlot />
       </LocaleProvider>,
     );
     expect(await screen.findByRole("heading", { level: 2, name: "Xuân an khang" })).toBeInTheDocument();
     expect(screen.getByText("Chúc bạn một năm mới nhiều niềm vui.")).toBeInTheDocument();
-    expect(screen.getByText("Tết cổ truyền · Nam Bộ")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Theme Designer/ })).toHaveAttribute("href", "/vi/theme-designer");
     expect(container.querySelectorAll("img")).toHaveLength(1);
+    unmount();
+
+    render(
+      <LocaleProvider locale="en">
+        <SeasonalChapterSlot />
+      </LocaleProvider>,
+    );
+    const heading = await screen.findByRole("heading", { level: 2, name: "Happy Lunar New Year" });
+    expect(heading.closest("section")!.querySelector("p")).toBeNull();
   });
 
   it("keeps a hyphenated word of the title on one line", async () => {
