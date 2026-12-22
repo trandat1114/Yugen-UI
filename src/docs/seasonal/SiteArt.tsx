@@ -2,7 +2,9 @@ import { useEffect, type CSSProperties } from "react";
 import { usePackDecor } from "./art/load";
 import type { SeasonalEntry } from "./manifest";
 import { communityArtAsset, pageArtAsset, supportArtAsset } from "./packs";
+import { startClickBurst } from "./burst";
 import { startSeasonalCursor } from "./cursor";
+import { startSeasonalFavicon } from "./favicon";
 import { SeasonalPicture } from "./Picture";
 import "./site.css";
 
@@ -42,12 +44,36 @@ export function PageSceneArt({ entry }: { entry: SeasonalEntry }) {
   );
 }
 
-/** Every page: the theme's mouse cursors (cursor.ts). Renders nothing. */
-export function SeasonalCursor({ entry }: { entry: SeasonalEntry }) {
+/**
+ * Every page, renders nothing: the favicon badge (favicon.ts), the mouse cursors (cursor.ts) and the click effect
+ * (burst.ts). The dashboard can turn the last two off per theme (`decor`, #537).
+ */
+export function SeasonalPageEffects({ entry }: { entry: SeasonalEntry }) {
   const { pack } = entry;
   const { surface, ink, accent, accentAlt } = entry.palette;
-  useEffect(() => startSeasonalCursor(document, pack, { surface, ink, accent, accentAlt }), [pack, surface, ink, accent, accentAlt]);
+  const cursor = entry.decor?.cursor !== false;
+  const clickBurst = entry.decor?.clickBurst !== false;
+  useEffect(() => {
+    const palette = { surface, ink, accent, accentAlt };
+    const stops = [startSeasonalFavicon(document, pack, palette)];
+    if (cursor) stops.push(startSeasonalCursor(document, pack, palette));
+    if (clickBurst) stops.push(startClickBurst(document, pack, palette));
+    return () => {
+      for (const stop of stops) stop();
+    };
+  }, [pack, surface, ink, accent, accentAlt, cursor, clickBurst]);
   return null;
+}
+
+/** 404 page (#536): the pack's crest, faint, behind the 404 code. */
+export function NotFoundArt({ entry }: { entry: SeasonalEntry }) {
+  const Crest = usePackDecor(entry.pack)?.crest;
+  if (!Crest) return null;
+  return (
+    <span aria-hidden className="yg-notfound-art yg-season-palette" style={paletteStyle(entry)}>
+      <Crest size="100%" />
+    </span>
+  );
 }
 
 /** Every page: the pack's divider set on the footer rule, in the theme's colors. */

@@ -72,6 +72,13 @@ describe("seasonal manifest (#519)", () => {
     expect(parseSeasonalEntry(null)).toBeNull();
   });
 
+  it("reads the dashboard switches for cursors and the click effect, on unless turned off (#537)", () => {
+    expect(parseSeasonalEntry(winter)?.decor).toEqual({ cursor: true, clickBurst: true });
+    expect(parseSeasonalEntry({ ...winter, decor: { cursor: false } })?.decor).toEqual({ cursor: false, clickBurst: true });
+    expect(parseSeasonalEntry({ ...winter, decor: { cursor: "no", clickBurst: false } })?.decor).toEqual({ cursor: true, clickBurst: false });
+    expect(parseSeasonalEntry({ ...winter, decor: "off" })?.decor).toEqual({ cursor: true, clickBurst: true });
+  });
+
   it("previews ignore the window", () => {
     const entry = parseSeasonalEntry({ ...winter, startsAt: "2026-12-15T00:00", endsAt: undefined }, { preview: true });
     expect(entry?.startsAt).toBe(Number.NEGATIVE_INFINITY);
