@@ -32,8 +32,8 @@ Every pack can also run with no effect.
    - Home hero: the pack's crest takes the place of the sakura behind 幽玄 and the pack's mark fills the seal (the 桜
      seal and the sakura hide while a theme is on; `hero.css`).
    - Page headers: the pack's object picture (screens 1280 px and wider, in the header's own padding so it never covers
-     text). The community page shows the pack's banner as a band above its title instead (`communityArtAsset`, a 5:1
-     picture made for that band); `PageHeader` keeps the room for it before the first paint.
+     text). The community page shows the pack's banner as a band above its title instead (`communityArtAsset`, a 3:1
+     painting cut to a 4:1 band); `PageHeader` keeps the room for it before the first paint.
    - Support page: the pack's giving picture in place of the coffee cup (`supportArtAsset` in `packs.ts`) and the
      pack's marks on the GitHub Sponsors panel in place of the sakura blossoms.
    - Footer: the pack's divider on the footer rule.
@@ -165,8 +165,9 @@ schema. The bootstrap in `index.html` lists the pack names too.
 
 - The SVG pieces were drawn by hand for this repository and are covered by its license (MIT).
 - The raster scenes in `public/seasonal/` were made by the maintainer for #517 and #520 and are covered by the same
-  license. The community banners are the pack's two object pictures set at the ends of a transparent 5:1 canvas; the
-  band's panel color comes from the theme (`site.css`). The files here are WebP exports (720 and 1280 px for scenes, 800
+  license. The community banners (#538) are full-bleed 3:1 paintings the maintainer generated with ChatGPT in the same
+  paper-cut style; the band shows them with `object-fit: cover`, so the top and bottom edges of each painting are
+  plain sky and ground. The files here are WebP exports (720 and 1280 px for scenes, 800
   and 1600 px for banners, 640 px for objects); the source PNGs are not kept in the repository.
 
 ---
@@ -197,8 +198,8 @@ xem bảng ở phần tiếng Anh. Pack nào cũng chạy được khi tắt hi�
    - Hero trang chủ: hình chính của pack thay hoa anh đào sau 幽玄, dấu của pack nằm trong ô ấn (ấn 桜 và hoa anh đào ẩn
      khi có theme; `hero.css`).
    - Đầu trang: hình vật thể của pack (màn hình từ 1280 px, nằm trong phần đệm của header nên không đè chữ). Trang cộng
-     đồng thay bằng banner của pack thành một dải phía trên tiêu đề (`communityArtAsset`, tranh 5:1 làm riêng cho dải
-     này); `PageHeader` giữ sẵn chỗ từ lần vẽ đầu.
+     đồng thay bằng banner của pack thành một dải phía trên tiêu đề (`communityArtAsset`, tranh 3:1 cắt thành dải
+     4:1); `PageHeader` giữ sẵn chỗ từ lần vẽ đầu.
    - Trang ủng hộ: hình về quà tặng của pack thay tách cà phê (`supportArtAsset` trong `packs.ts`), các dấu của pack thay
      hoa anh đào trên khung GitHub Sponsors.
    - Footer: divider của pack trên đường kẻ footer.
@@ -291,4 +292,5 @@ bootstrap trong `index.html` cũng liệt kê tên pack.
 - Các hình SVG được vẽ tay cho repo này và theo license của repo (MIT).
 - Tranh raster trong `public/seasonal/` do maintainer tự làm cho #517 và #520, theo cùng license. File trong repo là bản
   xuất WebP (cảnh 720 và 1280 px, banner 800 và 1600 px, vật thể 640 px); ảnh PNG gốc không giữ trong repo. Banner cộng
-  đồng ghép hai hình vật thể của pack ở hai đầu một khung 5:1 trong suốt; màu nền của dải lấy từ theme (`site.css`).
+  đồng (#538) là tranh 3:1 tràn nền, maintainer tạo bằng ChatGPT theo cùng phong cách giấy cắt; dải hiển thị bằng
+  `object-fit: cover` nên mép trên và dưới của tranh chỉ là trời và đất.
