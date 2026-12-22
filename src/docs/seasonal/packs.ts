@@ -13,7 +13,7 @@ export interface SeasonalPackContent {
 }
 
 /**
- * Hero artwork comes in two widths, object artwork in one, the community banners (5:1, made for a low band) in two.
+ * Hero artwork comes in two widths, object artwork in one, the community banners (3:1 paintings, cut to a 4:1 band) in two.
  * Sizes from public/seasonal/*.webp.
  */
 export const SEASONAL_ASSETS: Record<string, { widths: readonly number[]; ratio: number }> = {
@@ -29,10 +29,10 @@ export const SEASONAL_ASSETS: Record<string, { widths: readonly number[]; ratio:
   "mid-autumn": { widths: [720, 1280], ratio: 2 },
   "mid-autumn-lanterns": { widths: [640], ratio: 553 / 640 },
   "mid-autumn-moon-cloud": { widths: [640], ratio: 640 / 429 },
-  "winter-christmas-community": { widths: [800, 1600], ratio: 5 },
-  "tet-nam-bo-community": { widths: [800, 1600], ratio: 5 },
-  "halloween-community": { widths: [800, 1600], ratio: 5 },
-  "mid-autumn-community": { widths: [800, 1600], ratio: 5 },
+  "winter-christmas-community": { widths: [800, 1600], ratio: 3 },
+  "tet-nam-bo-community": { widths: [800, 1600], ratio: 3 },
+  "halloween-community": { widths: [800, 1600], ratio: 3 },
+  "mid-autumn-community": { widths: [800, 1600], ratio: 3 },
 };
 
 export function seasonalAssetSources(key: string) {
@@ -68,7 +68,7 @@ export function supportArtAsset(entry: Pick<SeasonalEntry, "pack">) {
 }
 
 /**
- * The community page's band: the pack's two object pictures set at its ends on a transparent 5:1 canvas. The hero scenes
+ * The community page's band: a full-bleed 3:1 painting per pack (#538), cut to about 4:1 by the band. The hero scenes
  * are corner frames and lose their subject when cropped to a band.
  */
 const COMMUNITY_ASSET: Record<SeasonalEntry["pack"], string> = {
