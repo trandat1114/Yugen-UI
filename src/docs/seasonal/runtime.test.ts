@@ -5,10 +5,12 @@ import {
   PREVIEW_MESSAGE,
   PREVIEW_READY,
   SEASONAL_CACHE_KEY,
+  SEASONAL_OFF_KEY,
   SEASONAL_STYLE_ID,
   applySeasonalRoot,
   previewOriginsFrom,
   seasonalShellCss,
+  setSeasonalDecorations,
   startSeasonal,
   type SeasonalRuntimeEnv,
 } from "./runtime";
@@ -252,6 +254,38 @@ describe("seasonal runtime (#519)", () => {
       expect(html, part).toContain(part);
       expect(seasonalShellCss({ surface: "#eaf6ff", accent: "#1d514a" }), part).toContain(part.replace(/^ /, ""));
     }
+  });
+
+  it("stays off when the reader turned decorations off, and turns back on without a reload (#533)", async () => {
+    const { env, storage } = makeEnv();
+    storage.map.set(SEASONAL_OFF_KEY, "1");
+    root().setAttribute("data-seasonal-theme", "winter");
+    start(env);
+    expect(env.fetcher).not.toHaveBeenCalled();
+    expect(root().hasAttribute("data-seasonal-theme")).toBe(false);
+    expect(getSeasonal()).toMatchObject({ entry: null, off: true });
+
+    setSeasonalDecorations(true, env);
+    expect(storage.map.has(SEASONAL_OFF_KEY)).toBe(false);
+    expect(getSeasonal().off).toBe(false);
+    await vi.waitFor(() => expect(getSeasonal().entry?.id).toBe("winter-2026"));
+    expect(root().getAttribute("data-seasonal-theme")).toBe("winter");
+
+    setSeasonalDecorations(false, env);
+    expect(storage.map.get(SEASONAL_OFF_KEY)).toBe("1");
+    expect(root().hasAttribute("data-seasonal-theme")).toBe(false);
+    expect(getSeasonal()).toMatchObject({ entry: null, off: true });
+  });
+
+  it("?seasonal=off does not count as the reader's choice", () => {
+    const { env } = makeEnv({}, { search: "?seasonal=off" });
+    start(env);
+    expect(getSeasonal().off).toBe(false);
+  });
+
+  it("index.html skips the cached theme when the reader turned decorations off", () => {
+    const html = readFileSync(resolve(__dirname, "../../../index.html"), "utf8");
+    expect(html).toContain(`localStorage.getItem("${SEASONAL_OFF_KEY}") !== "1"`);
   });
 });
 

@@ -24,8 +24,11 @@ const HAND =
   "M10 5.6a2.3 2.3 0 0 1 4.6 0v6l5.9.3c2.3.1 4 1.9 4 4.2V21c0 3.4-2.6 6-6 6h-3.3c-2.2 0-3.8-1-5-2.5l-3.8-4.9c-.8-1-.6-2.4.4-3 .9-.6 2.1-.4 2.8.4l.4.5z";
 const SHADOW = '<filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dy=".8" stdDeviation=".9" flood-opacity=".4"/></filter>';
 
-/** The pack's mark, about 10 px across, centred on (x, y), with a light outline so it reads on any page color. */
-function mark(pack: SeasonalPack, palette: Palette, x: number, y: number) {
+/**
+ * The pack's mark as SVG markup, about 10 units across, centred on (x, y). Shared by the cursors, the favicon badge and
+ * the click effect.
+ */
+export function packMarkSvg(pack: SeasonalPack, palette: Palette, x: number, y: number) {
   const { ink, accent, accentAlt } = palette;
   const at = `transform="translate(${x} ${y})"`;
   if (pack === "winter") {
@@ -56,10 +59,10 @@ export function cursorSvgs(pack: SeasonalPack, palette: Palette): Record<CursorK
   const { accent } = palette;
   return {
     arrow: svg(
-      `<path d="${ARROW}" fill="${accent}" stroke="#fff" stroke-width="2" stroke-linejoin="round" filter="url(#s)"/>${mark(pack, palette, 25, 25)}`,
+      `<path d="${ARROW}" fill="${accent}" stroke="#fff" stroke-width="2" stroke-linejoin="round" filter="url(#s)"/>${packMarkSvg(pack, palette, 25, 25)}`,
     ),
     hand: svg(
-      `<path d="${HAND}" fill="${accent}" stroke="#fff" stroke-width="2" stroke-linejoin="round" filter="url(#s)"/><path d="M10 17.6l2.6 3" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>${mark(pack, palette, 26.5, 26.5)}`,
+      `<path d="${HAND}" fill="${accent}" stroke="#fff" stroke-width="2" stroke-linejoin="round" filter="url(#s)"/><path d="M10 17.6l2.6 3" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>${packMarkSvg(pack, palette, 26.5, 26.5)}`,
     ),
   };
 }

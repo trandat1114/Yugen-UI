@@ -1,9 +1,15 @@
 /*
  * Seasonal art across the site (#518): the object picture in page headers (wide screens only, in the header's
  * inline-end padding so it never sits under the text), the scene band on the community page, the pack's divider on the
- * footer rule, the crest and seal on the home hero and the marks on the support panel. High contrast drops all of it
- * and gives the space back; forced colors keeps only the community scene, a plain picture.
+ * footer rule, the crest and seal on the home hero, the marks on the support panel, the crest behind the 404 code, the
+ * click effect and the scrollbar. High contrast drops all of it and gives the space back; forced colors keeps only the
+ * community scene, a plain picture.
  */
+
+/* Scrollbar in the theme's brand color, while its ramp is on (Sakura brand only). */
+html[data-brand="sakura"][data-seasonal-brand]:not([data-theme="high-contrast"]) {
+  scrollbar-color: color-mix(in oklab, var(--colorBrandBackground) 55%, transparent) transparent;
+}
 
 .yg-page-art {
   display: none;
@@ -165,6 +171,59 @@
   }
 }
 
+/* 404 page: the pack's crest, faint, behind the code. */
+.yg-notfound-art {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  width: 11rem;
+  height: 11rem;
+  translate: -50% 0;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .yg-notfound-art {
+  opacity: 0.3;
+}
+
+/* Click effect (burst.ts): fixed at the pointer, six marks fly out and fade. */
+.yg-burst {
+  position: fixed;
+  z-index: 2147483000;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.yg-burst i {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  background: var(--burst-image) center / contain no-repeat;
+  animation: yg-burst 620ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes yg-burst {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.9) rotate(var(--spin));
+  }
+}
+
+html[data-seasonal-reduce] .yg-burst {
+  display: none;
+}
+
 html[data-seasonal-reduce] :is(.yg-page-art__img, .yg-page-scene__img, .yg-season-crest, .yg-season-seal) {
   animation: none;
 }
@@ -173,14 +232,18 @@ html[data-seasonal-reduce] :is(.yg-page-art__img, .yg-page-scene__img, .yg-seaso
   :is(.yg-page-art__img, .yg-page-scene__img, .yg-season-crest, .yg-season-seal) {
     animation: none;
   }
+
+  .yg-burst {
+    display: none;
+  }
 }
 
-[data-theme="high-contrast"] :is(.yg-footer-ornament, .yg-season-hero, .yg-page-scene, .yg-support-marks) {
+[data-theme="high-contrast"] :is(.yg-footer-ornament, .yg-season-hero, .yg-page-scene, .yg-support-marks, .yg-notfound-art, .yg-burst) {
   display: none;
 }
 
 @media (forced-colors: active) {
-  :is(.yg-footer-ornament, .yg-season-hero, .yg-support-marks) {
+  :is(.yg-footer-ornament, .yg-season-hero, .yg-support-marks, .yg-notfound-art, .yg-burst) {
     display: none;
   }
 }
