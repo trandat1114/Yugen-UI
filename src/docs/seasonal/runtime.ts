@@ -24,6 +24,8 @@ import { setSeasonal, type SeasonalState } from "./store";
  */
 
 export const SEASONAL_CACHE_KEY = "yugen-docs-seasonal";
+/** Set to "1" when the reader turns seasonal decorations off (#533); index.html reads the same key. */
+export const SEASONAL_OFF_KEY = "yugen-docs-seasonal-off";
 export const SEASONAL_CACHE_MAX_AGE = 7 * 86_400_000;
 export const SEASONAL_STYLE_ID = "yugen-seasonal-style";
 export const PREVIEW_READY = "yugen-seasonal:ready";
@@ -177,6 +179,39 @@ function startPreview(env: SeasonalRuntimeEnv) {
   return () => win.removeEventListener("message", onMessage);
 }
 
+/** The runtime started last, so the reader's switch can stop it. */
+let running: (() => void) | null = null;
+
+function readOff(env: SeasonalRuntimeEnv) {
+  try {
+    return env.storage?.getItem(SEASONAL_OFF_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The reader's switch in the appearance menu (#533): remembered in localStorage and applied at once. Off stops the
+ * runtime and clears the root; on starts it again (the cached manifest applies straight away).
+ */
+export function setSeasonalDecorations(on: boolean, env: SeasonalRuntimeEnv = defaultEnv()) {
+  try {
+    if (on) env.storage?.removeItem(SEASONAL_OFF_KEY);
+    else env.storage?.setItem(SEASONAL_OFF_KEY, "1");
+  } catch {
+    // Private mode without storage: the choice lasts for this page only.
+  }
+  if (on) {
+    setSeasonal({ off: false });
+    startSeasonal(env);
+    return;
+  }
+  running?.();
+  running = null;
+  applySeasonalRoot(env.win.document, null, null, false);
+  setSeasonal({ entry: null, source: null, off: true });
+}
+
 export function startSeasonal(env: SeasonalRuntimeEnv = defaultEnv()): () => void {
   const { win } = env;
   const doc = win.document;
@@ -185,10 +220,14 @@ export function startSeasonal(env: SeasonalRuntimeEnv = defaultEnv()): () => voi
   const stop = () => {
     for (const cleanup of cleanups.splice(0)) cleanup();
   };
+  running?.();
+  running = stop;
 
-  if (params.get("seasonal") === "off") {
+  const preview = params.get("seasonal-preview") === "1" && win.parent !== win;
+  const urlOff = params.get("seasonal") === "off";
+  if (urlOff || (!preview && readOff(env))) {
     applySeasonalRoot(doc, null, null, false);
-    setSeasonal({ entry: null, source: null });
+    setSeasonal({ entry: null, source: null, off: !urlOff });
     return stop;
   }
 
@@ -197,7 +236,7 @@ export function startSeasonal(env: SeasonalRuntimeEnv = defaultEnv()): () => voi
   cleanups.push(() => doc.removeEventListener("visibilitychange", onVisibility));
   onVisibility();
 
-  if (params.get("seasonal-preview") === "1" && win.parent !== win) {
+  if (preview) {
     cleanups.push(startPreview(env));
     return stop;
   }

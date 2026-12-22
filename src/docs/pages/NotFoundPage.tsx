@@ -4,6 +4,7 @@ import { CONCEPTS } from "../concepts";
 import { useLocale } from "../i18n";
 import { COMPONENTS_META } from "../registry";
 import { docsPath } from "../router";
+import { SeasonalNotFoundArtSlot } from "../seasonal/SiteSlots";
 
 /** Khoảng cách sửa chữ (Levenshtein) — gợi ý trang gần giống đường dẫn gõ sai. */
 function distance(a: string, b: string) {
@@ -48,37 +49,40 @@ export function NotFoundPage({ path, onSearch }: { path: string; onSearch?: () =
   const suggestions = suggestionsFor(path, candidates);
 
   return (
-    <StatusPage
-      status={404}
-      autoFocus
-      className="min-h-[60dvh]"
-      primaryAction={
-        onSearch && (
-          <Button appearance="primary" icon={<Search20Regular />} onClick={onSearch}>
-            {l.t("notFound.search")}
+    <div className="relative isolate">
+      <SeasonalNotFoundArtSlot />
+      <StatusPage
+        status={404}
+        autoFocus
+        className="relative min-h-[60dvh]"
+        primaryAction={
+          onSearch && (
+            <Button appearance="primary" icon={<Search20Regular />} onClick={onSearch}>
+              {l.t("notFound.search")}
+            </Button>
+          )
+        }
+        secondaryAction={
+          <Button asChild>
+            <a href={docsPath("/")}>{l.t("notFound.home")}</a>
           </Button>
-        )
-      }
-      secondaryAction={
-        <Button asChild>
-          <a href={docsPath("/")}>{l.t("notFound.home")}</a>
-        </Button>
-      }
-    >
-      {suggestions.length > 0 && (
-        <nav aria-label={l.t("notFound.suggestions")} className="flex flex-col items-center gap-1">
-          <p className="text-caption1 text-foreground-3">{l.t("notFound.suggestions")}</p>
-          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
-            {suggestions.map((s) => (
-              <li key={s.path}>
-                <a href={docsPath(s.path)} className="text-body1 text-link underline-offset-2 hover:text-link-hover hover:underline">
-                  {s.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-    </StatusPage>
+        }
+      >
+        {suggestions.length > 0 && (
+          <nav aria-label={l.t("notFound.suggestions")} className="flex flex-col items-center gap-1">
+            <p className="text-caption1 text-foreground-3">{l.t("notFound.suggestions")}</p>
+            <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+              {suggestions.map((s) => (
+                <li key={s.path}>
+                  <a href={docsPath(s.path)} className="text-body1 text-link underline-offset-2 hover:text-link-hover hover:underline">
+                    {s.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </StatusPage>
+    </div>
   );
 }

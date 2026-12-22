@@ -40,6 +40,15 @@ Every pack can also run with no effect.
    - Mouse cursors (`cursor.ts`): the arrow and the hand in the theme's colors with the pack's mark. The page still
      decides which one shows (`default` and `auto` outside text get the arrow, `pointer` the hand); text, resize, grab,
      not-allowed and the rest stay native. Mouse only, Sakura brand only, off in high contrast and forced colors.
+   - Click effect (`burst.ts`): six of the pack's marks spring out where the primary button goes down and fade in about
+     600 ms. Off with reduced motion, in high contrast and forced colors, and on fields that take input.
+   - Favicon (`favicon.ts`): the site icon with the pack's mark on a badge; the original returns when the theme ends.
+   - 404 page: the pack's crest, faint, behind the 404 code. Scrollbar: the theme's brand color (Sakura brand only).
+   - The dashboard can turn the cursors and the click effect off per theme: `decor: { cursor, clickBurst }` in the
+     manifest, both on when missing (#537).
+   - Readers can turn all of it off in the appearance menu ("Seasonal decorations", #533). The choice is kept in
+     localStorage (`SEASONAL_OFF_KEY`), the `index.html` bootstrap honours it before first paint, and switching back on
+     needs no reload. The dashboard preview ignores it.
 6. Colors follow the theme across the whole site, but only while the reader keeps the Sakura brand: the manifest's
    `brand` replaces the brand ramp, and the page background takes the palette's `surface` in light mode and a touch of
    its `accent` in dark mode (`seasonalShellCss` in `runtime.ts`, repeated in the `index.html` bootstrap so the first
@@ -196,6 +205,15 @@ xem bảng ở phần tiếng Anh. Pack nào cũng chạy được khi tắt hi�
    - Con trỏ chuột (`cursor.ts`): mũi tên và bàn tay theo màu theme, kèm dấu của pack. Trang vẫn quyết định hiện loại
      nào (`default` và `auto` ngoài chữ thành mũi tên, `pointer` thành bàn tay); con trỏ chữ, kéo giãn, kéo, cấm và các
      loại khác giữ nguyên của hệ thống. Chỉ với chuột, chỉ với brand Sakura, tắt ở high contrast và forced colors.
+   - Hiệu ứng khi bấm (`burst.ts`): sáu dấu của pack bung ra tại chỗ bấm chuột chính rồi mờ dần trong khoảng 600 ms.
+     Tắt khi giảm chuyển động, ở high contrast và forced colors, và khi bấm vào ô nhập liệu.
+   - Favicon (`favicon.ts`): icon của site kèm dấu của pack trên một huy hiệu nhỏ; hết theme thì trả icon gốc.
+   - Trang 404: hình chính của pack mờ phía sau số 404. Thanh cuộn: màu brand của theme (chỉ với brand Sakura).
+   - Dashboard tắt được con trỏ và hiệu ứng khi bấm cho từng theme: `decor: { cursor, clickBurst }` trong manifest,
+     thiếu thì cả hai đều bật (#537).
+   - Người đọc tắt được tất cả trong menu Giao diện ("Trang trí theo mùa", #533). Lựa chọn lưu trong localStorage
+     (`SEASONAL_OFF_KEY`), bootstrap trong `index.html` tôn trọng nó trước lần vẽ đầu, bật lại không cần tải lại trang.
+     Khung preview của dashboard không bị ảnh hưởng.
 6. Màu đi theo theme trên toàn site, nhưng chỉ khi người đọc giữ brand Sakura: `brand` trong manifest thay dải màu brand,
    nền trang lấy `surface` của palette ở chế độ sáng và một chút `accent` ở chế độ tối (`seasonalShellCss` trong
    `runtime.ts`, lặp lại trong đoạn bootstrap của `index.html` để lần vẽ đầu đã có). Brand người đọc tự chọn luôn được

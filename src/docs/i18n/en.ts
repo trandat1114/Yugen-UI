@@ -43,6 +43,7 @@ export const en: Record<MessageKey, string> = {
   "appearance.light": "Light",
   "appearance.dark": "Dark",
   "appearance.brand": "Brand",
+  "appearance.seasonal": "Seasonal decorations",
 
   // Sidebar
   "sidebar.search": "Search",

@@ -15,9 +15,11 @@ export interface SeasonalState {
   focus: "hero" | "chapter" | null;
   /** Bumped on each preview update so one-time reveals can replay. */
   revision: number;
+  /** The reader turned seasonal decorations off in the appearance menu (#533). */
+  off: boolean;
 }
 
-const INITIAL: SeasonalState = { entry: null, source: null, motion: "normal", focus: null, revision: 0 };
+const INITIAL: SeasonalState = { entry: null, source: null, motion: "normal", focus: null, revision: 0, off: false };
 let state = INITIAL;
 const listeners = new Set<() => void>();
 
