@@ -1,6 +1,6 @@
 {
   "$comment": "Dependency policy of yugen-ui, checked by scripts/check-deps.mjs (#383). maxPackages: packages installed with yugen-ui, lowered when one goes away. allow: accepted findings, each with a reason and a review date. CONTRIBUTING.md > Dependencies.",
-  "maxPackages": 65,
+  "maxPackages": 60,
   "allow": [
     {
       "name": "detect-node-es",
@@ -35,12 +35,6 @@
     {
       "name": "cmdk",
       "reason": "Published without provenance. Only Command still uses it: Combobox, TagPicker and TimePicker moved to the own listbox (#351).",
-      "review": "2027-02-01",
-      "rules": ["provenance"]
-    },
-    {
-      "name": "react-resizable-panels",
-      "reason": "Published without provenance. Only Resizable uses it; an own splitter is planned (#356).",
       "review": "2027-02-01",
       "rules": ["provenance"]
     }

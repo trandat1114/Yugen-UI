@@ -911,12 +911,6 @@ export const SSR_CASES: SsrCase[] = [
   },
   {
     name: "Resizable (persistKey)",
-    knownServerWarnings: [
-      {
-        pattern: layoutEffectWarningAt("PersistedPanelGroup"),
-        reason: "useDefaultLayout của react-resizable-panels v4 gọi useLayoutEffect trực tiếp",
-      },
-    ],
     render: () => (
       <ResizablePanelGroup orientation="horizontal" persistKey="ssr-layout">
         <ResizablePanel id="a" defaultSize="40%">

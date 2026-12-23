@@ -200,8 +200,9 @@ const allowed = new Set([...Object.keys(pkg.dependencies ?? {}), ...Object.keys(
 const packageOf = (spec) => spec.split("/").slice(0, spec.startsWith("@") ? 2 : 1).join("/");
 // Same specifier forms as scripts/alias-dts.mjs; comment lines (JSDoc examples) do not count.
 const SPECIFIER = /(?:\bfrom\s*|\bimport\s*\(\s*|^[ \t]*import\s+|\bdeclare\s+module\s+)["']([^"'\n]+)["']/gm;
-// Libraries whose types must not reach the public API (#371): replacing them (#356) would otherwise be a breaking change.
-const PRIVATE_TYPES = new Set(["react-resizable-panels"]);
+// Libraries whose types must not reach the public API (#371): replacing them would otherwise be a breaking change.
+// react-resizable-panels left with the own splitter (#356).
+const PRIVATE_TYPES = new Set([]);
 const files = fs.readdirSync(dist, { recursive: true }).map((f) => path.join(dist, f));
 for (const file of files.filter((f) => f.endsWith(".d.ts"))) {
   const text = fs.readFileSync(file, "utf8");

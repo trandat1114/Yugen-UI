@@ -212,8 +212,8 @@ export default function Page() {
           <P>
             Yugen UI is made by <AuthorLink className="text-link hover:text-link-hover" />. The token structure and component behavior are
             inspired by <A href="https://fluent2.microsoft.design/">Microsoft Fluent 2</A>; the source distribution model comes from{" "}
-            <A href="https://ui.shadcn.com/">shadcn/ui</A>. Complex behavior builds on Radix UI, cmdk, react-day-picker and
-            react-resizable-panels. Icons: Fluent System Icons (MIT).
+            <A href="https://ui.shadcn.com/">shadcn/ui</A>. Complex behavior builds on Radix UI, cmdk and react-day-picker;
+            Resizable's props follow react-resizable-panels. Icons: Fluent System Icons (MIT).
           </P>
           <MessageBar intent="info" title="Not a Microsoft product." className="max-w-3xl">
             The Sakura palette, gradients and brand ramp are defined by Yugen UI.

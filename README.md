@@ -196,8 +196,8 @@ Then use `<YugenProvider brand="ocean">` (or `data-brand="ocean"`).
 
 Set `dir="rtl"` on `YugenProvider` (or on `<html>`). Components only use logical properties
 (`ms/me/ps/pe/start/end`), directional icons flip automatically, keyboard navigation follows the direction and
-slide animations reverse via the `--yugen-dir` variable. Known limitation: horizontal `Resizable` groups keep an LTR
-layout because `react-resizable-panels` measures the physical X axis.
+slide animations reverse via the `--yugen-dir` variable. Horizontal `Resizable` groups run right to left as well
+(`mirrorInRtl={false}` keeps the LTR layout).
 
 ## Copy-paste mode
 
@@ -362,7 +362,7 @@ works: [CONTRIBUTING.md › Contributor credit](./CONTRIBUTING.md#contributor-cr
 Inspired by [Microsoft Fluent 2](https://fluent2.microsoft.design/) and [shadcn/ui](https://ui.shadcn.com/).
 Not affiliated with or endorsed by Microsoft. Icons: [Fluent System Icons](https://github.com/microsoft/fluentui-system-icons) (MIT).
 Behaviour primitives: [Radix UI](https://www.radix-ui.com/), [cmdk](https://cmdk.paco.me/),
-[React DayPicker](https://daypicker.dev/), [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels).
+[React DayPicker](https://daypicker.dev/). Resizable's props follow [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels).
 
 ## License
 
@@ -523,7 +523,7 @@ Sau đó dùng `<YugenProvider brand="ocean">` (hoặc `data-brand="ocean"`).
 
 Đặt `dir="rtl"` trên `YugenProvider` (hoặc `<html>`). Component chỉ dùng thuộc tính logic (`ms/me/ps/pe/start/end`),
 icon chỉ hướng tự lật, điều hướng bàn phím theo hướng chữ, animation trượt tự đảo chiều qua biến `--yugen-dir`.
-Giới hạn đã biết: nhóm `Resizable` ngang giữ bố cục LTR vì `react-resizable-panels` đo theo trục X vật lý.
+Nhóm `Resizable` ngang cũng chạy từ phải sang trái (`mirrorInRtl={false}` giữ bố cục LTR).
 
 ### Chế độ copy-paste
 
@@ -664,7 +664,7 @@ Những người đã đóng góp: ảnh ở mục [Contributors](#contributors)
 ### Ghi công
 
 Lấy cảm hứng từ Microsoft Fluent 2 và shadcn/ui. Không liên kết và không được Microsoft bảo trợ. Icon: Fluent System
-Icons (MIT). Primitive hành vi: Radix UI, cmdk, React DayPicker, react-resizable-panels.
+Icons (MIT). Primitive hành vi: Radix UI, cmdk, React DayPicker. Props của Resizable theo react-resizable-panels.
 
 ### Giấy phép
 
