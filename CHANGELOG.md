@@ -393,6 +393,8 @@ with a user-facing change adds one with `npx changeset`, and `npx changeset vers
 - Documentation site.
 
 [Unreleased]: https://github.com/trandat1114/Yugen-UI/compare/v0.11.1...HEAD
+[1.0.0]: https://github.com/trandat1114/Yugen-UI/releases/tag/v1.0.0
+[0.17.6]: https://github.com/trandat1114/Yugen-UI/releases/tag/v0.17.6
 [0.17.5]: https://github.com/trandat1114/Yugen-UI/releases/tag/v0.17.5
 [0.16.0]: https://github.com/trandat1114/Yugen-UI/releases/tag/v0.16.0
 [0.15.0]: https://github.com/trandat1114/Yugen-UI/releases/tag/v0.15.0
