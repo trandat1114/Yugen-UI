@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, Card, Input, MessageBar, Slider } from "@/components/ui";
 
-export const meta = { title: "Payout threshold", description: "Set a minimum amount with a Slider and a note", order: 3 };
+export const meta = { title: "Payout threshold", description: "Set a minimum amount with a Slider and a note", order: 3, category: "app" };
 
 const format = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 

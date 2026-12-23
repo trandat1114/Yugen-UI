@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, Card, Field, Radio, RadioGroup, Textarea, toast } from "@/components/ui";
 
-export const meta = { title: "Send feedback", description: "Form with RadioGroup, Textarea and validation", order: 9 };
+export const meta = { title: "Send feedback", description: "Form with RadioGroup, Textarea and validation", order: 9, category: "app" };
 
 export default function FeedbackBlock() {
   const [topic, setTopic] = useState("feature");

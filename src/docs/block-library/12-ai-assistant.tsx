@@ -14,6 +14,7 @@ export const meta = {
   title: "AI assistant",
   description: "MessageScroller, ChatComposer and Trace showing each step the agent takes",
   order: 12,
+  category: "app",
 };
 
 interface Step {

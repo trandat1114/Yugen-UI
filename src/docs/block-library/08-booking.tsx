@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button, Card, ToggleGroup, ToggleGroupItem } from "@/components/ui";
 import { Calendar } from "@/components/ui/dates";
 
-export const meta = { title: "Book an appointment", description: "Calendar with a ToggleGroup for time slots", order: 8 };
+export const meta = { title: "Book an appointment", description: "Calendar with a ToggleGroup for time slots", order: 8, category: "app" };
 
 const SLOTS = ["09:00", "10:30", "13:00", "14:30", "16:00", "17:30"];
 

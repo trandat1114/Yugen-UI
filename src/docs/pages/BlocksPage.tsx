@@ -1,19 +1,26 @@
 import * as React from "react";
-import { Code16Regular, Eye16Regular } from "@fluentui/react-icons";
+import { ArrowDownload16Regular, Code16Regular, Eye16Regular } from "@fluentui/react-icons";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { useIsomorphicLayoutEffect } from "@/components/ui/_internal/useIsomorphicLayoutEffect";
 import { PageHeader } from "../blocks";
 import { CodeBlock, CopyButton } from "../CodeBlock";
 import { useLocale } from "../i18n";
+import { GITHUB_REGISTRY } from "../install";
 
 export interface BlockMeta {
   title: string;
   description: string;
   /** Thứ tự hiển thị (nhỏ trước). */
   order: number;
+  /** Nhóm lọc trên trang Blocks và `categories` của item registry (scripts/build-registry.mjs). */
+  category: BlockCategory;
   /** Block rộng (nhiều thẻ con): chiếm 2 cột khi lưới có từ 2 cột. */
   wide?: boolean;
 }
+
+export const BLOCK_CATEGORIES = ["marketing", "app", "commerce"] as const;
+export type BlockCategory = (typeof BLOCK_CATEGORIES)[number];
 
 export type BlockModule = { default: React.ComponentType; meta: BlockMeta };
 
@@ -39,12 +46,27 @@ export const META_VI: Record<string, Pick<BlockMeta, "title" | "description">> =
 };
 
 const fileOf = (path: string) => path.replace(/^.*\/(.+)\.tsx$/, "$1");
+/** "../block-library/01-login.tsx" → "login": the registry item is block-login (scripts/build-registry.mjs). */
+export const blockSlug = (path: string) => fileOf(path).replace(/^\d+-/, "");
+
+const CATEGORY_LABEL: Record<BlockCategory, { en: string; vi: string }> = {
+  marketing: { en: "Marketing", vi: "Marketing" },
+  app: { en: "Application", vi: "Ứng dụng" },
+  commerce: { en: "Commerce", vi: "Thương mại" },
+};
+
+/** The file as `yugen add` writes it in an app on the yugen-ui package: no `meta`, imports from the package. */
+export const appSource = (source: string) =>
+  source
+    .replace(/^export const meta = \{[^\n]*\};[ \t]*\r?\n(?:\r?\n)*|^export const meta = \{\r?\n[\s\S]*?\r?\n\};[ \t]*\r?\n(?:\r?\n)*/m, "")
+    .replace(/(["'])@\/components\/ui\/dates\1/g, '"yugen-ui/dates"')
+    .replace(/(["'])@\/components\/ui\1/g, '"yugen-ui"');
 
 export type Block = { path: string; meta: BlockMeta; Component: React.ComponentType; source: string };
 
 export const toBlocks = (modules: Record<string, BlockModule>, sources: Record<string, string>): Block[] =>
   Object.entries(modules)
-    .map(([path, mod]) => ({ path, meta: mod.meta, Component: mod.default, source: sources[path] ?? "" }))
+    .map(([path, mod]) => ({ path, meta: mod.meta, Component: mod.default, source: appSource(sources[path] ?? "") }))
     .filter((b) => b.meta)
     .sort((a, b) => a.meta.order - b.meta.order);
 
@@ -80,17 +102,59 @@ function useBlocks(): { blocks: Block[]; lang?: string } {
   throw preloadBlocksVi();
 }
 
-function BlockCard({ path, meta, Component, source, lang }: Block & { lang?: string }) {
-  const [mode, setMode] = React.useState<"preview" | "code">("preview");
+const MODES = [
+  { mode: "preview", icon: <Eye16Regular />, en: "Preview", vi: "Xem trước" },
+  { mode: "code", icon: <Code16Regular />, en: "Code", vi: "Mã" },
+  { mode: "install", icon: <ArrowDownload16Regular />, en: "Install", vi: "Cài đặt" },
+] as const;
+
+function InstallPanel({ slug }: { slug: string }) {
+  const { locale } = useLocale();
+  const en = locale === "en";
+  const name = `block-${slug}`;
+  return (
+    <div className="flex flex-col gap-3 p-4">
+      <div className="flex flex-col gap-1.5">
+        <h3 className="text-caption1 font-semibold text-foreground-2">Yugen CLI</h3>
+        <CodeBlock code={`npx @yugen-ui/cli@latest add ${name}`} />
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <h3 className="text-caption1 font-semibold text-foreground-2">shadcn CLI</h3>
+        <CodeBlock code={`npx shadcn@latest add ${GITHUB_REGISTRY}/${name}`} />
+      </div>
+      <p className="text-caption1 text-foreground-3">
+        {en ? (
+          <>
+            Writes <code className="font-mono">components/blocks/{slug}.tsx</code>. In an app on the yugen-ui package it imports from
+            the package; with copied source the components it uses are copied too.
+          </>
+        ) : (
+          <>
+            Ghi file <code className="font-mono">components/blocks/{slug}.tsx</code>. App dùng gói yugen-ui thì import từ gói; app chép
+            mã nguồn thì các component nó dùng được chép kèm.
+          </>
+        )}
+      </p>
+    </div>
+  );
+}
+
+function BlockCard({ path, meta, Component, source, lang, hidden }: Block & { lang?: string; hidden?: boolean }) {
+  const [mode, setMode] = React.useState<(typeof MODES)[number]["mode"]>("preview");
   const { locale } = useLocale();
   const vi = locale === "vi" ? META_VI[fileOf(path)] : undefined;
   const { title, description } = vi ?? meta;
+  const slug = blockSlug(path);
 
   return (
     <article
+      id={slug}
+      data-block={slug}
+      hidden={hidden}
       className={cn(
-        "flex min-w-0 flex-col self-start overflow-hidden rounded-3xlarge border border-stroke-2 bg-background-1 shadow-2 [contain-intrinsic-size:auto_none_auto_28rem] [content-visibility:auto] has-[.fixed]:[content-visibility:visible]",
+        "flex min-w-0 scroll-mt-24 flex-col self-start overflow-hidden rounded-3xlarge border border-stroke-2 bg-background-1 shadow-2 [contain-intrinsic-size:auto_none_auto_28rem] [content-visibility:auto] has-[.fixed]:[content-visibility:visible]",
         meta.wide && "lg:col-span-2",
+        hidden && "hidden",
       )}
     >
       <header className="flex items-center justify-between gap-3 border-b border-stroke-2 px-4 py-2">
@@ -100,21 +164,21 @@ function BlockCard({ path, meta, Component, source, lang }: Block & { lang?: str
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <div className="inline-flex rounded-medium bg-background-3 p-0.5" role="tablist" aria-label={locale === "en" ? "View" : "Chế độ xem"}>
-            {(["preview", "code"] as const).map((m) => (
+            {MODES.map((m) => (
               <button
-                key={m}
+                key={m.mode}
                 type="button"
                 role="tab"
-                aria-selected={mode === m}
-                onClick={() => setMode(m)}
-                aria-label={m === "preview" ? "Preview" : "Code"}
-                title={m === "preview" ? "Preview" : "Code"}
+                aria-selected={mode === m.mode}
+                onClick={() => setMode(m.mode)}
+                aria-label={m[locale === "en" ? "en" : "vi"]}
+                title={m[locale === "en" ? "en" : "vi"]}
                 className={cn(
                   "inline-flex size-6 items-center justify-center rounded-small transition-colors duration-faster",
-                  mode === m ? "bg-background-1 text-foreground-1 shadow-2" : "text-foreground-3 hover:text-foreground-1",
+                  mode === m.mode ? "bg-background-1 text-foreground-1 shadow-2" : "text-foreground-3 hover:text-foreground-1",
                 )}
               >
-                {m === "preview" ? <Eye16Regular /> : <Code16Regular />}
+                {m.icon}
               </button>
             ))}
           </div>
@@ -127,8 +191,10 @@ function BlockCard({ path, meta, Component, source, lang }: Block & { lang?: str
             <Component />
           </div>
         </div>
-      ) : (
+      ) : mode === "code" ? (
         <CodeBlock code={source} bare className="max-h-140 overflow-auto" />
+      ) : (
+        <InstallPanel slug={slug} />
       )}
     </article>
   );
@@ -170,6 +236,7 @@ export function BlocksPage() {
   const en = locale === "en";
   const gridRef = React.useRef<HTMLDivElement>(null);
   useMasonry(gridRef);
+  const [category, setCategory] = React.useState<"all" | BlockCategory>("all");
   return (
     <div className="pb-8">
       <PageHeader
@@ -177,28 +244,44 @@ export function BlocksPage() {
         title="Blocks"
         lead={
           en
-            ? "Ready-made UI sections built from Yugen UI components: sign-in, settings, stats, lists. Copy a whole block into your project, then change the content."
-            : "Các cụm giao diện ghép sẵn từ component của Yugen UI — đăng nhập, cài đặt, thống kê, danh sách… Copy nguyên khối vào dự án rồi chỉnh nội dung."
+            ? "Ready-made sections built from Yugen UI components, for marketing pages, apps and stores. Add one with the CLI or copy its code, then change the content."
+            : "Các cụm giao diện ghép sẵn từ component của Yugen UI, cho trang giới thiệu, ứng dụng và cửa hàng. Thêm bằng CLI hoặc copy mã rồi chỉnh nội dung."
         }
       >
         {en ? (
           <>
-            Each block is one file in <code className="font-mono text-caption1">src/docs/block-library/</code>. The Code tab shows that
-            file&apos;s source.
+            Each block is one file. The Code tab shows it as it lands in an app on the yugen-ui package; the Install tab has the command
+            that writes it to <code className="font-mono text-caption1">components/blocks/</code>.
           </>
         ) : (
           <>
-            Mỗi block là một file trong <code className="font-mono text-caption1">src/docs/block-library/</code>. Tab “Code” hiển thị đúng
-            mã nguồn của file đó.
+            Mỗi block là một file. Tab “Mã” hiển thị file đó như trong app dùng gói yugen-ui; tab “Cài đặt” có lệnh ghi nó vào{" "}
+            <code className="font-mono text-caption1">components/blocks/</code>.
           </>
         )}
       </PageHeader>
+      <ToggleGroup
+        type="single"
+        value={category}
+        onValueChange={(v) => v && setCategory(v as typeof category)}
+        aria-label={en ? "Category" : "Nhóm"}
+        className="mb-5 flex-wrap"
+      >
+        <ToggleGroupItem value="all">
+          {en ? "All" : "Tất cả"} <span className="text-foreground-3">{blocks.length}</span>
+        </ToggleGroupItem>
+        {BLOCK_CATEGORIES.map((c) => (
+          <ToggleGroupItem key={c} value={c}>
+            {CATEGORY_LABEL[c][en ? "en" : "vi"]} <span className="text-foreground-3">{blocks.filter((b) => b.meta.category === c).length}</span>
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
       <div
         ref={gridRef}
         className="grid grid-flow-row-dense gap-5 lg:grid-cols-2 2xl:grid-cols-3 data-masonry:auto-rows-1 data-masonry:gap-y-0"
       >
         {blocks.map((b) => (
-          <BlockCard key={b.path} {...b} lang={lang} />
+          <BlockCard key={b.path} {...b} lang={lang} hidden={category !== "all" && b.meta.category !== category} />
         ))}
       </div>
     </div>

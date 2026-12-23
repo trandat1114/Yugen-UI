@@ -14,7 +14,7 @@ import {
   readTsconfigAlias,
 } from "./project.js";
 import { Registry, depName, findItem, itemName, npmDependencies, resolveTree, suggest } from "./registry.js";
-import { rewriteImports, stripUseClient, targetPath, transformFile } from "./transform.js";
+import { rewriteImports, stripUseClient, targetPath, toPackageImports, transformFile } from "./transform.js";
 
 describe("project", () => {
   it("detects the framework from dependencies", () => {
@@ -97,6 +97,42 @@ describe("transform", () => {
     );
     expect(targetPath({ path: "registry/yugen/lib/cn.ts", type: "registry:lib" }, paths)).toBe("src/lib/cn.ts");
     expect(targetPath({ path: "registry/yugen/styles/yugen.css", type: "registry:file" }, paths)).toBeNull();
+    const block = { path: "registry/yugen/blocks/login.tsx", type: "registry:component" };
+    expect(targetPath(block, paths)).toBe("src/components/blocks/login.tsx");
+    expect(targetPath(block, { ...paths, blocks: "src/sections" })).toBe("src/sections/login.tsx");
+    expect(() => targetPath({ ...block, path: "registry/yugen/blocks/../x.tsx" }, paths)).toThrow(CliError);
+  });
+
+  it("turns the component imports of a block into package imports, one per entry", () => {
+    const code = [
+      'import { useState } from "react";',
+      'import { Button } from "@/components/ui/Button/Button";',
+      'import { Card, CardHeader } from "@/components/ui/Card/Card";',
+      'import { Calendar } from "@/components/ui/Calendar/Calendar";',
+      'import { Trace, type TraceStatus } from "@/components/ui/Trace/Trace";',
+      'import { cn } from "@/lib/cn";',
+      "",
+      "export default function B() {}",
+      "",
+    ].join("\n");
+    const map = {
+      "@/components/ui/Button/Button": "yugen-ui",
+      "@/components/ui/Card/Card": "yugen-ui",
+      "@/components/ui/Calendar/Calendar": "yugen-ui/dates",
+      "@/components/ui/Trace/Trace": "yugen-ui",
+      "@/lib/cn": "yugen-ui",
+    };
+    expect(toPackageImports(code, map)).toBe(
+      [
+        'import { useState } from "react";',
+        'import { Button, Card, CardHeader, Trace, type TraceStatus, cn } from "yugen-ui";',
+        'import { Calendar } from "yugen-ui/dates";',
+        "",
+        "export default function B() {}",
+        "",
+      ].join("\n"),
+    );
+    expect(toPackageImports(code, {})).toBe(code);
   });
 
   it("refuses registry paths that leave the target directory", () => {
@@ -136,6 +172,9 @@ describe("registry", () => {
     expect(findItem(index, "YugenProvider")?.name).toBe("yugen-provider");
     expect(findItem(index, "cn")?.name).toBe("cn");
     expect(findItem(index, "theme")).toBeNull();
+    expect(findItem(index, "block/login")?.name).toBe("block-login");
+    // Blocks only by name: "Sign in" is a title, not a component.
+    expect(findItem(index, "sign-in")).toBeNull();
     expect(suggest(index, "buton")).toContain("button");
     expect(itemName("https://x.dev/r/data-grid.json")).toBe("data-grid");
     expect(depName("@radix-ui/react-slot@^1.1.1")).toBe("@radix-ui/react-slot");

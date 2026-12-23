@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Badge, Card, ProgressBar, Slider } from "@/components/ui";
 
-export const meta = { title: "Project progress", description: "A Slider drives a ProgressBar that turns success when complete", order: 16 };
+export const meta = { title: "Project progress", description: "A Slider drives a ProgressBar that turns success when complete", order: 16, category: "app" };
 
 export default function ProjectProgressBlock() {
   const [value, setValue] = useState([64]);

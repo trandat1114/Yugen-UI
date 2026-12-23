@@ -7,6 +7,7 @@ import { CONFIG_FILE } from "../lib/constants.js";
 import { tmpDir, viteProject, writeFiles, writeRegistry } from "../test/fixtures.js";
 import { add } from "./add.js";
 import { create, loadTemplates, toPackageName } from "./create.js";
+import { diff } from "./diff.js";
 import { compareVersions, diagnose } from "./doctor.js";
 import { init } from "./init.js";
 import { list } from "./list.js";
@@ -209,6 +210,37 @@ describe("init --mode source + add", () => {
     await init({ cwd, mode: "package", install: false }, ctx);
     await add({ cwd, names: ["button"] }, ctx);
     expect(fs.existsSync(path.join(cwd, "src/components"))).toBe(false);
+  });
+
+  it("adds a block with the components it uses, in source mode", async () => {
+    const registry = writeRegistry();
+    const cwd = viteProject();
+    await init({ cwd, mode: "source", registry, install: false }, ctx);
+    await add({ cwd, names: ["block-login"], registry, install: false }, ctx);
+    const block = read(cwd, "src/components/blocks/login.tsx");
+    expect(block).not.toContain("use client");
+    expect(block).toContain('import { Button } from "@/components/ui/Button/Button";');
+    expect(fs.existsSync(path.join(cwd, "src/components/ui/Button/Button.tsx"))).toBe(true);
+
+    const rows = (await list({ cwd, registry, json: true, blocks: true })) as { name: string; installed: boolean; categories: string[] }[];
+    expect(rows).toMatchObject([{ name: "block-login", installed: true, categories: ["app"] }]);
+    await expect(diff({ cwd, names: ["block-login"], registry })).rejects.toThrow(/is a block/);
+    await expect(add({ cwd, names: ["block-logn"], registry }, ctx)).rejects.toSatisfy(
+      (e) => e instanceof CliError && /Unknown block/.test(e.message) && /block-login/.test(e.hint ?? ""),
+    );
+  });
+
+  it("writes a block with yugen-ui imports in package mode", async () => {
+    const registry = writeRegistry();
+    const cwd = viteProject();
+    await init({ cwd, mode: "package", install: false }, ctx);
+    await add({ cwd, names: ["block/login"], registry, install: false }, ctx);
+    const block = read(cwd, "src/components/blocks/login.tsx");
+    expect(block).toBe(
+      'import { useState } from "react";\nimport { Mail20Regular } from "@fluentui/react-icons";\nimport { Button, Spinner } from "yugen-ui";\n\nexport default function LoginBlock() {\n  return [useState, Mail20Regular, Button, Spinner];\n}\n',
+    );
+    expect(fs.existsSync(path.join(cwd, "src/components/ui"))).toBe(false);
+    await expect(add({ cwd, names: ["block-button"], registry }, ctx)).rejects.toThrow(/Unknown block/);
   });
 });
 

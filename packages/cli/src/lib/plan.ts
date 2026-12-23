@@ -2,7 +2,7 @@ import path from "node:path";
 import type { SourceConfig } from "./config.js";
 import { CliError } from "./errors.js";
 import { exists, readText, sameText } from "./fs.js";
-import { findItem, resolveTree, suggest, type Registry, type RegistryIndex, type RegistryItem } from "./registry.js";
+import { findItem, isBlock, resolveTree, suggest, type Registry, type RegistryIndex, type RegistryItem } from "./registry.js";
 import { targetPath, transformFile } from "./transform.js";
 
 /** Một file của registry so với bản trong dự án. */
@@ -50,6 +50,9 @@ export function namesInProject(index: RegistryIndex, inputs: string[], cwd: stri
   const installed = installedItems(index, cwd, config);
   if (!inputs.length) return installed;
   const names = resolveNames(index, inputs);
+  const block = index.items.find((i) => isBlock(i) && names.includes(i.name));
+  if (block)
+    throw new CliError(`${block.name} is a block: once added, the file is your code, so diff and update leave it alone.`, "To start over from the registry: yugen add <block> --overwrite.");
   const missing = names.filter((n) => !installed.includes(n));
   if (missing.length) onMissing(missing);
   return names.filter((n) => installed.includes(n));

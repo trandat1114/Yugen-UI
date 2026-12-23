@@ -3015,6 +3015,580 @@
       ]
     },
     {
+      "name": "block-login",
+      "type": "registry:block",
+      "title": "Sign in",
+      "description": "Sign-in form with email, password and SSO",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/checkbox",
+        "trandat1114/Yugen-UI/input"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/Checkbox/Checkbox": "yugen-ui",
+          "@/components/ui/Input/Input": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/login.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/login.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-stats",
+      "type": "registry:block",
+      "title": "Stats",
+      "description": "KPI cards with trends and a mini bar chart",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/badge",
+        "trandat1114/Yugen-UI/card"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Badge/Badge": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/stats.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/stats.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-payout",
+      "type": "registry:block",
+      "title": "Payout threshold",
+      "description": "Set a minimum amount with a Slider and a note",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/input",
+        "trandat1114/Yugen-UI/message-bar",
+        "trandat1114/Yugen-UI/slider"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/Input/Input": "yugen-ui",
+          "@/components/ui/MessageBar/MessageBar": "yugen-ui",
+          "@/components/ui/Slider/Slider": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/payout.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/payout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-team",
+      "type": "registry:block",
+      "title": "Team members",
+      "description": "Invite members and set roles with a Menu",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/avatar",
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/input",
+        "trandat1114/Yugen-UI/menu"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Avatar/Avatar": "yugen-ui",
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/Input/Input": "yugen-ui",
+          "@/components/ui/Menu/Menu": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/team.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/team.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-preferences",
+      "type": "registry:block",
+      "title": "Preferences",
+      "description": "Account settings with Select, Switch and Toast",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/divider",
+        "trandat1114/Yugen-UI/field",
+        "trandat1114/Yugen-UI/select",
+        "trandat1114/Yugen-UI/switch",
+        "trandat1114/Yugen-UI/toast"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/Divider/Divider": "yugen-ui",
+          "@/components/ui/Field/Field": "yugen-ui",
+          "@/components/ui/Select/Select": "yugen-ui",
+          "@/components/ui/Switch/Switch": "yugen-ui",
+          "@/components/ui/Toast/Toast": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/preferences.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/preferences.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-transactions",
+      "type": "registry:block",
+      "title": "Recent transactions",
+      "description": "A List with icons, descriptions and amounts",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/badge",
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/list"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Badge/Badge": "yugen-ui",
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/List/List": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/transactions.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/transactions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-savings",
+      "type": "registry:block",
+      "title": "Savings goal",
+      "description": "Track progress with a ProgressBar",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/progress-bar"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/ProgressBar/ProgressBar": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/savings.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/savings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-booking",
+      "type": "registry:block",
+      "title": "Book an appointment",
+      "description": "Calendar with a ToggleGroup for time slots",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/calendar",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/toggle-group"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Calendar/Calendar": "yugen-ui/dates",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/ToggleGroup/ToggleGroup": "yugen-ui"
+        },
+        "packageDependencies": [
+          "react-day-picker@^10.0.2"
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/booking.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/booking.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-feedback",
+      "type": "registry:block",
+      "title": "Send feedback",
+      "description": "Form with RadioGroup, Textarea and validation",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/field",
+        "trandat1114/Yugen-UI/radio-group",
+        "trandat1114/Yugen-UI/textarea",
+        "trandat1114/Yugen-UI/toast"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/Field/Field": "yugen-ui",
+          "@/components/ui/RadioGroup/RadioGroup": "yugen-ui",
+          "@/components/ui/Textarea/Textarea": "yugen-ui",
+          "@/components/ui/Toast/Toast": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/feedback.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/feedback.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-empty-inbox",
+      "type": "registry:block",
+      "title": "Empty inbox",
+      "description": "Filter tabs with an Empty state that has an action",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/empty",
+        "trandat1114/Yugen-UI/tabs"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/Empty/Empty": "yugen-ui",
+          "@/components/ui/Tabs/Tabs": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/empty-inbox.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/empty-inbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-analytics",
+      "type": "registry:block",
+      "title": "Analytics",
+      "description": "KPIs, trends, rankings and shares, with one time filter for every card",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/chart",
+        "trandat1114/Yugen-UI/toggle-group"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/Chart/Chart": "yugen-ui",
+          "@/components/ui/ToggleGroup/ToggleGroup": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/analytics.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/analytics.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-ai-assistant",
+      "type": "registry:block",
+      "title": "AI assistant",
+      "description": "MessageScroller, ChatComposer and Trace showing each step the agent takes",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/message-scroller",
+        "trandat1114/Yugen-UI/trace"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/MessageScroller/MessageScroller": "yugen-ui",
+          "@/components/ui/Trace/Trace": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/ai-assistant.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/ai-assistant.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-newsletter",
+      "type": "registry:block",
+      "title": "Newsletter sign-up",
+      "description": "Labeled email Field with a hint, a Switch and a confirmation toast",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/field",
+        "trandat1114/Yugen-UI/input",
+        "trandat1114/Yugen-UI/switch",
+        "trandat1114/Yugen-UI/toast"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/Field/Field": "yugen-ui",
+          "@/components/ui/Input/Input": "yugen-ui",
+          "@/components/ui/Switch/Switch": "yugen-ui",
+          "@/components/ui/Toast/Toast": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/newsletter.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/newsletter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-quantity",
+      "type": "registry:block",
+      "title": "Quantity picker",
+      "description": "Labeled ButtonGroup to add / remove, with min / max limits and aria-live",
+      "categories": [
+        "commerce"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/button-group",
+        "trandat1114/Yugen-UI/card"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/ButtonGroup/ButtonGroup": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/quantity.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/quantity.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-welcome-dialog",
+      "type": "registry:block",
+      "title": "Welcome dialog",
+      "description": "Dialog that keeps focus inside, closes with Esc and returns focus to its trigger",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/dialog",
+        "trandat1114/Yugen-UI/toast"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/Dialog/Dialog": "yugen-ui",
+          "@/components/ui/Toast/Toast": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/welcome-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/welcome-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-project-progress",
+      "type": "registry:block",
+      "title": "Project progress",
+      "description": "A Slider drives a ProgressBar that turns success when complete",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/badge",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/progress-bar",
+        "trandat1114/Yugen-UI/slider"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Badge/Badge": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/ProgressBar/ProgressBar": "yugen-ui",
+          "@/components/ui/Slider/Slider": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/project-progress.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/project-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-online-team",
+      "type": "registry:block",
+      "title": "Who's online",
+      "description": "Persona with presence and an AvatarGroup that compacts large groups",
+      "categories": [
+        "app"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/avatar-group",
+        "trandat1114/Yugen-UI/badge",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/persona"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/AvatarGroup/AvatarGroup": "yugen-ui",
+          "@/components/ui/Badge/Badge": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/Persona/Persona": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/online-team.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/online-team.tsx"
+        }
+      ]
+    },
+    {
       "name": "all",
       "type": "registry:item",
       "title": "All Yugen UI components",

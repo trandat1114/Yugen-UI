@@ -12,14 +12,15 @@
  *     theme-next             — registry:file  → app/yugen.css cạnh app/globals.css (Next.js App Router, React Router)
  *     cn                     — registry:lib   → lib/cn.ts
  *     <component>            — registry:ui    → components/ui/<Name>/*.tsx (giữ nguyên thư mục để import tương đối chạy)
+ *     block-<slug>           — registry:block → components/blocks/<slug>.tsx (src/docs/block-library, #163)
  *     all                    — mọi component một lần
  *
  * Component KHÔNG phụ thuộc theme: đường dẫn @import khác nhau giữa Vite và Next.js nên theme đi cùng init (một lần / dự án).
  *
  * Phụ thuộc npm và registryDependencies được suy ra từ import của từng file — thêm component mới không cần sửa script.
  *
- * CLI `yugen add` / `init` (packages/cli) đọc cùng output: tên item, `registry/yugen/{ui,lib}/…` trong `files[].path`,
- * import `@/lib/…` / `@/components/ui/…` và item `theme`, `cn`, `yugen-provider`, `all` — đổi những thứ đó thì sửa cả CLI.
+ * CLI `yugen add` / `init` (packages/cli) đọc cùng output: tên item, `registry/yugen/{ui,lib,blocks}/…` trong `files[].path`,
+ * import `@/lib/…` / `@/components/ui/…`, `meta` của block và item `theme`, `cn`, `yugen-provider`, `all` — đổi những thứ đó thì sửa cả CLI.
  *
  *   node scripts/build-registry.mjs                 # URL mặc định: homepage trong package.json + "r"
  *   REGISTRY_URL=http://localhost:5173/r node scripts/build-registry.mjs
@@ -227,6 +228,121 @@ for (const folder of folders) {
   });
 }
 
+// ---------- Blocks (#163): src/docs/block-library/NN-<slug>.tsx → block-<slug> ----------
+// The docs page imports a block as it is; the registry copy drops `meta` (docs only) and replaces the barrel imports
+// ("@/components/ui", "@/components/ui/dates") with one import per component file, as in the component items. `meta.packageImports`
+// maps each of those files to its package entry, so `yugen add` can write the block for an app on the yugen-ui package.
+// No vite here: registry-snapshot.mjs runs this script on `git archive` without node_modules.
+const blockDir = path.join(src, "docs", "block-library");
+const BLOCK_CATEGORIES = ["marketing", "app", "commerce"];
+const BARRELS = [
+  { file: path.join(uiDir, "index.ts"), entry: pkg.name },
+  { file: path.join(uiDir, "dates.ts"), entry: `${pkg.name}/dates` },
+];
+const IDENT = String.raw`[A-Za-z_$][\w$]*`;
+/** Names a module exports (`type` → types), following `export * from "./x"`. Enough for the component files, not a parser. */
+function moduleExports(file, out = { values: new Set(), types: new Set() }, seen = new Set()) {
+  if (seen.has(file)) return out;
+  seen.add(file);
+  const code = read(file);
+  for (const m of code.matchAll(new RegExp(String.raw`^export\s+(?:declare\s+)?(?:async\s+)?(?:abstract\s+)?(function\*?|const|let|var|class|enum|type|interface)\s+(${IDENT})`, "gm")))
+    (m[1] === "type" || m[1] === "interface" ? out.types : out.values).add(m[2]);
+  for (const m of code.matchAll(/^export\s+(type\s+)?\{([^}]*)\}/gm))
+    for (const spec of m[2].split(",").map((s) => s.trim()).filter(Boolean)) {
+      const type = !!m[1] || spec.startsWith("type ");
+      const name = spec.replace(/^type\s+/, "").split(/\s+as\s+/).pop();
+      (type ? out.types : out.values).add(name);
+    }
+  for (const m of code.matchAll(/^export\s+\*\s+from\s+["'](\.[^"']+)["']/gm)) {
+    const base = path.resolve(path.dirname(file), m[1]);
+    const target = [".tsx", ".ts", "/index.tsx", "/index.ts"].map((ext) => base + ext).find((f) => fs.existsSync(f));
+    if (target) moduleExports(target, out, seen);
+  }
+  return out;
+}
+/** Barrel → { name → "@/components/ui/Folder/File" }, and each such module → its package entry. */
+const barrelNames = new Map();
+const packageEntry = new Map([["@/lib/cn", pkg.name]]);
+for (const { file, entry } of BARRELS) {
+  const names = new Map();
+  for (const m of read(file).matchAll(/^export\s+\*\s+from\s+["']\.\/([^"']+)["']/gm)) {
+    const module = `@/components/ui/${m[1]}`;
+    const abs = [".tsx", ".ts"].map((ext) => path.join(uiDir, m[1]) + ext).find((f) => fs.existsSync(f));
+    if (!abs || !m[1].includes("/")) continue; // messages-en / messages-vi: not for blocks
+    const { values, types } = moduleExports(abs);
+    for (const name of [...values, ...types]) if (!names.has(name)) names.set(name, module);
+    packageEntry.set(module, entry);
+  }
+  barrelNames.set(entry === pkg.name ? "@/components/ui" : "@/components/ui/dates", names);
+}
+
+function blockSource(file) {
+  const code = read(file);
+  const rel = path.relative(root, file);
+  const metaMatch = code.match(/^export const meta = \{[^\n]*\};[ \t]*\n\n*|^export const meta = \{\n[\s\S]*?\n\};[ \t]*\n\n*/m);
+  if (!metaMatch) throw new Error(`${rel}: no \`export const meta = { … };\``);
+  const meta = Object.fromEntries(
+    [...metaMatch[0].matchAll(/(\w+):\s*("(?:[^"\\]|\\.)*"|\d+|true|false)/g)].map(([, key, value]) => [key, JSON.parse(value)]),
+  );
+  if (!BLOCK_CATEGORIES.includes(meta.category)) throw new Error(`${rel}: meta.category must be one of ${BLOCK_CATEGORIES.join(", ")}`);
+  const body = code
+    .replace(metaMatch[0], "")
+    .replace(/^import\s*\{([^}]*)\}\s*from\s*"(@\/components\/ui(?:\/dates)?)";[ \t]*\n/gm, (_m, specs, barrel) => {
+      const byModule = new Map();
+      for (const spec of specs.split(",").map((s) => s.trim()).filter(Boolean)) {
+        const module = barrelNames.get(barrel).get(spec.replace(/^type\s+/, "").split(/\s+as\s+/)[0]);
+        if (!module) throw new Error(`${rel}: "${spec}" is not exported by ${barrel}`);
+        byModule.set(module, [...(byModule.get(module) ?? []), spec]);
+      }
+      return [...byModule].map(([module, list]) => `import { ${list.join(", ")} } from "${module}";\n`).join("");
+    });
+  return { meta, content: /^["']use client["']/.test(body) ? body : `"use client";\n\n${body}` };
+}
+
+const blockNames = [];
+for (const file of fs.readdirSync(blockDir).filter((f) => /^\d+-[\w-]+\.tsx$/.test(f)).sort()) {
+  const slug = file.replace(/^\d+-/, "").replace(/\.tsx$/, "");
+  const { meta, content } = blockSource(path.join(blockDir, file));
+  const npm = new Set();
+  const regDeps = new Set();
+  const packageImports = {};
+  for (const m of content.matchAll(IMPORT_RE)) {
+    const spec = m[1] ?? m[2];
+    if (spec.startsWith("@/components/ui/")) {
+      if (!packageEntry.has(spec)) throw new Error(`src/docs/block-library/${file}: ${spec} is not in the yugen-ui entry points`);
+      packageImports[spec] = packageEntry.get(spec);
+      regDeps.add(itemUrl(kebab(spec.split("/")[3])));
+    } else if (spec === "@/lib/cn") {
+      packageImports[spec] = packageEntry.get(spec);
+      regDeps.add(itemUrl(libItem("cn")));
+    } else if (spec.startsWith("@/") || spec.startsWith(".")) {
+      throw new Error(`src/docs/block-library/${file}: blocks import only components, cn and npm packages: ${spec}`);
+    } else if (!PEERS.has(npmName(spec))) {
+      const name = npmName(spec);
+      const range = deps[name] ?? pkg.devDependencies?.[name];
+      if (!range) throw new Error(`src/docs/block-library/${file}: "${name}" is not in package.json`);
+      npm.add(`${name}@${range}`);
+    }
+  }
+  const name = `block-${slug}`;
+  blockNames.push(name);
+  items.push({
+    name,
+    type: "registry:block",
+    title: meta.title,
+    description: meta.description,
+    categories: [meta.category],
+    dependencies: sorted(npm),
+    registryDependencies: sorted(regDeps),
+    files: [{ path: `registry/yugen/blocks/${slug}.tsx`, type: "registry:component", target: `components/blocks/${slug}.tsx`, content }],
+    meta: {
+      packageImports: Object.fromEntries(Object.entries(packageImports).sort(([a], [b]) => a.localeCompare(b))),
+      // yugen-ui/dates needs its optional peer in an app on the package; source mode gets it from the Calendar item.
+      packageDependencies: Object.values(packageImports).includes(`${pkg.name}/dates`) ? [`react-day-picker@${pkg.peerDependencies["react-day-picker"]}`] : [],
+    },
+  });
+}
+
 items.push({
   name: "all",
   type: "registry:item",
@@ -273,7 +389,7 @@ function writePublic() {
   fs.writeFileSync(path.join(outDir, "registry.json"), json(index));
 
   const bytes = items.reduce((n, i) => n + fs.statSync(path.join(outDir, `${i.name}.json`)).size, 0);
-  console.log(`registry: ${items.length} item (${componentNames.length} component) → public/r/ · ${(bytes / 1024).toFixed(0)} kB · ${baseUrl}`);
+  console.log(`registry: ${items.length} item (${componentNames.length} component, ${blockNames.length} block) → public/r/ · ${(bytes / 1024).toFixed(0)} kB · ${baseUrl}`);
 }
 
 function writeGitHub() {

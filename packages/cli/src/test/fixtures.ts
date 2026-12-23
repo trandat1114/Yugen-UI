@@ -63,6 +63,25 @@ export const FIXTURE_ITEMS: RegistryItem[] = [
     ["cn", "spinner"],
   ),
   ui("_internal", "export const internal = 1;\n"),
+  {
+    name: "block-login",
+    type: "registry:block",
+    title: "Sign in",
+    description: "Sign-in form",
+    categories: ["app"],
+    dependencies: ["@fluentui/react-icons@^2.0.264"],
+    registryDependencies: [url("button"), url("spinner")],
+    files: [
+      {
+        path: "registry/yugen/blocks/login.tsx",
+        type: "registry:component",
+        target: "components/blocks/login.tsx",
+        content:
+          '"use client";\n\nimport { useState } from "react";\nimport { Mail20Regular } from "@fluentui/react-icons";\nimport { Button } from "@/components/ui/Button/Button";\nimport { Spinner } from "@/components/ui/Spinner/Spinner";\n\nexport default function LoginBlock() {\n  return [useState, Mail20Regular, Button, Spinner];\n}\n',
+      },
+    ],
+    meta: { packageImports: { "@/components/ui/Button/Button": "yugen-ui", "@/components/ui/Spinner/Spinner": "yugen-ui" }, packageDependencies: [] },
+  },
 ];
 
 export function writeRegistry(dir = tmpDir()) {
