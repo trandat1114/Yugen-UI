@@ -4317,6 +4317,168 @@
       ]
     },
     {
+      "name": "block-product-grid",
+      "type": "registry:block",
+      "title": "Product grid",
+      "description": "Product cards with a sort menu, ratings, a sale badge and a wishlist button",
+      "categories": [
+        "commerce"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/badge",
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/cn",
+        "trandat1114/Yugen-UI/rating",
+        "trandat1114/Yugen-UI/select",
+        "trandat1114/Yugen-UI/toast"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Badge/Badge": "yugen-ui",
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/Rating/Rating": "yugen-ui",
+          "@/components/ui/Select/Select": "yugen-ui",
+          "@/components/ui/Toast/Toast": "yugen-ui",
+          "@/lib/cn": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/product-grid.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/product-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-product-detail",
+      "type": "registry:block",
+      "title": "Product detail",
+      "description": "Gallery, color swatches, size options with prices, quantity and delivery notes",
+      "categories": [
+        "commerce"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/badge",
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/cn",
+        "trandat1114/Yugen-UI/field",
+        "trandat1114/Yugen-UI/rating",
+        "trandat1114/Yugen-UI/spin-button",
+        "trandat1114/Yugen-UI/swatch-picker",
+        "trandat1114/Yugen-UI/toast",
+        "trandat1114/Yugen-UI/toggle-group"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Badge/Badge": "yugen-ui",
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Field/Field": "yugen-ui",
+          "@/components/ui/Rating/Rating": "yugen-ui",
+          "@/components/ui/SpinButton/SpinButton": "yugen-ui",
+          "@/components/ui/SwatchPicker/SwatchPicker": "yugen-ui",
+          "@/components/ui/Toast/Toast": "yugen-ui",
+          "@/components/ui/ToggleGroup/ToggleGroup": "yugen-ui",
+          "@/lib/cn": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/product-detail.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/product-detail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-cart",
+      "type": "registry:block",
+      "title": "Cart",
+      "description": "Line items with quantity buttons, a free-shipping meter, a promo code and the subtotal",
+      "categories": [
+        "commerce"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/button-group",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/input",
+        "trandat1114/Yugen-UI/progress-bar"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/ButtonGroup/ButtonGroup": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/Input/Input": "yugen-ui",
+          "@/components/ui/ProgressBar/ProgressBar": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/cart.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/cart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-checkout",
+      "type": "registry:block",
+      "title": "Checkout",
+      "description": "Contact and address form, delivery options and an order summary that adds up the total",
+      "categories": [
+        "commerce"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/checkbox",
+        "trandat1114/Yugen-UI/field",
+        "trandat1114/Yugen-UI/input",
+        "trandat1114/Yugen-UI/radio-group",
+        "trandat1114/Yugen-UI/select",
+        "trandat1114/Yugen-UI/toast"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/Checkbox/Checkbox": "yugen-ui",
+          "@/components/ui/Field/Field": "yugen-ui",
+          "@/components/ui/Input/Input": "yugen-ui",
+          "@/components/ui/RadioGroup/RadioGroup": "yugen-ui",
+          "@/components/ui/Select/Select": "yugen-ui",
+          "@/components/ui/Toast/Toast": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/checkout.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/checkout.tsx"
+        }
+      ]
+    },
+    {
       "name": "all",
       "type": "registry:item",
       "title": "All Yugen UI components",

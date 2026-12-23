@@ -68,6 +68,10 @@ export const META_VI: Record<string, Pick<BlockMeta, "title" | "description">> =
   "38-empty-projects": { title: "Chưa có dự án", description: "Trạng thái trống lần đầu, có hai hành động và vài mẫu để bắt đầu" },
   "39-onboarding-checklist": { title: "Danh sách làm quen", description: "Các bước thiết lập kèm thanh tiến độ; nút ở mỗi bước đánh dấu đã xong" },
   "40-profile": { title: "Hồ sơ", description: "Thẻ hồ sơ có ảnh bìa, nút theo dõi, số liệu và tab" },
+  "41-product-grid": { title: "Lưới sản phẩm", description: "Thẻ sản phẩm có menu sắp xếp, điểm đánh giá, nhãn giảm giá và nút yêu thích" },
+  "42-product-detail": { title: "Chi tiết sản phẩm", description: "Ảnh sản phẩm, ô chọn màu, dung tích kèm giá, số lượng và ghi chú giao hàng" },
+  "43-cart": { title: "Giỏ hàng", description: "Các món hàng có nút tăng giảm, thước miễn phí vận chuyển, mã giảm giá và tạm tính" },
+  "44-checkout": { title: "Thanh toán", description: "Form liên hệ và địa chỉ, cách giao hàng và bảng tóm tắt đơn tự cộng tổng tiền" },
 };
 
 const fileOf = (path: string) => path.replace(/^.*\/(.+)\.tsx$/, "$1");

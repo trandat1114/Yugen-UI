@@ -1,0 +1,23 @@
+{
+  "en-US": "vi-VN",
+  "Moss": "Xanh rêu",
+  "Sand": "Màu cát",
+  "Charcoal": "Xám than",
+  "Front": "Mặt trước",
+  "Side": "Mặt bên",
+  "Back": "Mặt sau",
+  "Trail backpack, ${picked.label}, ${VIEWS[view]}": "Balo dã ngoại, ${picked.label}, ${VIEWS[view]}",
+  "In stock": "Còn hàng",
+  "Trail backpack": "Balo dã ngoại",
+  "Water-resistant canvas, a padded laptop sleeve and side pockets that fit a full bottle. Carry-on size up to 24 L.": "Vải canvas chống nước, ngăn laptop có đệm và túi bên vừa một chai nước đầy. Bản tới 24 L đủ nhỏ để xách lên máy bay.",
+  "Color: ${picked.label}": "Màu: ${picked.label}",
+  "Color": "Màu",
+  "Size": "Dung tích",
+  "Quantity": "Số lượng",
+  "Added to cart": "Đã thêm vào giỏ",
+  "${quantity ?? 1} × Trail backpack, ${picked.label}, ${size} L": "${quantity ?? 1} × Balo dã ngoại, ${picked.label}, ${size} L",
+  "Add to cart": "Thêm vào giỏ",
+  "Save for later": "Lưu để mua sau",
+  "Free delivery in 2–4 working days": "Giao miễn phí trong 2–4 ngày làm việc",
+  "Free returns within 30 days": "Đổi trả miễn phí trong 30 ngày"
+}

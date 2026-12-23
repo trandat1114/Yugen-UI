@@ -11,7 +11,7 @@ export const meta = {
 };
 
 const STEPS = [
-  { id: "profile", title: "Add a profile photo", body: "Help your team recognise you.", action: "Upload" },
+  { id: "profile", title: "Add a profile photo", body: "Help your team recognize you.", action: "Upload" },
   { id: "invite", title: "Invite your team", body: "Projects work better with people in them.", action: "Invite" },
   { id: "project", title: "Create a project", body: "Start empty or from a template.", action: "Create" },
   { id: "calendar", title: "Connect your calendar", body: "See due dates next to your meetings.", action: "Connect" },
