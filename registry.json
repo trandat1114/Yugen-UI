@@ -3589,6 +3589,444 @@
       ]
     },
     {
+      "name": "block-site-header",
+      "type": "registry:block",
+      "title": "Site header",
+      "description": "NavigationMenu with a product menu; a Drawer when the header is narrower than 42rem",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/drawer",
+        "trandat1114/Yugen-UI/nav",
+        "trandat1114/Yugen-UI/navigation-menu"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Drawer/Drawer": "yugen-ui",
+          "@/components/ui/Nav/Nav": "yugen-ui",
+          "@/components/ui/NavigationMenu/NavigationMenu": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/site-header.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/site-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-hero-centered",
+      "type": "registry:block",
+      "title": "Hero, centered",
+      "description": "Badge, headline, lead and two calls to action over a soft brand gradient",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/badge",
+        "trandat1114/Yugen-UI/button"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Badge/Badge": "yugen-ui",
+          "@/components/ui/Button/Button": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/hero-centered.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-centered.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-hero-split",
+      "type": "registry:block",
+      "title": "Hero, split",
+      "description": "Headline and checklist beside a product picture drawn with Cards; stacks on narrow screens",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/avatar-group",
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/progress-bar"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/AvatarGroup/AvatarGroup": "yugen-ui",
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/ProgressBar/ProgressBar": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/hero-split.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-split.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-hero-sign-up",
+      "type": "registry:block",
+      "title": "Hero with sign-up",
+      "description": "Headline with an email Field and button in one row, and an AvatarGroup as social proof",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/avatar-group",
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/field",
+        "trandat1114/Yugen-UI/input",
+        "trandat1114/Yugen-UI/toast"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/AvatarGroup/AvatarGroup": "yugen-ui",
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/Field/Field": "yugen-ui",
+          "@/components/ui/Input/Input": "yugen-ui",
+          "@/components/ui/Toast/Toast": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/hero-sign-up.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/hero-sign-up.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-logo-cloud",
+      "type": "registry:block",
+      "title": "Logo cloud",
+      "description": "A row of customer wordmarks that wraps; swap the names for your own logo files",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/cn"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/lib/cn": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/logo-cloud.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/logo-cloud.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-features-grid",
+      "type": "registry:block",
+      "title": "Features grid",
+      "description": "Title, lead and six features with icons: one, two or three columns by width",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [],
+      "meta": {
+        "packageImports": {},
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/features-grid.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/features-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-features-split",
+      "type": "registry:block",
+      "title": "Features, split",
+      "description": "Three features as buttons beside a picture that changes with the one you pick",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/card",
+        "trandat1114/Yugen-UI/cn",
+        "trandat1114/Yugen-UI/progress-bar"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Card/Card": "yugen-ui",
+          "@/components/ui/ProgressBar/ProgressBar": "yugen-ui",
+          "@/lib/cn": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/features-split.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/features-split.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-features-bento",
+      "type": "registry:block",
+      "title": "Features, bento",
+      "description": "BentoGrid of feature tiles of different sizes, with a Stat for the headline number",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/bento-grid",
+        "trandat1114/Yugen-UI/stat"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/BentoGrid/BentoGrid": "yugen-ui",
+          "@/components/ui/Stat/Stat": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/features-bento.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/features-bento.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-pricing-tiers",
+      "type": "registry:block",
+      "title": "Pricing tiers",
+      "description": "Three plans with a monthly / yearly ToggleGroup, the popular plan highlighted",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/badge",
+        "trandat1114/Yugen-UI/button",
+        "trandat1114/Yugen-UI/cn",
+        "trandat1114/Yugen-UI/toggle-group"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Badge/Badge": "yugen-ui",
+          "@/components/ui/Button/Button": "yugen-ui",
+          "@/components/ui/ToggleGroup/ToggleGroup": "yugen-ui",
+          "@/lib/cn": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/pricing-tiers.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pricing-tiers.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-pricing-compare",
+      "type": "registry:block",
+      "title": "Plan comparison",
+      "description": "A Table of features by plan, grouped, with a caption; scrolls sideways on small screens",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/table"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Table/Table": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/pricing-compare.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/pricing-compare.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-testimonials",
+      "type": "registry:block",
+      "title": "Testimonials",
+      "description": "Three Quotes with an Avatar, name and role, in cards that stack on narrow screens",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/avatar",
+        "trandat1114/Yugen-UI/quote"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Avatar/Avatar": "yugen-ui",
+          "@/components/ui/Quote/Quote": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/testimonials.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/testimonials.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-faq",
+      "type": "registry:block",
+      "title": "FAQ",
+      "description": "Questions in an Accordion, one open at a time, beside a title and a contact link",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/accordion",
+        "trandat1114/Yugen-UI/link"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Accordion/Accordion": "yugen-ui",
+          "@/components/ui/Link/Link": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/faq.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/faq.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-cta-banner",
+      "type": "registry:block",
+      "title": "Call to action",
+      "description": "A brand banner with a headline and two buttons, side by side when there is room",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "@fluentui/react-icons@^2.0.264"
+      ],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/button"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Button/Button": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/cta-banner.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/cta-banner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-footer-columns",
+      "type": "registry:block",
+      "title": "Footer with columns",
+      "description": "Brand and tagline, four link columns, and a bottom row with the copyright and legal links",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "trandat1114/Yugen-UI/link"
+      ],
+      "meta": {
+        "packageImports": {
+          "@/components/ui/Link/Link": "yugen-ui"
+        },
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/footer-columns.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/footer-columns.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-footer-simple",
+      "type": "registry:block",
+      "title": "Footer, simple",
+      "description": "One row with the brand, a few links and the copyright; wraps on narrow screens",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "meta": {
+        "packageImports": {},
+        "packageDependencies": []
+      },
+      "files": [
+        {
+          "path": "registry/yugen/blocks/footer-simple.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/footer-simple.tsx"
+        }
+      ]
+    },
+    {
       "name": "all",
       "type": "registry:item",
       "title": "All Yugen UI components",
