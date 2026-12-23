@@ -60,6 +60,18 @@ export const META_VI: Record<string, Pick<BlockMeta, "title" | "description">> =
   "30-cta-banner": { title: "Kêu gọi hành động", description: "Banner màu brand với tiêu đề và hai nút, nằm cạnh nhau khi đủ chỗ" },
   "31-footer-columns": { title: "Footer nhiều cột", description: "Thương hiệu và khẩu hiệu, bốn cột link, hàng cuối có bản quyền và link pháp lý" },
   "32-footer-simple": { title: "Footer gọn", description: "Một hàng gồm thương hiệu, vài link và bản quyền; xuống dòng khi màn hình hẹp" },
+  "33-sign-up": { title: "Đăng ký", description: "Form tạo tài khoản có thước đo độ mạnh mật khẩu và ô đồng ý điều khoản" },
+  "34-reset-password": { title: "Đặt lại mật khẩu", description: "Form email, chuyển sang lời xác nhận khi đã gửi link" },
+  "35-verify-code": { title: "Xác minh mã", description: "InputOTP sáu số, tự gửi khi nhập số cuối, có link gửi lại mã" },
+  "36-settings-sections": { title: "Các mục cài đặt", description: "Trang cài đặt chia thành từng mục có tiêu đề, cuối cùng là vùng nguy hiểm" },
+  "37-data-table": { title: "Bảng dữ liệu", description: "Danh sách khách hàng có tìm kiếm, lọc trạng thái, chọn hàng và phân trang" },
+  "38-empty-projects": { title: "Chưa có dự án", description: "Trạng thái trống lần đầu, có hai hành động và vài mẫu để bắt đầu" },
+  "39-onboarding-checklist": { title: "Danh sách làm quen", description: "Các bước thiết lập kèm thanh tiến độ; nút ở mỗi bước đánh dấu đã xong" },
+  "40-profile": { title: "Hồ sơ", description: "Thẻ hồ sơ có ảnh bìa, nút theo dõi, số liệu và tab" },
+  "41-product-grid": { title: "Lưới sản phẩm", description: "Thẻ sản phẩm có menu sắp xếp, điểm đánh giá, nhãn giảm giá và nút yêu thích" },
+  "42-product-detail": { title: "Chi tiết sản phẩm", description: "Ảnh sản phẩm, ô chọn màu, dung tích kèm giá, số lượng và ghi chú giao hàng" },
+  "43-cart": { title: "Giỏ hàng", description: "Các món hàng có nút tăng giảm, thước miễn phí vận chuyển, mã giảm giá và tạm tính" },
+  "44-checkout": { title: "Thanh toán", description: "Form liên hệ và địa chỉ, cách giao hàng và bảng tóm tắt đơn tự cộng tổng tiền" },
 };
 
 const fileOf = (path: string) => path.replace(/^.*\/(.+)\.tsx$/, "$1");
