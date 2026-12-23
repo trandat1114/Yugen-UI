@@ -13,8 +13,8 @@ export interface SeasonalPackContent {
 }
 
 /**
- * Hero artwork comes in two widths, object artwork in one, the community banners (3:1 paintings, cut to a 4:1 band) and
- * the support pictures in two.
+ * Hero artwork comes in two widths, object artwork in one, the community banners (3:1 paintings, cut to a 4:1 band),
+ * the support and 404 pictures in two.
  * Sizes from public/seasonal/*.webp.
  */
 export const SEASONAL_ASSETS: Record<string, { widths: readonly number[]; ratio: number }> = {
@@ -38,6 +38,10 @@ export const SEASONAL_ASSETS: Record<string, { widths: readonly number[]; ratio:
   "tet-nam-bo-support": { widths: [320, 640], ratio: 640 / 654 },
   "halloween-support": { widths: [320, 640], ratio: 640 / 578 },
   "mid-autumn-support": { widths: [320, 640], ratio: 640 / 621 },
+  "winter-christmas-notfound": { widths: [320, 640], ratio: 640 / 524 },
+  "tet-nam-bo-notfound": { widths: [320, 640], ratio: 640 / 568 },
+  "halloween-notfound": { widths: [320, 640], ratio: 640 / 626 },
+  "mid-autumn-notfound": { widths: [320, 640], ratio: 640 / 636 },
 };
 
 export function seasonalAssetSources(key: string) {
@@ -70,6 +74,18 @@ const SUPPORT_ASSET: Record<SeasonalEntry["pack"], string> = {
 
 export function supportArtAsset(entry: Pick<SeasonalEntry, "pack">) {
   return SUPPORT_ASSET[entry.pack];
+}
+
+/** The 404 page's picture: a small lost-path scene per pack (#546), on a transparent background. */
+const NOTFOUND_ASSET: Record<SeasonalEntry["pack"], string> = {
+  winter: "winter-christmas-notfound",
+  tet: "tet-nam-bo-notfound",
+  halloween: "halloween-notfound",
+  "mid-autumn": "mid-autumn-notfound",
+};
+
+export function notFoundArtAsset(entry: Pick<SeasonalEntry, "pack">) {
+  return NOTFOUND_ASSET[entry.pack];
 }
 
 /**

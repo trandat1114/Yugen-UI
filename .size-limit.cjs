@@ -101,7 +101,8 @@ module.exports = [
   // #356: Calendar / họ DatePicker và react-day-picker sang yugen-ui/dates: 325.25 → 298.50 kB.
   // react-resizable-panels 4.27.x: fractional flexGrow + persistence/React 19 fixes add ~1.1 kB gzip; accepted with
   // focused tests and a dedicated Dependabot group so the runtime update is reviewed separately.
-  js("Toàn bộ thư viện (import *)", "*", "324.5 kB"),
+  // Radix patch bumps (#532, 21 @radix-ui packages, e.g. 1.3.1 → 1.3.4): +0.9 kB gzip; 324.5 → 326.5 kB.
+  js("Toàn bộ thư viện (import *)", "*", "326.5 kB"),
   js("{ cn }", "{ cn }", "10 kB"),
   // cvx (#355): 12.95 → 13.22 kB.
   js("{ Button }", "{ Button }", "14.5 kB"),

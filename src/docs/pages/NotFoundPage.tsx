@@ -54,7 +54,7 @@ export function NotFoundPage({ path, onSearch }: { path: string; onSearch?: () =
       <StatusPage
         status={404}
         autoFocus
-        className="relative min-h-[60dvh]"
+        className="relative min-h-[60dvh] [html[data-seasonal-theme]:not([data-theme=high-contrast])_&]:pt-52"
         primaryAction={
           onSearch && (
             <Button appearance="primary" icon={<Search20Regular />} onClick={onSearch}>

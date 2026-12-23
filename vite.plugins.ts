@@ -25,7 +25,7 @@ function topLevelVariables(program: ESTree.Program): { decl: ESTree.VariableDecl
 }
 
 /** Tên khoá của một thuộc tính object (`a: …`, `"a": …`); undefined nếu là khoá tính toán. */
-function propertyKey(prop: ESTree.ObjectProperty): string | undefined {
+function propertyKey(prop: ESTree.ObjectProperty | ESTree.ObjectMethodProperty): string | undefined {
   if (prop.computed) return undefined;
   if (prop.key.type === "Identifier") return prop.key.name;
   if (prop.key.type === "Literal" && typeof prop.key.value === "string") return prop.key.value;
