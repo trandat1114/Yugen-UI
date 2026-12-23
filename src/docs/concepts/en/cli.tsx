@@ -141,7 +141,7 @@ export default function Page() {
           <P>
             Options: <C>-t, --template</C>, <C>--lang en|vi</C> (language of the app's text, for templates that have both; English by default), <C>--pm npm|pnpm|yarn|bun</C>, <C>--no-install</C>, <C>--no-git</C>, <C>--force</C> (write into a
             non-empty directory). <C>npx create-yugen-ui@latest</C> is a shorter way to run the same command. Templates ship inside the
-            package, so this works offline. Preview them on <A href={docsPath("/templates")}>Templates</A>.
+            package, so this works offline, except for Glass: its 38 photos (2 MB) are downloaded from the repository at the CLI's release tag and checked against their SHA-256. Preview them on <A href={docsPath("/templates")}>Templates</A>.
           </P>
         </div>
       </DocSection>
@@ -343,7 +343,7 @@ export default function Page() {
             rows={[
               [<C key="h">trandat1114.github.io</C>, "init, add, update, diff, list, remove (registry items)"],
               [<C key="h">registry.npmjs.org</C>, "doctor (latest yugen-ui version, 3 s timeout); installs run by your package manager"],
-              [<C key="h">api.github.com, raw.githubusercontent.com</C>, "create --ref only (2 unauthenticated API calls, then the template files)"],
+              [<C key="h">api.github.com, raw.githubusercontent.com</C>, "create --ref (2 unauthenticated API calls, then the template files); create -t glass (its photos, raw.githubusercontent.com only)"],
             ]}
           />
           <P>

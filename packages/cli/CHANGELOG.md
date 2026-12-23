@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The package no longer bundles the Glass template's photos: 3.5 → 1.6 MB unpacked, 0.46 MB to download.
+  `create -t glass` fetches its 38 photos (2 MB) from raw.githubusercontent.com at the `cli@<version>` tag, falls back
+  to `main`, and checks each file against the SHA-256 listed in the package. `YUGEN_TEMPLATE_ASSETS=<templates folder>`
+  copies them from disk instead (#320).
 - `info [--json]`: the install mode (package, source or both), the versions of `yugen-ui`, React, Tailwind CSS and
   TypeScript, the CSS entry and its theme import, the file that renders `YugenProvider`, and the copied components.
   Read-only and offline, for agents and scripts (#497).
