@@ -9,6 +9,9 @@
 - `migrate [paths…] [--dry-run]`: rewrites app code that uses APIs 0.x deprecated and 1.0 removes (message exports,
   `dispatchToast`, the dates entry, renamed props and values, `withToaster`, `hideDismiss`, upper-case spacing classes)
   and marks the rest with `// TODO(yugen 1.0)` comments (#164).
+- `add block-<name>` writes a block of the docs Blocks page to `components/blocks/<name>.tsx`, in both modes: with
+  imports from `yugen-ui` in package mode, and with the components it uses copied in source mode. `list --blocks` lists
+  them. `diff` and `update` leave blocks alone (#163).
 
 ## 0.9.0
 

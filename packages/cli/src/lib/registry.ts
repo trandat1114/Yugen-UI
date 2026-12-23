@@ -21,6 +21,17 @@ export interface RegistryItem {
   registryDependencies?: string[];
   files: RegistryFile[];
   docs?: string;
+  /** Blocks: "marketing" | "app" | "commerce". */
+  categories?: string[];
+  meta?: BlockMeta;
+}
+
+/** `meta` of a block item (#163): what an app on the yugen-ui package needs instead of the copied components. */
+export interface BlockMeta {
+  /** "@/components/ui/Calendar/Calendar" → "yugen-ui/dates". */
+  packageImports?: Record<string, string>;
+  /** Optional peers of those entries, e.g. react-day-picker for yugen-ui/dates. */
+  packageDependencies?: string[];
 }
 
 export interface RegistryIndex {
@@ -133,13 +144,16 @@ export function npmDependencies(items: RegistryItem[]): string[] {
 /** Component người dùng thấy trong `yugen list` / chọn trong `yugen add`. */
 export const isComponent = (i: RegistryItem) => i.type === "registry:ui" && !i.name.startsWith("_");
 
-const addable = (i: RegistryItem) => i.type === "registry:ui" || i.type === "registry:lib" || i.name === "all";
+/** Block of the docs Blocks page: `yugen add block-login`. */
+export const isBlock = (i: RegistryItem) => i.type === "registry:block";
+
+const addable = (i: RegistryItem) => i.type === "registry:ui" || i.type === "registry:lib" || isBlock(i) || i.name === "all";
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-/** "data-grid", "DataGrid", "datagrid" → item data-grid. */
+/** "data-grid", "DataGrid", "datagrid" → item data-grid; "block-login", "block/login" → block-login (never by title). */
 export function findItem(index: RegistryIndex, input: string): RegistryItem | null {
   const n = norm(input);
-  return index.items.filter(addable).find((i) => norm(i.name) === n || norm(i.title ?? "") === n) ?? null;
+  return index.items.filter(addable).find((i) => norm(i.name) === n || (!isBlock(i) && norm(i.title ?? "") === n)) ?? null;
 }
 
 function distance(a: string, b: string) {
@@ -160,7 +174,7 @@ function distance(a: string, b: string) {
 export function suggest(index: RegistryIndex, input: string): string[] {
   const n = norm(input);
   return index.items
-    .filter(isComponent)
+    .filter((i) => isComponent(i) || isBlock(i))
     .map((i) => ({ name: i.name, d: norm(i.name).includes(n) ? 0 : distance(n, norm(i.name)) }))
     .filter((x) => x.d <= Math.max(2, Math.floor(n.length / 3)))
     .sort((a, b) => a.d - b.d)

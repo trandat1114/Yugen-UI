@@ -13,7 +13,7 @@ import {
   TabsTrigger,
 } from "@/components/ui";
 
-export const meta = { title: "Empty inbox", description: "Filter tabs with an Empty state that has an action", order: 10 };
+export const meta = { title: "Empty inbox", description: "Filter tabs with an Empty state that has an action", order: 10, category: "app" };
 
 export default function EmptyInboxBlock() {
   return (

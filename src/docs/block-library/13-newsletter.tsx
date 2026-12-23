@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Mail20Regular } from "@fluentui/react-icons";
 import { Button, Card, CardHeader, Field, Input, Switch, toast } from "@/components/ui";
 
-export const meta = { title: "Newsletter sign-up", description: "Labeled email Field with a hint, a Switch and a confirmation toast", order: 13 };
+export const meta = { title: "Newsletter sign-up", description: "Labeled email Field with a hint, a Switch and a confirmation toast", order: 13, category: "marketing" };
 
 export default function NewsletterBlock() {
   const [email, setEmail] = useState("");

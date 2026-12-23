@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Add20Regular, Delete20Regular, Subtract20Regular } from "@fluentui/react-icons";
 import { Button, ButtonGroup, Card } from "@/components/ui";
 
-export const meta = { title: "Quantity picker", description: "Labeled ButtonGroup to add / remove, with min / max limits and aria-live", order: 14 };
+export const meta = { title: "Quantity picker", description: "Labeled ButtonGroup to add / remove, with min / max limits and aria-live", order: 14, category: "commerce" };
 
 const PRICE = 38;
 const MAX = 10;

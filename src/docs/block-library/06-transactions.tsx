@@ -1,7 +1,7 @@
 import { Food20Regular, Cart20Regular, VehicleCar20Regular, Wallet20Regular, Video20Regular } from "@fluentui/react-icons";
 import { Badge, Button, Card, List, ListItem } from "@/components/ui";
 
-export const meta = { title: "Recent transactions", description: "A List with icons, descriptions and amounts", order: 6 };
+export const meta = { title: "Recent transactions", description: "A List with icons, descriptions and amounts", order: 6, category: "app" };
 
 const ITEMS = [
   { id: "1", icon: Food20Regular, title: "Sakura Café", meta: "Food & drink · Today", amount: -6.5 },

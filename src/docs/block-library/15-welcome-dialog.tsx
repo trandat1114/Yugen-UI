@@ -12,7 +12,7 @@ import {
   toast,
 } from "@/components/ui";
 
-export const meta = { title: "Welcome dialog", description: "Dialog that keeps focus inside, closes with Esc and returns focus to its trigger", order: 15 };
+export const meta = { title: "Welcome dialog", description: "Dialog that keeps focus inside, closes with Esc and returns focus to its trigger", order: 15, category: "app" };
 
 export default function WelcomeDialogBlock() {
   return (

@@ -1,7 +1,7 @@
 import { Add16Regular } from "@fluentui/react-icons";
 import { Button, Card, ProgressBar } from "@/components/ui";
 
-export const meta = { title: "Savings goal", description: "Track progress with a ProgressBar", order: 7 };
+export const meta = { title: "Savings goal", description: "Track progress with a ProgressBar", order: 7, category: "app" };
 
 const GOALS = [
   { name: "Retirement fund", saved: 42_000, target: 60_000, color: "brand" as const },

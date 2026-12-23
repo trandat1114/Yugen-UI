@@ -5,11 +5,13 @@ import { CliError } from "../lib/errors.js";
 import { exists, readText, sameText, writeText } from "../lib/fs.js";
 import { loadIntegrity, type RegistryIntegrity } from "../lib/integrity.js";
 import { addArgs, commandLine, exec } from "../lib/pm.js";
-import { allDeps, detectPackageManager, readPkg } from "../lib/project.js";
+import { allDeps, detectPackageManager, readPkg, readTsconfigAlias } from "../lib/project.js";
 import {
   Registry,
+  type RegistryIndex,
   depName,
   findItem,
+  isBlock,
   isComponent,
   npmDependencies,
   resolveRegistry,
@@ -17,7 +19,7 @@ import {
   suggest,
 } from "../lib/registry.js";
 import { findGenerated } from "../lib/leanCss.js";
-import { targetPath, transformFile } from "../lib/transform.js";
+import { stripUseClient, targetPath, toPackageImports, transformFile } from "../lib/transform.js";
 import { fileList, multiselect, p, pc, type Ctx } from "../lib/ui.js";
 import { css } from "./css.js";
 
@@ -53,23 +55,40 @@ export function registryFor(
 
 const pascal = (s: string) => s.replace(/(^|[-_\s]+)(\w)/g, (_m, _sep, c: string) => c.toUpperCase());
 
+/** "block-login", "block/login": a block of the docs Blocks page (#163), copied in package mode too. */
+const isBlockName = (s: string) => /^blocks?[-/]/i.test(s);
+
+function unknown(index: RegistryIndex, input: string) {
+  const close = suggest(index, input);
+  return new CliError(
+    `Unknown ${isBlockName(input) ? "block" : "component"} "${input}".`,
+    close.length ? `Did you mean ${close.join(", ")}? See \`yugen list\`${isBlockName(input) ? " --blocks" : ""}.` : "See `yugen list`.",
+  );
+}
+
 export async function add(opts: AddOptions, ctx: Ctx) {
   const config = loadConfig(opts.cwd);
   if (!config) throw new CliError("yugen.json not found.", "Run `yugen init` first.");
 
   if (config.mode === "package") {
-    const names = opts.names.length ? opts.names.map(pascal) : ["Button"];
-    p.note(`import { ${names.join(", ")} } from "${PACKAGE}";`, `Components ship with the ${PACKAGE} package`);
+    const blocks = opts.names.filter(isBlockName);
+    const components = opts.names.filter((n) => !isBlockName(n));
+    if (components.length || !blocks.length) {
+      const names = components.length ? components.map(pascal) : ["Button"];
+      p.note(`import { ${names.join(", ")} } from "${PACKAGE}";`, `Components ship with the ${PACKAGE} package`);
+    }
+    const blockFolders = blocks.length ? await addPackageBlocks(blocks, opts, config) : [];
     // App dùng yugen-ui.css (`yugen css`): thêm CSS của các component vừa yêu cầu, cùng mọi import mới trong mã.
     if (opts.names.length && !opts.dryRun && findGenerated(opts.cwd).length) {
       try {
-        await css({ cwd: opts.cwd, extra: opts.names });
+        await css({ cwd: opts.cwd, extra: [...components, ...blockFolders] });
       } catch (e) {
         if (!(e instanceof CliError)) throw e;
         p.log.warn(`Could not update the CSS: ${e.message}${e.hint ? `\n${pc.dim(e.hint)}` : ""}`);
       }
     }
-    p.log.info(`Want to own and edit the source instead? Run ${pc.cyan("yugen init --mode source")}.`);
+    if (components.length || !blocks.length)
+      p.log.info(`Want to own and edit the source instead? Run ${pc.cyan("yugen init --mode source")}.`);
     return;
   }
 
@@ -81,11 +100,7 @@ export async function add(opts: AddOptions, ctx: Ctx) {
     names = opts.names.map((input) => {
       const item = findItem(index, input);
       if (item) return item.name;
-      const close = suggest(index, input);
-      throw new CliError(
-        `Unknown component "${input}".`,
-        close.length ? `Did you mean ${close.join(", ")}? See \`yugen list\`.` : "See `yugen list`.",
-      );
+      throw unknown(index, input);
     });
   } else {
     if (!ctx.interactive) throw new CliError("Name at least one component.", "Example: yugen add button dialog — see `yugen list`.");
@@ -94,6 +109,37 @@ export async function add(opts: AddOptions, ctx: Ctx) {
   }
 
   await installItems(names, { ...opts, config: config as SourceConfig, registry });
+}
+
+/**
+ * Package mode: a block is still a file of the app, written with imports from yugen-ui (`meta.packageImports`) into
+ * src/components/blocks (components/blocks without src). Returns the component folders it uses, for `yugen css`.
+ */
+async function addPackageBlocks(inputs: string[], opts: AddOptions, config: YugenConfig): Promise<string[]> {
+  const registry = registryFor(opts.cwd, opts.registry, config);
+  const index = await registry.index();
+  const items = await Promise.all(
+    inputs.map((input) => {
+      const found = findItem(index, input);
+      if (!found || !isBlock(found)) throw unknown(index, input);
+      return registry.item(found.name);
+    }),
+  );
+  const root = readTsconfigAlias(opts.cwd)?.dir ?? (exists(path.join(opts.cwd, "src")) ? "src" : ".");
+  const dir = path.posix.join(root, "components/blocks");
+  const files = new Map<string, string>();
+  for (const item of items)
+    for (const file of item.files) {
+      const target = targetPath(file, { ui: path.posix.join(root, "components/ui"), lib: path.posix.join(root, "lib"), blocks: dir });
+      if (!target) continue;
+      const code = toPackageImports(file.content ?? "", item.meta?.packageImports ?? {});
+      files.set(target, config.rsc ? code : stripUseClient(code));
+    }
+  const dependencies = npmDependencies(items.map((i) => ({ ...i, dependencies: [...(i.dependencies ?? []), ...(i.meta?.packageDependencies ?? [])] })));
+  const result = await writeAndInstall(files, dependencies, opts);
+  if (!opts.dryRun && result.created.length + result.updated.length)
+    p.log.info("Each block file exports its component as default. The file is yours to edit.");
+  return [...new Set(items.flatMap((i) => Object.keys(i.meta?.packageImports ?? {}).map((m) => m.split("/")[3]).filter(Boolean)))];
 }
 
 export interface InstallOptions {
@@ -132,7 +178,15 @@ export async function installItems(names: string[], o: InstallOptions): Promise<
       const target = targetPath(file, o.config.paths);
       if (target) files.set(target, transformFile(file.content ?? "", target, o.config));
     }
+  return writeAndInstall(files, npmDependencies(items), o);
+}
 
+/** Ghi `files` (giữ file đã sửa tay trừ khi --overwrite), cài npm dependencies còn thiếu; --dry-run chỉ báo. */
+async function writeAndInstall(
+  files: Map<string, string>,
+  dependencies: string[],
+  o: Pick<InstallOptions, "cwd" | "overwrite" | "dryRun" | "install">,
+): Promise<InstallResult> {
   const result: InstallResult = { created: [], updated: [], unchanged: [], skipped: [], dependencies: [] };
   for (const [target, content] of files) {
     const abs = path.join(o.cwd, target);
@@ -141,7 +195,7 @@ export async function installItems(names: string[], o: InstallOptions): Promise<
     else (o.overwrite ? result.updated : result.skipped).push(target);
   }
   const have = allDeps(readPkg(o.cwd) ?? {});
-  result.dependencies = npmDependencies(items).filter((spec) => !have[depName(spec)]);
+  result.dependencies = dependencies.filter((spec) => !have[depName(spec)]);
   const pm = detectPackageManager(o.cwd);
   const installCmd = commandLine(pm, addArgs(pm, result.dependencies));
 

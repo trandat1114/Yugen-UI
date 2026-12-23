@@ -1,6 +1,6 @@
 import { AvatarGroup, AvatarGroupItem, Badge, Card, Persona } from "@/components/ui";
 
-export const meta = { title: "Who's online", description: "Persona with presence and an AvatarGroup that compacts large groups", order: 17 };
+export const meta = { title: "Who's online", description: "Persona with presence and an AvatarGroup that compacts large groups", order: 17, category: "app" };
 
 const MEMBERS = ["Alex Chen", "Maria Garcia", "Sam Lee", "Priya Patel", "Jordan Kim", "Taylor Nguyen"];
 

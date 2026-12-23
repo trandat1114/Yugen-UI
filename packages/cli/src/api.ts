@@ -87,7 +87,7 @@ const COMMANDS: Record<string, Command> = {
   },
   add: {
     usage: "yugen add <components...> [options]",
-    summary: "Copy component source into your project",
+    summary: "Copy component source, or a block (block-login), into your project",
     options: {
       ...COMMON,
       all: { type: "boolean" },
@@ -180,8 +180,12 @@ const COMMANDS: Record<string, Command> = {
   list: {
     usage: "yugen list [query] [options]",
     summary: "List the components in the registry",
-    options: { ...COMMON, json: { type: "boolean" }, registry: { type: "string" } },
-    help: ["    --json              Print JSON", "    --registry <url>    Registry URL or local directory"],
+    options: { ...COMMON, json: { type: "boolean" }, blocks: { type: "boolean" }, registry: { type: "string" } },
+    help: [
+      "    --blocks            List the blocks of the Blocks page instead",
+      "    --json              Print JSON",
+      "    --registry <url>    Registry URL or local directory",
+    ],
   },
   doctor: {
     usage: "yugen doctor [options]",
@@ -375,7 +379,7 @@ export async function run(argv: string[]): Promise<number> {
         return 0;
       }
       case "list":
-        await list({ cwd, query: positionals[0], json: bool("json"), registry: str("registry") });
+        await list({ cwd, query: positionals[0], json: bool("json"), blocks: bool("blocks"), registry: str("registry") });
         return 0;
       case "doctor":
         banner();

@@ -1,6 +1,6 @@
 import { Button, Card, Divider, Field, Select, Switch, toast } from "@/components/ui";
 
-export const meta = { title: "Preferences", description: "Account settings with Select, Switch and Toast", order: 5 };
+export const meta = { title: "Preferences", description: "Account settings with Select, Switch and Toast", order: 5, category: "app" };
 
 const SETTINGS = [
   { id: "public", label: "Public stats", hint: "Let others see your total plays.", on: true },
