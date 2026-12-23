@@ -140,7 +140,7 @@ export default function Page() {
           <P>
             Tuỳ chọn: <C>-t, --template</C>, <C>--lang en|vi</C> (ngôn ngữ chữ trong app, với template có cả hai; mặc định tiếng Anh), <C>--pm npm|pnpm|yarn|bun</C>, <C>--no-install</C>, <C>--no-git</C>, <C>--force</C> (ghi vào thư
             mục không trống). <C>npx create-yugen-ui@latest</C> là cách gọi ngắn của lệnh này. Template nằm sẵn trong gói nên không cần
-            mạng. Xem trước ở <A href={docsPath("/templates")}>Templates</A>.
+            mạng, trừ Glass: 38 ảnh (2 MB) của nó được tải từ repo theo tag phát hành của CLI và đối chiếu SHA-256. Xem trước ở <A href={docsPath("/templates")}>Templates</A>.
           </P>
         </div>
       </DocSection>
@@ -345,7 +345,7 @@ export default function Page() {
             rows={[
               [<C key="h">trandat1114.github.io</C>, "init, add, update, diff, list, remove (item registry)"],
               [<C key="h">registry.npmjs.org</C>, "doctor (phiên bản yugen-ui mới nhất, timeout 3 giây); lệnh cài do package manager chạy"],
-              [<C key="h">api.github.com, raw.githubusercontent.com</C>, "chỉ create --ref (2 lệnh gọi API không xác thực, rồi tải file template)"],
+              [<C key="h">api.github.com, raw.githubusercontent.com</C>, "create --ref (2 lệnh gọi API không xác thực, rồi tải file template); create -t glass (ảnh của nó, chỉ raw.githubusercontent.com)"],
             ]}
           />
           <P>

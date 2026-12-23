@@ -22,7 +22,10 @@ const createVersion = readJson(path.join(createDir, "package.json")).version;
 const tarball = (pkgName, v) => `${pkgName.replace(/^@/, "").replace("/", "-")}-${v}.tgz`;
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "yugen-smoke-"));
-const sh = (cmd, cwd) => execSync(cmd, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, CI: "1" } });
+// Ảnh của template không có trong gói (#320): `create` chép từ templates/ của repo thay vì tải từ GitHub.
+const repoTemplates = path.resolve(cli, "../../templates");
+const sh = (cmd, cwd) =>
+  execSync(cmd, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, CI: "1", YUGEN_TEMPLATE_ASSETS: repoTemplates } });
 const q = (p) => `"${p}"`;
 let failed = 0;
 const check = (ok, label) => {
@@ -58,6 +61,10 @@ try {
     `dist/registry-integrity.json (yugen-ui ${integrity?.version}, ${Object.keys(integrity?.items ?? {}).length} items)`,
   );
 
+  const packed = sh("npm pack --dry-run --json --ignore-scripts", cli);
+  const pictures = JSON.parse(packed)[0].files.filter((f) => /\.(avif|webp|png|jpe?g|gif)$/i.test(f.path));
+  check(pictures.length === 0, `no pictures in the package (${pictures.length})`);
+
   const templates = readJson(path.join(installed, "templates/templates.json"));
   for (const t of templates) {
     const dir = `app-${t.name}`;
@@ -68,6 +75,14 @@ try {
       pkg.name === dir && !!pkg.dependencies?.["yugen-ui"] && fs.existsSync(path.join(target, ".gitignore")) && !fs.existsSync(path.join(target, "_gitignore")) && !fs.existsSync(path.join(target, "_package.json")),
       `create-yugen-ui -t ${t.name} (yugen-ui ${pkg.dependencies?.["yugen-ui"]})`,
     );
+    const assets = path.join(installed, "templates", t.dir, "_assets.json");
+    if (fs.existsSync(assets)) {
+      const { files } = readJson(assets);
+      check(
+        files.every((f) => fs.existsSync(path.join(target, f.path))) && !fs.existsSync(path.join(target, "_assets.json")),
+        `create-yugen-ui -t ${t.name}: ${files.length} pictures in place`,
+      );
+    }
   }
 
   // --lang: starter bằng tiếng Việt chỉ còn file vi, <html lang="vi">.

@@ -1,11 +1,59 @@
 import * as React from "react";
 import { Toaster } from "yugen-ui";
-import { useLanding } from "./context";
-import { Faq } from "./Faq";
-import { Features } from "./Features";
-import { Pricing } from "./Pricing";
+import FaqBlock from "./components/blocks/faq";
+import FeaturesGrid from "./components/blocks/features-grid";
+import PricingTiers from "./components/blocks/pricing-tiers";
+import TestimonialsBlock from "./components/blocks/testimonials";
+import { type SectionId, useLanding } from "./context";
 import { SignUpSection } from "./SignUpSection";
-import { Testimonials } from "./Testimonials";
+
+/** Wraps a block: the id that in-page links (/#pricing) point to, kept clear of the sticky header. */
+function Anchor({ section, children }: { section?: SectionId; children: React.ReactNode }) {
+  const { sectionId } = useLanding();
+  return (
+    <div id={section && sectionId(section)} className="scroll-mt-16">
+      {children}
+    </div>
+  );
+}
+
+// The sections are blocks from the Yugen UI block library (src/components/blocks/, `yugen add block-<name>`): the text
+// comes from the content files, and headings start one level lower in the embedded preview.
+function Features() {
+  const { t, embedded } = useLanding();
+  return (
+    <Anchor section="features">
+      <FeaturesGrid content={t.features} level={embedded ? 3 : 2} />
+    </Anchor>
+  );
+}
+
+function Pricing() {
+  const { t, embedded } = useLanding();
+  return (
+    <Anchor section="pricing">
+      <PricingTiers content={{ ...t.pricing, locale: t.locale, currency: t.currency }} level={embedded ? 3 : 2} />
+    </Anchor>
+  );
+}
+
+function Testimonials() {
+  const { t, embedded } = useLanding();
+  return (
+    <Anchor>
+      <TestimonialsBlock content={t.testimonials} level={embedded ? 3 : 2} />
+    </Anchor>
+  );
+}
+
+function Faq() {
+  const { t, embedded } = useLanding();
+  return (
+    <Anchor section="faq">
+      <FaqBlock content={t.faq} level={embedded ? 3 : 2} />
+    </Anchor>
+  );
+}
 
 const SECTIONS = [Features, Pricing, Testimonials, Faq, SignUpSection];
 

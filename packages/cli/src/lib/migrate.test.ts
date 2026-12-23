@@ -66,7 +66,7 @@ console.log(other.dialogMessages);
 
 describe("migrate: JSX", () => {
   it("renames props and old values on known components, aliases followed", () => {
-    const r = stable(`import { Autocomplete, Carousel, Divider as Rule, List, Stat, TimelineItem, Tree } from "yugen-ui";
+    const r = stable(`import { Autocomplete, Carousel, Divider as Rule, List, Stat, TeachingPopoverFooter, TimelineItem, Tree } from "yugen-ui";
 
 export const A = () => (
   <>
@@ -77,6 +77,7 @@ export const A = () => (
     <Stat size={"hero"} />
     <TimelineItem intent="danger" />
     <Tree onSelectedChange={setValue} />
+    <TeachingPopoverFooter layout="vertical" />
   </>
 );
 `);
@@ -87,6 +88,7 @@ export const A = () => (
     expect(r.code).toContain('<Stat size={"extra-large"} />');
     expect(r.code).toContain('<TimelineItem intent="error" />');
     expect(r.code).toContain("<Tree onSelectionChange={setValue} />");
+    expect(r.code).toContain('<TeachingPopoverFooter orientation="vertical" />');
   });
 
   it("rewrites boolean props with their opposite and expressions", () => {
@@ -111,12 +113,14 @@ export const A = () => <DatePicker onSelectDate={(d) => setDate(d)} />;
   });
 
   it("marks what it cannot rewrite: removed Calendar props, a dynamic old value, both props set", () => {
-    const r = stable(`import { Calendar, Carousel, List } from "yugen-ui";
+    const r = stable(`import { Calendar, Carousel, List, Sheet } from "yugen-ui";
 export const A = () => (
   <div>
     <Calendar onDayClick={pick} />
     <Carousel gap={size} />
     <List variant="subtle" appearance="outline" />
+    <Sheet breakpoint={640} />
+    <Sheet breakpoint="xl" />
   </div>
 );
 `);
@@ -124,7 +128,8 @@ export const A = () => (
     expect(r.code).toContain('Carousel: gap no longer accepts "XS", "S", "M", "L", "XL"');
     expect(r.code).toContain("List: both variant and appearance are set");
     expect(r.code).toContain('<List variant="subtle" appearance="outline" />');
-    expect(r.todos).toHaveLength(3);
+    expect(r.code).toContain('Sheet: breakpoint={640} (px) is removed; use a token such as breakpoint="2xl" (42rem = 672px).');
+    expect(r.todos).toHaveLength(4);
   });
 
   it("replaces withToaster with a <Toaster /> child and imports it", () => {
