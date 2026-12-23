@@ -3,14 +3,11 @@
 import * as React from "react";
 import { cn } from "@/lib/cn";
 import { useComponentDefaults } from "../YugenProvider/context";
-import { warnDeprecated } from "@/lib/deprecate";
 
 /** Fluent 2 Divider — https://fluent2.microsoft.design/components/web/react/core/divider/usage */
 export interface DividerProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Hướng của đường kẻ (mặc định ngang), như ButtonGroup, Toolbar, Stepper. */
   orientation?: "horizontal" | "vertical";
-  /** @deprecated Use `orientation="vertical"`. Will be removed in v1.0.0. */
-  vertical?: boolean;
   /** Vị trí nội dung (chữ / icon) trên đường kẻ. */
   alignContent?: "start" | "center" | "end";
   appearance?: "default" | "subtle" | "brand" | "strong";
@@ -27,8 +24,7 @@ const APPEARANCE = {
 
 export function Divider(inProps: DividerProps & { ref?: React.Ref<HTMLDivElement> }) {
   const {
-    orientation: orientationProp,
-    vertical: verticalLegacy,
+    orientation = "horizontal",
     alignContent = "center",
     appearance = "default",
     inset = false,
@@ -37,8 +33,7 @@ export function Divider(inProps: DividerProps & { ref?: React.Ref<HTMLDivElement
     ref,
     ...props
   } = useComponentDefaults("Divider", inProps);
-  if (verticalLegacy !== undefined) warnDeprecated("Divider.vertical", 'use orientation="vertical"', "1.0.0");
-  const vertical = (orientationProp ?? (verticalLegacy ? "vertical" : "horizontal")) === "vertical";
+  const vertical = orientation === "vertical";
   const hasContent = children != null && children !== false;
   return (
     <div

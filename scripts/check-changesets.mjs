@@ -3,8 +3,9 @@
  * Kiểm tra loại bump của các changeset trong .changeset/ theo quy tắc cho từng số (docs › Versioning; CONTRIBUTING ›
  * Changeset). Chạy trong CI (`npm run check:changesets`).
  *
- *   - `major` chỉ từ 1.0. Trước 1.0, thay đổi phá vỡ là `minor`, tóm tắt mở đầu bằng "**Breaking:**".
- *   - `major` (từ 1.0) mở đầu bằng "**Breaking:**"; `patch` thì không bao giờ.
+ *   - `major` chỉ từ 1.0. Trước 1.0, thay đổi phá vỡ là `minor`, tóm tắt mở đầu bằng "**Breaking:**"; `major` lúc đó
+ *     là bản phát hành 1.0.0 (gỡ các API 0.x đã deprecate) và tóm tắt nhắc tới 1.0.
+ *   - `major` mở đầu bằng "**Breaking:**"; `patch` thì không bao giờ.
  *   - Tóm tắt mở đầu bằng "Fix" là `patch`; "New" (component, prop, token… mới) là `minor`.
  *   - PR vào `main` hoặc `release/*` chỉ mang `patch` — minor và major đi qua `next`. PR `next → main` được miễn.
  *   - Khi chạy trên PR, chỉ kiểm tra changeset được sửa trong PR; không quét lại các changeset đang chờ từ PR khác.
@@ -38,9 +39,9 @@ export function parseChangeset(source) {
 export function changesetErrors({ bump, summary }, { stable, patchOnly }) {
   const errors = [];
   const breaking = /^\*\*Breaking:?\*\*/i.test(summary);
-  if (bump === "major" && !stable)
+  if (bump === "major" && !stable && !/\b1\.0\b/.test(summary))
     errors.push('`major` chỉ dùng từ 1.0. Trước 1.0, thay đổi phá vỡ là `minor`, tóm tắt mở đầu bằng "**Breaking:**".');
-  if (bump === "major" && stable && !breaking) errors.push('`major` cần tóm tắt mở đầu bằng "**Breaking:**" kèm cách chuyển đổi.');
+  if (bump === "major" && !breaking) errors.push('`major` cần tóm tắt mở đầu bằng "**Breaking:**" kèm cách chuyển đổi.');
   if (bump === "patch" && breaking) errors.push("thay đổi phá vỡ không bao giờ là `patch`.");
   if (bump !== "patch" && /^Fix(es|ed)?\b/.test(summary))
     errors.push("sửa lỗi là `patch`. Bản minor chỉ tăng khi có API mới, để số phiên bản không tăng vì sửa lỗi.");

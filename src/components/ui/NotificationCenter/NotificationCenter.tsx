@@ -23,13 +23,13 @@ import { ErrorState, useSpinDelay } from "../Loading/Loading";
 import { Popover, PopoverSurface, PopoverTrigger } from "../Popover/Popover";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger, type SheetBreakpoint } from "../Sheet/Sheet";
 import { useMediaQuery } from "../hooks/useMediaQuery";
-import { minWidthQuery, warnPxBreakpoint } from "../_internal/breakpoint";
+import { minWidthQuery } from "../_internal/breakpoint";
 import { SkeletonList } from "../Skeleton/Skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../Tabs/Tabs";
 import { useYugenLocale, useYugenMessages } from "../YugenProvider/context";
 import { notificationCenterMessagesEn, type NotificationCenterMessages } from "./messages";
 
-export { notificationCenterMessages, notificationCenterMessagesVi, notificationCenterMessagesEn, type NotificationCenterMessages } from "./messages";
+export { notificationCenterMessagesVi, notificationCenterMessagesEn, type NotificationCenterMessages } from "./messages";
 
 export type NotificationIntent = "info" | "success" | "warning" | "error";
 
@@ -441,11 +441,8 @@ export interface NotificationCenterProps
   title?: string;
   /** auto: Popover khi rộng ≥ breakpoint, bottom sheet khi hẹp hơn. */
   mode?: "auto" | "popover" | "sheet";
-  /**
-   * Chiều rộng viewport tối thiểu cho Popover, cùng token với Sheet / AppShell. Mặc định "3xl" (48rem = 768px).
-   * Số (px) vẫn chạy nhưng đã lỗi thời: dùng token. Bỏ ở 1.0.
-   */
-  breakpoint?: SheetBreakpoint | number;
+  /** Chiều rộng viewport tối thiểu cho Popover, cùng token với Sheet / AppShell. Mặc định "3xl" (48rem = 768px). */
+  breakpoint?: SheetBreakpoint;
   /** Đọc thông báo mới (chưa đọc) qua live region polite. Mặc định true. */
   announce?: boolean;
   /** Căn bảng theo nút (Popover). Mặc định "end". */
@@ -474,7 +471,6 @@ export function NotificationCenter({
   const msg = useYugenMessages("notificationCenter", notificationCenterMessagesEn);
   const title = titleProp ?? msg.title;
   const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange });
-  if (typeof breakpoint === "number") warnPxBreakpoint("NotificationCenter", breakpoint);
   const wide = useMediaQuery(minWidthQuery(breakpoint), { defaultValue: true });
   const asSheet = mode === "sheet" || (mode === "auto" && !wide);
   const headingId = React.useId();

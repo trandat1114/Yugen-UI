@@ -30,12 +30,13 @@ Chi tiết: [@yugen-ui/cli](https://trandat1114.github.io/Yugen-UI/#/concepts/cl
 ```
 
 ```tsx
-import { YugenProvider, Button } from "yugen-ui";
+import { YugenProvider, Button, Toaster } from "yugen-ui";
 
 export function App() {
   return (
-    <YugenProvider applyToDocument withToaster theme="light" brand="sakura">
+    <YugenProvider applyToDocument theme="light" brand="sakura">
       <Button appearance="primary">Xin chào</Button>
+      <Toaster />
     </YugenProvider>
   );
 }

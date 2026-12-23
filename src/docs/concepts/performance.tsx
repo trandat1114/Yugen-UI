@@ -107,10 +107,9 @@ export default function Page() {
           />
           <P>
             esbuild chia cả file vào chunk trước khi bỏ các export không dùng. Vì vậy import từ gốc gói,{" "}
-            <C>{"import { Combobox }"}</C> kéo theo Toaster, menu của Breadcrumb và thẻ chú thích vào chunk đầu: 66.28 kB, so với 38.07 kB
-            khi import từ <C>yugen-ui/Combobox</C>. Hai subpath tự chứa một phần như vậy: <C>yugen-ui/AIKit</C> cũng export Citation nên
-            StreamingMarkdown lấy từ đó có thẻ chú thích trong chunk đầu, còn <C>toast</C> từ <C>yugen-ui/Toast</C> kéo theo Toaster vì
-            cả hai nằm chung một file.
+            <C>{"import { Combobox }"}</C> kéo theo menu của Breadcrumb và thẻ chú thích vào chunk đầu: 60.28 kB, so với 39.60 kB khi
+            import từ <C>yugen-ui/Combobox</C>. Một subpath tự chứa một phần như vậy: <C>yugen-ui/AIKit</C> cũng export Citation nên
+            StreamingMarkdown lấy từ đó có thẻ chú thích trong chunk đầu.
           </P>
           <P>
             Next.js: thêm gói vào <C>optimizePackageImports</C> để dev server và bundle phía server chỉ nạp phần trang dùng. Cấu hình và
@@ -122,22 +121,12 @@ export default function Page() {
       <DocSection
         id="on-demand"
         title="Phần nạp lúc cần"
-        description="Bốn phần chỉ một số ứng dụng render có chunk riêng. Mỗi phần bắt đầu nạp ngay khi nó được render ở client."
+        description="Ba phần chỉ một số ứng dụng render có chunk riêng. Mỗi phần bắt đầu nạp ngay khi nó được render ở client."
       >
         <div className="flex flex-col gap-4">
           <SimpleTable
             head={["Phần", "Bắt đầu nạp", "Chunk đầu, 0.15 → 0.16", "Nạp sau"]}
             rows={[
-              [
-                <>
-                  Toaster của <C>withToaster</C>
-                </>,
-                "Lần render đầu ở client (sau hydrate nếu có SSR)",
-                <>
-                  <C>{"{ YugenProvider }"}</C> 24.91 → 13.31 kB
-                </>,
-                "12.5 kB",
-              ],
               [
                 "Menu “…” của Breadcrumb",
                 <>
@@ -177,12 +166,12 @@ export default function Page() {
               Sortable đã nạp, tag đang có focus vẫn giữ focus.
             </li>
             <li>
-              HTML từ server có các bản thay thế này và không có Toaster, nên hydrate khớp (
+              HTML từ server có các bản thay thế này, nên hydrate khớp (
               <A href={docsPath("/concepts/ssr#hydration")}>SSR & Next.js</A>).
             </li>
             <li>
-              <C>toast()</C> gọi trước khi Toaster nạp xong vẫn hiện khi nó mount. <C>{"<Toaster />"}</C> tự đặt làm con của provider gốc
-              thì nằm trong chunk đầu: toast đầu tiên không phải chờ chunk, và live region có trong trang từ lần vẽ đầu.
+              <C>{"<Toaster />"}</C> đặt làm con của provider gốc nằm trong chunk đầu: toast đầu tiên không phải chờ chunk, và live region
+              có trong trang từ lần vẽ đầu.
             </li>
             <li>
               Hai component nhẹ đi mà không nạp gì sau. Nav không còn import Tooltip (Sidebar của AppShell gắn tooltip cho dạng rail):{" "}

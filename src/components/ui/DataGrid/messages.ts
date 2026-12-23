@@ -62,6 +62,3 @@ export const dataGridMessagesEn: DataGridMessages = {
   requiredColumn: "Always shown",
   close: "Close",
 };
-
-/** @deprecated Use `dataGridMessagesVi` (Vietnamese) or `dataGridMessagesEn`. Will be removed in v1.0.0. */
-export const dataGridMessages = dataGridMessagesVi;

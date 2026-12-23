@@ -50,6 +50,3 @@ export const sortableMessagesEn: SortableMessages = {
   droppedIn: "Dropped {item} in {list}, position {position} of {total}.",
   canceled: "Canceled. {item} is back at position {position} of {total}.",
 };
-
-/** @deprecated Use `sortableMessagesVi` (Vietnamese) or `sortableMessagesEn`. Will be removed in v1.0.0. */
-export const sortableMessages = sortableMessagesVi;

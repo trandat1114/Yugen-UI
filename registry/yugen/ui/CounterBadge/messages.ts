@@ -27,6 +27,3 @@ export const counterBadgeMessagesEn: CounterBadgeMessages = {
   count: (count) => (count === 1 ? "1 notification" : `${count} notifications`),
   overflow: (overflowCount) => `More than ${overflowCount} notifications`,
 };
-
-/** @deprecated Use `counterBadgeMessagesVi` (Vietnamese) or `counterBadgeMessagesEn`. Will be removed in v1.0.0. */
-export const counterBadgeMessages = counterBadgeMessagesVi;

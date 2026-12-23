@@ -6,7 +6,7 @@ import { usePortalThemeProps, useYugenMessages, useComponentDefaults } from "../
 import { dialogMessagesEn } from "./messages";
 import { cn } from "@/lib/cn";
 
-export { dialogMessages, dialogMessagesVi, dialogMessagesEn, type DialogMessages } from "./messages";
+export { dialogMessagesVi, dialogMessagesEn, type DialogMessages } from "./messages";
 
 /** Fluent 2 Dialog — https://fluent2.microsoft.design/components/web/react/core/dialog/usage */
 export const Dialog = DialogPrimitive.Root;

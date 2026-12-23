@@ -23,12 +23,6 @@ export interface ChartMessages {
   other: string;
   /** Nút bật đường xu hướng của ScatterChart. */
   trend: string;
-  /** @deprecated StatTile đọc `messages.stat` (Stat); ba chuỗi này không còn được dùng, sẽ bỏ ở 1.0. */
-  increase: string;
-  /** @deprecated Dùng `messages.stat.decrease`. */
-  decrease: string;
-  /** @deprecated Dùng `messages.stat.noChange`. */
-  noChange: string;
   /** ChartBrush: tên cửa sổ thu phóng, dòng "Đang xem … · n/N mốc", nút đặt lại. */
   brush: string;
   brushRoleDescription: string;
@@ -91,9 +85,6 @@ export const chartMessagesVi: ChartMessages = {
   name: "Tên",
   other: "Khác",
   trend: "Xu hướng",
-  increase: "Tăng",
-  decrease: "Giảm",
-  noChange: "Không đổi",
   brush: "Vùng xem",
   brushRoleDescription: "cửa sổ thu phóng",
   brushViewing: "Đang xem",
@@ -138,9 +129,6 @@ export const chartMessagesEn: ChartMessages = {
   name: "Name",
   other: "Other",
   trend: "Trend",
-  increase: "Increase",
-  decrease: "Decrease",
-  noChange: "No change",
   brush: "Visible range",
   brushRoleDescription: "zoom window",
   brushViewing: "Showing",
@@ -174,6 +162,3 @@ export const chartMessagesEn: ChartMessages = {
     `Radar chart: ${axes} ${axes === 1 ? "axis" : "axes"}${series.length ? `, ${seriesEn(series)}` : ""}. Use the arrow keys to move between axes.`,
   radialSummary: ({ value, max, label }) => `Radial chart: ${value} of ${max}${label ? `, ${label}` : ""}.`,
 };
-
-/** @deprecated Use `chartMessagesVi` (Vietnamese) or `chartMessagesEn`. Will be removed in v1.0.0. */
-export const chartMessages = chartMessagesVi;

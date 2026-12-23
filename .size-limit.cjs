@@ -15,7 +15,7 @@
 const PEERS = ["react", "react-dom", "react/jsx-runtime", "tailwindcss"];
 
 /**
- * `import()` trong thư viện (Toaster của YugenProvider, #346) là chunk nạp lười với bundler của app (Vite, webpack,
+ * `import()` trong thư viện (menu của Breadcrumb, thẻ chú thích của StreamingMarkdown, #350) là chunk nạp lười với bundler của app (Vite, webpack,
  * Next.js): đo lần tải đầu, không tính chunk đó. Không có plugin này, esbuild (không tách chunk) gộp chunk lười vào cùng
  * file và bọc mọi module nó dùng trong hàm khởi tạo (+0.3–0.7 kB cho mọi mục), điều bundler thật không làm.
  */

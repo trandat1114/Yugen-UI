@@ -24,7 +24,7 @@ import {
   type SizeInput,
 } from "../_internal/resizableLayout";
 
-export { resizableMessages, resizableMessagesVi, resizableMessagesEn, type ResizableMessages } from "./messages";
+export { resizableMessagesVi, resizableMessagesEn, type ResizableMessages } from "./messages";
 
 /**
  * Resizable: panels with dividers people drag or move with the keyboard (WAI-ARIA window splitter pattern).

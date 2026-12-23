@@ -114,15 +114,3 @@ export const chatComposerMessagesEn: ChatComposerMessages = {
   countPrefix: "Typed",
   countSuffix: "characters",
 };
-
-/** @deprecated Use `messageScrollerMessagesVi` (Vietnamese) or `messageScrollerMessagesEn`. Will be removed in v1.0.0. */
-export const messageScrollerMessages = messageScrollerMessagesVi;
-
-/** @deprecated Use `messageBubbleMessagesVi` (Vietnamese) or `messageBubbleMessagesEn`. Will be removed in v1.0.0. */
-export const messageBubbleMessages = messageBubbleMessagesVi;
-
-/** @deprecated Use `typingIndicatorMessagesVi` (Vietnamese) or `typingIndicatorMessagesEn`. Will be removed in v1.0.0. */
-export const typingIndicatorMessages = typingIndicatorMessagesVi;
-
-/** @deprecated Use `chatComposerMessagesVi` (Vietnamese) or `chatComposerMessagesEn`. Will be removed in v1.0.0. */
-export const chatComposerMessages = chatComposerMessagesVi;

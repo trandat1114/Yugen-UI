@@ -98,6 +98,3 @@ export const notificationCenterMessagesEn: NotificationCenterMessages = {
   today: "Today",
   yesterday: "Yesterday",
 };
-
-/** @deprecated Use `notificationCenterMessagesVi` (Vietnamese) or `notificationCenterMessagesEn`. Will be removed in v1.0.0. */
-export const notificationCenterMessages = notificationCenterMessagesVi;

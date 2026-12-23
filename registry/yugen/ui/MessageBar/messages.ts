@@ -15,6 +15,3 @@ declare module "../YugenProvider/context" {
 export const messageBarMessagesVi: MessageBarMessages = { dismiss: "Đóng thông báo" };
 
 export const messageBarMessagesEn: MessageBarMessages = { dismiss: "Dismiss" };
-
-/** @deprecated Use `messageBarMessagesVi` (Vietnamese) or `messageBarMessagesEn`. Will be removed in v1.0.0. */
-export const messageBarMessages = messageBarMessagesVi;

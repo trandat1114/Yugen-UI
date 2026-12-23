@@ -42,15 +42,15 @@ import {
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `loop` | `boolean` | `false` | Wraps around at both ends. The old name circular is deprecated (removed in 1.0). |
+| `loop` | `boolean` | `false` | Wraps around at both ends. |
 | `slidesPerView` | `number` | — | Number of slides visible at once; a fraction reveals the next slide (1.15, 2.5). Leave it empty for 100%. |
-| `gap` | `"none" \| "extra-small" \| "small" \| "medium" \| "large" \| "extra-large"` | `"small"` | Spacing between slides (spacing token). The short names "XS" … "XL" are deprecated (removed in 1.0). |
+| `gap` | `"none" \| "extra-small" \| "small" \| "medium" \| "large" \| "extra-large"` | `"small"` | Spacing between slides (spacing token). |
 | `autoplay / defaultAutoplay / onAutoplayChange` | `boolean / boolean / (value) => void` | `— / false` | Autoplay (controlled / uncontrolled). defaultAutoplay is ignored under prefers-reduced-motion. |
 | `autoplayInterval` | `number` | `4000` | Time per slide (ms); progress shows in the active dot / thumbnail. |
 | `activeIndex / defaultActiveIndex / onActiveIndexChange` | `number / number / (index: number) => void` | `— / 0` | Current slide, counted from 0 (controlled / uncontrolled); called when the current slide changes. |
 | `CarouselCard.className` | `string` | — | basis-full by default; basis-4/5 or basis-1/2 when slidesPerView isn't used. |
-| `CarouselNavContainer.showAutoplayToggle` | `boolean` | `false` | Shows the button that turns autoplay on / off. The old name autoplay is deprecated (removed in 1.0). |
-| `CarouselNavContainer.previousLabel / nextLabel` | `string` | `"Previous slide" / "Next slide"` | aria-label of the navigation buttons. The old name prevLabel is deprecated (removed in 1.0). |
+| `CarouselNavContainer.showAutoplayToggle` | `boolean` | `false` | Shows the button that turns autoplay on / off. |
+| `CarouselNavContainer.previousLabel / nextLabel` | `string` | `"Previous slide" / "Next slide"` | aria-label of the navigation buttons. |
 | `CarouselThumbnails / CarouselThumbnail` | `HTMLAttributes / ButtonHTMLAttributes` | — | Thumbnail tablist; each CarouselThumbnail matches the slide at the same position. |
 
 ## Examples

@@ -15,6 +15,3 @@ declare module "../YugenProvider/context" {
 export const skeletonMessagesVi: SkeletonMessages = { label: "Đang tải nội dung" };
 
 export const skeletonMessagesEn: SkeletonMessages = { label: "Loading content" };
-
-/** @deprecated Use `skeletonMessagesVi` (Vietnamese) or `skeletonMessagesEn`. Will be removed in v1.0.0. */
-export const skeletonMessages = skeletonMessagesVi;

@@ -26,7 +26,7 @@ import {
 } from "./useDataGrid";
 
 export * from "./useDataGrid";
-export { dataGridMessages, dataGridMessagesVi, dataGridMessagesEn, type DataGridMessages } from "./messages";
+export { dataGridMessagesVi, dataGridMessagesEn, type DataGridMessages } from "./messages";
 
 /**
  * Fluent 2 DataGrid — https://react.fluentui.dev/?path=/docs/components-datagrid--docs

@@ -124,6 +124,3 @@ export const questionnaireMessagesEn: QuestionnaireMessages = {
   next: "Next",
   orPress: "or press",
 };
-
-/** @deprecated Use `questionnaireMessagesVi` (Vietnamese) or `questionnaireMessagesEn`. Will be removed in v1.0.0. */
-export const questionnaireMessages = questionnaireMessagesVi;

@@ -23,7 +23,7 @@ import { SpotlightOverlay } from "../_internal/spotlight";
 import { matchesMedia } from "../hooks/useMediaQuery";
 import { tourMessagesEn } from "./messages";
 
-export { tourMessages, tourMessagesVi, tourMessagesEn, type TourMessages } from "./messages";
+export { tourMessagesVi, tourMessagesEn, type TourMessages } from "./messages";
 
 /** Vị trí popover so với phần tử — start / end theo hướng chữ (tự đảo ở RTL). */
 export type TourPlacement = "top" | "bottom" | "start" | "end";

@@ -10,7 +10,7 @@ import { useYugenMessages } from "../YugenProvider/context";
 import { reasoningMessagesEn } from "./messages";
 import { StreamingMarkdown } from "./StreamingMarkdown";
 
-export { reasoningMessages, reasoningMessagesVi, reasoningMessagesEn, type ReasoningMessages } from "./messages";
+export { reasoningMessagesVi, reasoningMessagesEn, type ReasoningMessages } from "./messages";
 
 /** Thời lượng gọn theo giây: 12s · 1m 05s. */
 export function formatReasoningDuration(ms: number): string {

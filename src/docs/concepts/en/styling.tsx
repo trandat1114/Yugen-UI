@@ -219,8 +219,8 @@ export default function Page() {
             steps; element sizes (<C>h-8</C>, <C>size-5</C>, <C>w-64</C>) use the other numbers.
           </P>
           <P>
-            The old uppercase aliases (<C>p-M</C>, <C>gap-SNudge</C>) still work but are deprecated since 0.10 and will be removed in 1.0.
-            Replace them using the right-hand column of the table.
+            The old uppercase aliases (<C>p-M</C>, <C>gap-SNudge</C>) were removed in 1.0. Replace them using the right-hand column of the
+            table, or run <C>npx @yugen-ui/cli migrate</C>.
           </P>
           <div className="overflow-hidden rounded-xlarge border border-stroke-2 bg-background-1">
             {SPACING.map((s) => (

@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 import { useYugenMessages, useComponentDefaults } from "../YugenProvider/context";
 import { spinnerMessagesEn } from "./messages";
 
-export { spinnerMessages, spinnerMessagesVi, spinnerMessagesEn, type SpinnerMessages } from "./messages";
+export { spinnerMessagesVi, spinnerMessagesEn, type SpinnerMessages } from "./messages";
 
 /** Fluent 2 Spinner — https://fluent2.microsoft.design/components/web/react/core/spinner/usage */
 const SIZE = {

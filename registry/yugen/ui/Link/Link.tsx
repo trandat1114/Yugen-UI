@@ -8,7 +8,7 @@ import { cvx } from "@/lib/cvx";
 import { useYugenMessages, useComponentDefaults } from "../YugenProvider/context";
 import { linkMessagesEn } from "./messages";
 
-export { linkMessages, linkMessagesVi, linkMessagesEn, type LinkMessages } from "./messages";
+export { linkMessagesVi, linkMessagesEn, type LinkMessages } from "./messages";
 
 /** Fluent 2 Link — https://fluent2.microsoft.design/components/web/react/core/link/usage */
 const linkVariants = cvx(

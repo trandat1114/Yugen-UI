@@ -39,6 +39,3 @@ export const tagPickerMessagesEn: TagPickerMessages = {
   openList: "Open list",
   listLabel: "Suggestions",
 };
-
-/** @deprecated Use `tagPickerMessagesVi` (Vietnamese) or `tagPickerMessagesEn`. Will be removed in v1.0.0. */
-export const tagPickerMessages = tagPickerMessagesVi;

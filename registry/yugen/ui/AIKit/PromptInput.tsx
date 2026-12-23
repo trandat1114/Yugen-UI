@@ -29,7 +29,7 @@ import { useYugenLocale, useYugenMessages } from "../YugenProvider/context";
 import { promptInputMessagesEn, type PromptInputMessages } from "./messages";
 import { useComposedRefs } from "../_internal/composeRefs";
 
-export { promptInputMessages, promptInputMessagesVi, promptInputMessagesEn, type PromptInputMessages } from "./messages";
+export { promptInputMessagesVi, promptInputMessagesEn, type PromptInputMessages } from "./messages";
 
 /* ================================================================ Tệp */
 

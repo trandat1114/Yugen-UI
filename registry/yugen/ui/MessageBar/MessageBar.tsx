@@ -14,7 +14,7 @@ import { cvx } from "@/lib/cvx";
 import { useYugenMessages } from "../YugenProvider/context";
 import { messageBarMessagesEn } from "./messages";
 
-export { messageBarMessages, messageBarMessagesVi, messageBarMessagesEn, type MessageBarMessages } from "./messages";
+export { messageBarMessagesVi, messageBarMessagesEn, type MessageBarMessages } from "./messages";
 
 /** Fluent 2 MessageBar — https://fluent2.microsoft.design/components/web/react/core/messagebar/usage */
 const messageBarVariants = cvx(

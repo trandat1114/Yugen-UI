@@ -298,13 +298,6 @@ export default function Page() {
               },
               { name: "withTooltipProvider", type: "boolean", defaultValue: "true", description: "Wraps a TooltipProvider (300ms delay) around the Tooltips inside." },
               {
-                name: "withToaster",
-                type: "boolean",
-                defaultValue: "false",
-                description:
-                  "Deprecated in 1.0.0. Render <Toaster /> as a child of the root provider so toast() works and its position and limit are explicit; the default is bottom-end (bottom-start in RTL).",
-              },
-              {
                 name: "messages",
                 type: "YugenMessagesInput",
                 description: "Replaces components' built-in strings (English by default) by namespace, such as messagesVi for Vietnamese. Nested providers inherit, then override. See Interface language.",

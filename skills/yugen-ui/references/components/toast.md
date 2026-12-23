@@ -41,12 +41,12 @@ import { Toaster, useToast, toast } from "@/components/ui";
 | `Toaster.position` | `"top-start" \| "top" \| "top-end" \| "bottom-start" \| "bottom" \| "bottom-end"` | `"bottom-end"` | Position of the notification region. |
 | `Toaster.toasterId` | `string` | — | Identifier when there are several Toasters; use it with useToast(toasterId). |
 | `Toaster.limit` | `number` | `5` | Number of toasts shown at once. |
-| `useToast(toasterId?)` | `{ dispatchToast, dismissToast, dismissAllToasts }` | — | Imperative API; dispatchToast returns the id. The dispatchToast function imported straight from the package is deprecated (removed in 1.0): use toast() or useToast().dispatchToast. |
+| `useToast(toasterId?)` | `{ dispatchToast, dismissToast, dismissAllToasts }` | — | Imperative API; dispatchToast returns the id. |
 | `intent` | `"info" \| "success" \| "warning" \| "error"` | `"info"` | Icon and icon color. |
 | `title / body` | `ReactNode` | — | Title (body1 semibold) and body. |
 | `action` | `{ label: string; altText?: string; onClick?: () => void }` | — | Link-style action to the right of the title. |
 | `timeout` | `number` | `3000` | Time before the toast closes on its own (ms); -1 = never. |
-| `toastId / onDismiss / dismissible` | `string / () => void / boolean` | `— / — / true` | Fixed id, callback on dismiss, shows the X button. The old name hideDismiss is deprecated (removed in 1.0). |
+| `toastId / onDismiss / dismissible` | `string / () => void / boolean` | `— / — / true` | Fixed id, callback on dismiss, shows the X button. |
 
 ## Examples
 

@@ -10,7 +10,7 @@ import { Prose, type ProseProps } from "../Prose/Prose";
 import { useYugenMessages } from "../YugenProvider/context";
 import { markdownMessagesEn, type MarkdownMessages } from "./messages";
 
-export { markdownMessages, markdownMessagesVi, markdownMessagesEn, type MarkdownMessages } from "./messages";
+export { markdownMessagesVi, markdownMessagesEn, type MarkdownMessages } from "./messages";
 
 export interface MarkdownLink {
   href: string;

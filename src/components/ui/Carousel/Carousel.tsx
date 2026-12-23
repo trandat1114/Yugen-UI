@@ -3,7 +3,6 @@ import { useControllableState } from "../hooks/useControllableState";
 import { useDirection } from "@radix-ui/react-direction";
 import { ChevronLeft20Regular, ChevronRight20Regular, Pause20Regular, Play20Regular } from "../_internal/icons";
 import { cn } from "@/lib/cn";
-import { warnDeprecated } from "@/lib/deprecate";
 import { useIsomorphicLayoutEffect } from "../_internal/useIsomorphicLayoutEffect";
 import { matchesMedia } from "../hooks/useMediaQuery";
 import { Button } from "../Button/Button";
@@ -11,14 +10,11 @@ import { useYugenMessages } from "../YugenProvider/context";
 import { carouselMessagesEn } from "./messages";
 import { useComposedRefs } from "../_internal/composeRefs";
 
-export { carouselMessages, carouselMessagesVi, carouselMessagesEn, type CarouselMessages } from "./messages";
+export { carouselMessagesVi, carouselMessagesEn, type CarouselMessages } from "./messages";
 
 /** Fluent 2 Carousel — https://fluent2.microsoft.design/components/web/react/core/carousel/usage (+ Yugen Labs: progress, peek, thumbnails) */
-/** Khoảng cách giữa các slide. Tên ngắn cũ "XS" | "S" | "M" | "L" | "XL" đã lỗi thời (bỏ ở 1.0). */
-export type CarouselGap = CarouselGapName | CarouselGapLegacy;
-type CarouselGapName = "none" | "extra-small" | "small" | "medium" | "large" | "extra-large";
-/** @deprecated Use "extra-small" | "small" | "medium" | "large" | "extra-large". Will be removed in v1.0.0. */
-type CarouselGapLegacy = "XS" | "S" | "M" | "L" | "XL";
+/** Khoảng cách giữa các slide. */
+export type CarouselGap = "none" | "extra-small" | "small" | "medium" | "large" | "extra-large";
 type PauseReason = "hover" | "focus";
 
 interface CarouselContextValue {
@@ -39,7 +35,7 @@ interface CarouselContextValue {
   /** Gắn phần tử hiển thị tiến độ autoplay (nhận biến CSS --carousel-progress 0…1). */
   registerProgress: (element: HTMLElement) => () => void;
   slidesPerView?: number;
-  gap: CarouselGapName;
+  gap: CarouselGap;
   viewportRef: React.MutableRefObject<HTMLDivElement | null>;
   onViewportScroll: () => void;
   cancelProgrammaticScroll: () => void;
@@ -74,7 +70,7 @@ function inlineOffset(track: HTMLElement, slide: HTMLElement, rtl: boolean) {
   return rtl ? innerStart + track.clientWidth - slideRect.right : slideRect.left - innerStart;
 }
 
-const GAP_CLASS: Record<CarouselGapName, string> = {
+const GAP_CLASS: Record<CarouselGap, string> = {
   none: "gap-0",
   "extra-small": "gap-1",
   small: "gap-2",
@@ -82,7 +78,7 @@ const GAP_CLASS: Record<CarouselGapName, string> = {
   large: "gap-4",
   "extra-large": "gap-5",
 };
-const GAP_VALUE: Record<CarouselGapName, string> = {
+const GAP_VALUE: Record<CarouselGap, string> = {
   none: "0px",
   "extra-small": "var(--spacingXS)",
   small: "var(--spacingS)",
@@ -90,22 +86,6 @@ const GAP_VALUE: Record<CarouselGapName, string> = {
   large: "var(--spacingL)",
   "extra-large": "var(--spacingXL)",
 };
-const LEGACY_GAP: Record<CarouselGapLegacy, CarouselGapName> = {
-  XS: "extra-small",
-  S: "small",
-  M: "medium",
-  L: "large",
-  XL: "extra-large",
-};
-
-/** Đổi tên ngắn cũ ("M") sang tên đầy đủ ("medium"), cảnh báo một lần cho mỗi giá trị. */
-function resolveGap(gap: CarouselGap): CarouselGapName {
-  if (!Object.prototype.hasOwnProperty.call(LEGACY_GAP, gap)) return gap as CarouselGapName;
-  const name = LEGACY_GAP[gap as CarouselGapLegacy];
-  warnDeprecated(`Carousel.gap="${gap}"`, `use gap="${name}"`, "1.0.0");
-  return name;
-}
-
 /** Bàn phím cho tablist (chấm / thumbnail): mũi tên theo hướng chữ, Home / End. Trả về chỉ mục đích hoặc null. */
 function tabTarget(event: React.KeyboardEvent, ctx: CarouselContextValue, dir: "ltr" | "rtl") {
   const last = ctx.count - 1;
@@ -136,8 +116,6 @@ function tabTarget(event: React.KeyboardEvent, ctx: CarouselContextValue, dir: "
 export interface CarouselProps extends React.HTMLAttributes<HTMLElement> {
   /** Vòng lặp: từ slide cuối bấm "tiếp" (hoặc phím mũi tên) về slide đầu và ngược lại. */
   loop?: boolean;
-  /** @deprecated Use `loop`. Will be removed in v1.0.0. */
-  circular?: boolean;
   /** Tự chạy (controlled). Dùng kèm `onAutoplayChange`. */
   autoplay?: boolean;
   /** Bật tự chạy ngay từ đầu (uncontrolled) — bị bỏ qua khi người dùng bật giảm chuyển động. */
@@ -147,9 +125,7 @@ export interface CarouselProps extends React.HTMLAttributes<HTMLElement> {
   autoplayInterval?: number;
   /** Số slide thấy cùng lúc; số lẻ để lộ một phần slide kế (vd. 1.15). Bỏ trống = mỗi slide rộng 100%. */
   slidesPerView?: number;
-  /**
-   * Khoảng cách giữa các slide (token spacing). Mặc định "small". Tên ngắn cũ ("XS" … "XL") vẫn chạy nhưng đã lỗi thời.
-   */
+  /** Khoảng cách giữa các slide (token spacing). Mặc định "small". */
   gap?: CarouselGap;
   /** Slide hiện tại, đếm từ 0 (controlled). Dùng kèm `onActiveIndexChange`. */
   activeIndex?: number;
@@ -160,13 +136,12 @@ export interface CarouselProps extends React.HTMLAttributes<HTMLElement> {
 
 export function Carousel({
   loop,
-  circular: circularProp,
   autoplay: autoplayProp,
   defaultAutoplay = false,
   onAutoplayChange,
   autoplayInterval = 4000,
   slidesPerView,
-  gap: gapProp = "small",
+  gap = "small",
   activeIndex: activeIndexProp,
   defaultActiveIndex = 0,
   onActiveIndexChange,
@@ -176,9 +151,7 @@ export function Carousel({
   ref,
   ...props
 }: CarouselProps & { ref?: React.Ref<HTMLElement> }) {
-  if (circularProp !== undefined) warnDeprecated("Carousel.circular", "use loop", "1.0.0");
-  const wrap = loop ?? circularProp ?? false;
-  const gap = resolveGap(gapProp);
+  const wrap = loop ?? false;
   const viewportRef = React.useRef<HTMLDivElement | null>(null);
   const dir = useDirection();
   const msg = useYugenMessages("carousel", carouselMessagesEn);
@@ -583,29 +556,20 @@ function ProgressFill({ className }: { className?: string }) {
 export interface CarouselNavContainerProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Hiện nút bật / tắt tự chạy. */
   showAutoplayToggle?: boolean;
-  /** @deprecated Use `showAutoplayToggle` (`autoplay` on Carousel is the autoplay state). Will be removed in v1.0.0. */
-  autoplay?: boolean;
   /** aria-label nút trước. Mặc định lấy từ `messages.carousel.previous`. */
   previousLabel?: string;
-  /** @deprecated Use `previousLabel`. Will be removed in v1.0.0. */
-  prevLabel?: string;
   /** aria-label nút sau. Mặc định lấy từ `messages.carousel.next`. */
   nextLabel?: string;
 }
 
 /** Nút trước / sau + chấm điều hướng (tablist) + nút autoplay tuỳ chọn. Chấm đang chọn hiện tiến độ autoplay. */
 export function CarouselNavContainer({
-  showAutoplayToggle,
-  autoplay: autoplayLegacy,
+  showAutoplayToggle = false,
   previousLabel,
-  prevLabel,
   nextLabel,
   className,
   ...props
 }: CarouselNavContainerProps) {
-  if (prevLabel !== undefined) warnDeprecated("CarouselNavContainer.prevLabel", "use previousLabel", "1.0.0");
-  if (autoplayLegacy !== undefined) warnDeprecated("CarouselNavContainer.autoplay", "use showAutoplayToggle", "1.0.0");
-  const showAutoplay = showAutoplayToggle ?? autoplayLegacy ?? false;
   const ctx = useCarousel();
   const msg = useYugenMessages("carousel", carouselMessagesEn);
   const dir = useDirection();
@@ -622,7 +586,7 @@ export function CarouselNavContainer({
 
   return (
     <div className={cn("flex items-center justify-center gap-2", className)} {...props}>
-      {showAutoplay && (
+      {showAutoplayToggle && (
         <Button
           appearance="subtle"
           shape="circular"
@@ -636,7 +600,7 @@ export function CarouselNavContainer({
         appearance="secondary"
         shape="circular"
         icon={<ChevronLeft20Regular className="rtl:-scale-x-100" />}
-        aria-label={previousLabel ?? prevLabel ?? msg.previous}
+        aria-label={previousLabel ?? msg.previous}
         disabled={atStart}
         onClick={ctx.prev}
       />

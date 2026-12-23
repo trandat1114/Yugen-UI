@@ -1,5 +1,4 @@
 import * as React from "react";
-import { warnDeprecated } from "@/lib/deprecate";
 
 /**
  * Store của Toast (#346): `toast()`, `dismissToast()`, `useToast()` và dữ liệu cho Toaster, không kèm UI. Tách khỏi
@@ -26,8 +25,6 @@ export interface ToastOptions {
   timeout?: number;
   /** Hiện nút đóng (X). Mặc định true. */
   dismissible?: boolean;
-  /** @deprecated Use `dismissible: false`. Will be removed in v1.0.0. */
-  hideDismiss?: boolean;
   /** Toaster đích; bỏ trống = Toaster mặc định (không có toasterId). */
   toasterId?: string;
   onDismiss?: () => void;
@@ -61,18 +58,8 @@ export function getToastSnapshot() {
   return records;
 }
 
-/**
- * Hiển thị toast; trả về id để đóng sau.
- * @deprecated Use `toast(options)` or `useToast(toasterId).dispatchToast(options)`. Will be removed from the package
- * exports in v1.0.0.
- */
-export function dispatchToast(options: ToastOptions): string {
-  warnDeprecated("dispatchToast", "use toast() or useToast().dispatchToast", "1.0.0");
-  return showToast(options);
-}
-
+/** Hiển thị toast; trả về id để đóng sau. */
 function showToast(options: ToastOptions): string {
-  if (options.hideDismiss !== undefined) warnDeprecated("ToastOptions.hideDismiss", "use dismissible: false", "1.0.0");
   const id = options.toastId ?? `toast-${++counter}`;
   records = [...records.filter((t) => t.id !== id), { ...options, id, open: true }];
   emit();

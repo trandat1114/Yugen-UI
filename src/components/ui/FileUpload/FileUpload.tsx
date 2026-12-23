@@ -23,7 +23,7 @@ import { useYugenLocale, useYugenMessages } from "../YugenProvider/context";
 import { useComposedRefs } from "../_internal/composeRefs";
 import { fileUploadMessagesEn, type FileUploadMessages } from "./messages";
 
-export { fileUploadMessages, fileUploadMessagesVi, fileUploadMessagesEn, type FileUploadMessages } from "./messages";
+export { fileUploadMessagesVi, fileUploadMessagesEn, type FileUploadMessages } from "./messages";
 
 /* ------------------------------------------------------------------------------------------------
  * Tiện ích thuần

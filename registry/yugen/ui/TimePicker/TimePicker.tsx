@@ -14,7 +14,7 @@ import { fieldAppearanceClass, type FieldAppearance } from "@/components/ui/Sele
 import { cmdkOptionClass } from "@/components/ui/Combobox/Combobox";
 import { timePickerMessagesEn } from "./messages";
 
-export { timePickerMessages, timePickerMessagesVi, timePickerMessagesEn, type TimePickerMessages } from "./messages";
+export { timePickerMessagesVi, timePickerMessagesEn, type TimePickerMessages } from "./messages";
 
 export type TimePickerHourCycle = "h23" | "h12";
 export type TimeSelectionErrorType = "invalid-input" | "out-of-start-bound" | "out-of-end-bound";

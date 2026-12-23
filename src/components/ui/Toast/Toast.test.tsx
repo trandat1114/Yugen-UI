@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { act, render, screen, within } from "@testing-library/react";
-import { watchDeprecations } from "@/test/deprecation";
-import { Toaster, dismissAllToasts, dispatchToast, toast, useToast } from "./Toast";
+import { YugenProvider } from "../YugenProvider/YugenProvider";
+import { Toaster, dismissAllToasts, toast, useToast } from "./Toast";
 
 function show(options: Parameters<typeof toast>[0]) {
   act(() => {
@@ -24,21 +24,9 @@ describe("Toast dismissible", () => {
     expect(closeButton(show({ toastId: "a", title: "Có nút" }))).toBeInTheDocument();
     expect(closeButton(show({ toastId: "b", title: "Không nút", dismissible: false }))).toBeNull();
   });
-
-  it("hideDismiss (tên cũ) vẫn chạy và cảnh báo một lần", () => {
-    const warnings = watchDeprecations();
-    expect(closeButton(show({ toastId: "c", title: "Cũ", hideDismiss: true }))).toBeNull();
-    show({ toastId: "d", title: "Cũ 2", hideDismiss: true });
-    expect(warnings("ToastOptions.hideDismiss")).toBe(1);
-  });
-
-  it("dismissible thắng khi truyền cả hai", () => {
-    watchDeprecations();
-    expect(closeButton(show({ toastId: "e", title: "Mới thắng", dismissible: true, hideDismiss: true }))).toBeInTheDocument();
-  });
 });
 
-describe("dispatchToast (export lỗi thời)", () => {
+describe("toast() và useToast().dispatchToast", () => {
   beforeEach(() => {
     render(<Toaster />);
   });
@@ -46,8 +34,7 @@ describe("dispatchToast (export lỗi thời)", () => {
     act(() => dismissAllToasts());
   });
 
-  it("vẫn hiện toast và cảnh báo một lần; toast() và useToast().dispatchToast không cảnh báo", () => {
-    const warnings = watchDeprecations();
+  it("cả hai đều hiện toast", () => {
     let api: ReturnType<typeof useToast> | undefined;
     function Probe() {
       api = useToast();
@@ -55,12 +42,28 @@ describe("dispatchToast (export lỗi thời)", () => {
     }
     render(<Probe />);
     act(() => {
-      dispatchToast({ toastId: "x", title: "Cũ" });
-      dispatchToast({ toastId: "y", title: "Cũ 2" });
       toast({ toastId: "z", title: "Helper" });
       api?.dispatchToast({ toastId: "w", title: "Hook" });
     });
-    for (const title of ["Cũ", "Cũ 2", "Helper", "Hook"]) expect(screen.getByText(title)).toBeInTheDocument();
-    expect(warnings("dispatchToast")).toBe(1);
+    for (const title of ["Helper", "Hook"]) expect(screen.getByText(title)).toBeInTheDocument();
+  });
+});
+
+describe("<Toaster /> trong YugenProvider gốc", () => {
+  afterEach(() => {
+    act(() => dismissAllToasts());
+  });
+
+  it("toast() gọi trước khi Toaster mount vẫn hiện khi nó mount", () => {
+    toast({ toastId: "before", title: "Gọi trước khi render" });
+    render(
+      <YugenProvider>
+        <p>Nội dung</p>
+        <Toaster />
+      </YugenProvider>,
+    );
+    expect(screen.getByText("Nội dung")).toBeInTheDocument();
+    expect(screen.getByText("Gọi trước khi render")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /F8/ })).toBeInTheDocument();
   });
 });

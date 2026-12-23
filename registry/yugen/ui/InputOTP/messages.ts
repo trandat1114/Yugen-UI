@@ -19,6 +19,3 @@ export const inputOTPMessagesVi: InputOTPMessages = {
 export const inputOTPMessagesEn: InputOTPMessages = {
   slot: (position, length) => `Character ${position} of ${length}`,
 };
-
-/** @deprecated Use `inputOTPMessagesVi` (Vietnamese) or `inputOTPMessagesEn`. Will be removed in v1.0.0. */
-export const inputOTPMessages = inputOTPMessagesVi;

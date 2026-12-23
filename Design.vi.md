@@ -142,7 +142,7 @@ Quy ước: named export trùng tên file, import qua `@/components/ui`, không 
 | `*-5` / `*-6` / `*-8` | `spacingXL` / `XXL` / `XXXL` | 20 / 24 / 32 |
 
 Padding, margin và gap chỉ dùng mười bậc trên. Kích thước phần tử (`h-8`, `size-5`, `w-64`) dùng các số còn lại.
-Alias viết hoa (`p-M`, `gap-SNudge`) còn trong `theme.css` cho ứng dụng cũ, đã deprecated và sẽ bị bỏ ở 1.0.
+Alias viết hoa (`p-M`, `gap-SNudge`) đã bị bỏ ở 1.0; `yugen migrate` đổi tên giúp bạn.
 Trong repo, `npm run lint:classes` báo lỗi nếu gặp chúng (`-- --fix` tự đổi).
 
 ### 3.3 Type ramp
@@ -303,14 +303,15 @@ TooltipContent, DialogSurface, DrawerSurface, SheetContent), `appearance="glass"
 
 ### 6.1 YugenProvider (tương đương FluentProvider)
 ```tsx
-<YugenProvider applyToDocument withToaster theme="light" brand="sakura" dir="ltr">
+<YugenProvider applyToDocument theme="light" brand="sakura" dir="ltr">
   <App />
+  <Toaster />
 </YugenProvider>
 ```
 - `theme`: `"light" | "dark" | "high-contrast"` · `brand`: `"sakura" | "web" | "teams" | <tên brand tự tạo>` · `dir`: `"ltr" | "rtl"`.
 - `applyToDocument` (provider gốc): ghi `data-theme`, `data-brand`, `dir` lên `<html>` để portal (Dialog, Menu, Tooltip…) cũng đúng theme.
   Provider lồng (không `applyToDocument`) bọc nội dung trong `<div data-theme data-brand dir>`.
-- Đã gồm `DirectionProvider` của Radix (bắt buộc cho RTL), `TooltipProvider`; `withToaster` gắn `<Toaster />`.
+- Đã gồm `DirectionProvider` của Radix (bắt buộc cho RTL), `TooltipProvider`; đặt `<Toaster />` trong provider gốc để dùng `toast()`.
 - `useYugen()` đọc `{ theme, brand, dir }` hiện tại.
 - Script inline trong `index.html` áp theme/brand/dir trước khi React render (không nháy). Trang docs nhận query
   `?theme=dark&brand=web&dir=rtl` (giống `globals` của Storybook) để chia sẻ link đúng giao diện.

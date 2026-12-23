@@ -80,9 +80,3 @@ export const wizardMessagesEn: WizardMessages = {
   validateFailed: "Couldn't validate this step. Try again.",
   panel: (current, total) => `Step ${current} of ${total}`,
 };
-
-/** @deprecated Use `stepperMessagesVi` (Vietnamese) or `stepperMessagesEn`. Will be removed in v1.0.0. */
-export const stepperMessages = stepperMessagesVi;
-
-/** @deprecated Use `wizardMessagesVi` (Vietnamese) or `wizardMessagesEn`. Will be removed in v1.0.0. */
-export const wizardMessages = wizardMessagesVi;

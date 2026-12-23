@@ -21,7 +21,7 @@ import { useComposedRefs } from "../_internal/composeRefs";
 import { useIsomorphicLayoutEffect } from "../_internal/useIsomorphicLayoutEffect";
 import { sortableMessagesEn, type SortableMessages } from "./messages";
 
-export { sortableMessages, sortableMessagesVi, sortableMessagesEn, type SortableMessages } from "./messages";
+export { sortableMessagesVi, sortableMessagesEn, type SortableMessages } from "./messages";
 
 export type SortableOrientation = "vertical" | "horizontal" | "grid";
 

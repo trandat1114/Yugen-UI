@@ -21,6 +21,3 @@ export const breadcrumbMessagesEn: BreadcrumbMessages = {
   label: "Breadcrumb",
   overflow: "More items",
 };
-
-/** @deprecated Use `breadcrumbMessagesVi` (Vietnamese) or `breadcrumbMessagesEn`. Will be removed in v1.0.0. */
-export const breadcrumbMessages = breadcrumbMessagesVi;

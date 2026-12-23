@@ -15,6 +15,3 @@ declare module "../YugenProvider/context" {
 export const linkMessagesVi: LinkMessages = { newTab: "(mở trong thẻ mới)" };
 
 export const linkMessagesEn: LinkMessages = { newTab: "(opens in new tab)" };
-
-/** @deprecated Use `linkMessagesVi` (Vietnamese) or `linkMessagesEn`. Will be removed in v1.0.0. */
-export const linkMessages = linkMessagesVi;

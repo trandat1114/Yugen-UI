@@ -10,7 +10,6 @@ import {
 } from "./NotificationCenter";
 import { notificationCenterMessagesEn, notificationCenterMessagesVi } from "./messages";
 import { YugenProvider } from "../YugenProvider/YugenProvider";
-import { watchDeprecations } from "@/test/deprecation";
 
 const NOW = new Date(2026, 9, 21, 15, 0).getTime();
 const ITEMS: NotificationItem[] = [
@@ -86,7 +85,7 @@ describe("NotificationCenter messages", () => {
 });
 
 describe("NotificationCenter breakpoint", () => {
-  const queries = (breakpoint?: "lg" | number) => {
+  const queries = (breakpoint?: "lg") => {
     const matchMedia = vi.spyOn(window, "matchMedia");
     const { rerender } = render(<NotificationCenter items={ITEMS} now={NOW} breakpoint={breakpoint} />);
     rerender(<NotificationCenter items={ITEMS} now={NOW} breakpoint={breakpoint} />);
@@ -96,11 +95,5 @@ describe("NotificationCenter breakpoint", () => {
   it("token như Sheet / AppShell; mặc định 3xl = 48rem", () => {
     expect(queries()).toContain("(min-width: 48rem)");
     expect(queries("lg")).toContain("(min-width: 32rem)");
-  });
-
-  it("số px vẫn chạy và cảnh báo một lần", () => {
-    const warnings = watchDeprecations();
-    expect(queries(1000)).toContain("(min-width: 1000px)");
-    expect(warnings("NotificationCenter.breakpoint={number}")).toBe(1);
   });
 });

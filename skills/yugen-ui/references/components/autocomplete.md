@@ -42,7 +42,7 @@ import { Autocomplete } from "@/components/ui";
 | `onSelect` | `(s: AutocompleteSuggestion) => void` | — | Called when a suggestion is picked. |
 | `onSubmit` | `(query: string) => void` | — | Called on Enter when no suggestion is active. |
 | `loading` | `boolean` | `false` | Suggestions are loading; the spinner appears after 300ms. |
-| `noResultsText` | `ReactNode \| null` | `"No matching suggestions"` | Shown when no suggestions match; null closes the list instead. The old name emptyMessage is deprecated (removed in 1.0). |
+| `noResultsText` | `ReactNode \| null` | `"No matching suggestions"` | Shown when no suggestions match; null closes the list instead. |
 | `maxSuggestions` | `number` | `8` | Maximum number of suggestions. |
 | `minChars` | `number` | `1` | Characters needed before the list opens; 0 = open on focus. |
 | `highlight` | `boolean` | `true` | Highlights the matching part. |

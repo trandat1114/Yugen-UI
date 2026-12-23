@@ -86,7 +86,7 @@ configuration is needed. If your setup does not pick it up, add the path yoursel
 > and easing scales (`--color-*: initial`…), so `bg-blue-500`, `rounded-lg`, `shadow-md` or `text-sm` no longer
 > exist in your app. Use the Yugen utilities instead: `bg-background-1`, `text-foreground-2`, `text-body1`,
 > `rounded-medium`, `shadow-4`. Spacing is Tailwind's numeric scale (`p-3`, `gap-2`), which matches the Fluent ramp.
-> The upper-case aliases (`p-M`, `gap-S`) are deprecated since 0.10 and will be removed in 1.0.
+> The upper-case aliases (`p-M`, `gap-S`) were removed in 1.0; `npx @yugen-ui/cli migrate` renames them.
 
 ## Setup B — without Tailwind
 
@@ -128,7 +128,6 @@ export function Root() {
 | `brand` | `"sakura" \| "web" \| "teams" \| string` | `"sakura"` | Brand ramp (`data-brand`). |
 | `dir` | `"ltr" \| "rtl"` | `"ltr"` | Text direction (includes Radix `DirectionProvider`). |
 | `applyToDocument` | `boolean` | `false` | Apply theme/brand/dir to `<html>` — use on the root provider. |
-| `withToaster` | `boolean` | `false` | Deprecated; render `<Toaster />` explicitly inside the root provider. Removed in 1.0.0. |
 | `withTooltipProvider` | `boolean` | `true` | Mount Radix `TooltipProvider`. |
 
 Nested providers (without `applyToDocument`) scope a theme to a subtree. Read the current values with `useYugen()`.
@@ -425,7 +424,7 @@ trường của bạn không nhận, tự thêm đường dẫn, **tương đố
 > (`--color-*: initial`…), nên `bg-blue-500`, `rounded-lg`, `shadow-md`, `text-sm` sẽ không còn trong ứng dụng của bạn.
 > Dùng utility của Yugen: `bg-background-1`, `text-foreground-2`, `text-body1`, `rounded-medium`, `shadow-4`.
 > Spacing dùng thang số của Tailwind (`p-3`, `gap-2`), trùng ramp của Fluent. Alias viết hoa (`p-M`, `gap-S`) đã
-> deprecated từ 0.10 và sẽ bị bỏ ở 1.0.
+> bị bỏ ở 1.0; `npx @yugen-ui/cli migrate` đổi tên giúp bạn.
 
 ### Cách B — không dùng Tailwind
 
@@ -462,7 +461,7 @@ export function Root() {
 
 - `theme`: `"light" | "dark" | "high-contrast"` · `brand`: `"sakura" | "web" | "teams" | <tên brand tự tạo>` ·
   `dir`: `"ltr" | "rtl"`.
-- `applyToDocument`: áp lên `<html>` (dùng cho provider gốc). `withToaster` đã deprecated; đặt rõ `<Toaster />` làm con để gọi `toast()`, sẽ bỏ ở 1.0.0.
+- `applyToDocument`: áp lên `<html>` (dùng cho provider gốc). Đặt `<Toaster />` làm con của provider gốc để gọi `toast()`.
   `withTooltipProvider` (mặc định `true`): gắn `TooltipProvider` của Radix.
 - Provider lồng (không có `applyToDocument`) chỉ đổi theme cho nhánh con. Đọc giá trị hiện tại bằng `useYugen()`.
 

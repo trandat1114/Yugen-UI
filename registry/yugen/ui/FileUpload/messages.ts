@@ -96,6 +96,3 @@ export const fileUploadMessagesEn: FileUploadMessages = {
   retry: (name) => `Retry uploading ${name}`,
   remove: (name) => `Remove ${name}`,
 };
-
-/** @deprecated Use `fileUploadMessagesVi` (Vietnamese) or `fileUploadMessagesEn`. Will be removed in v1.0.0. */
-export const fileUploadMessages = fileUploadMessagesVi;

@@ -223,7 +223,7 @@ export default function Page() {
             </li>
             <li>
               Overlay: Popover, Tooltip, HoverCard, Dialog, Drawer, Menu và listbox gắn <C>dir</C> của provider lên bề mặt dù render trong
-              portal; Toaster của <C>withToaster</C> dùng vị trí logic <C>bottom-end</C> nên tự sang góc trái khi RTL.
+              portal; vị trí mặc định của Toaster, <C>bottom-end</C>, là vị trí logic nên tự sang góc trái khi RTL.
             </li>
           </ul>
         </div>

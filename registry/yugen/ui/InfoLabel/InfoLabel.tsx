@@ -7,7 +7,7 @@ import { Popover, PopoverSurface, PopoverTrigger } from "@/components/ui/Popover
 import { useYugenMessages, useComponentDefaults, COMPACT_SIZE } from "../YugenProvider/context";
 import { infoLabelMessagesEn } from "./messages";
 
-export { infoLabelMessages, infoLabelMessagesVi, infoLabelMessagesEn, type InfoLabelMessages } from "./messages";
+export { infoLabelMessagesVi, infoLabelMessagesEn, type InfoLabelMessages } from "./messages";
 
 /** Fluent 2 InfoLabel — https://fluent2.microsoft.design/components/web/react/core/infolabel/usage */
 const SIZE = {

@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { watchDeprecations } from "@/test/deprecation";
 import {
   TeachingPopover,
   TeachingPopoverFooter,
@@ -25,16 +24,6 @@ describe("TeachingPopoverFooter orientation", () => {
     expect(screen.getByTestId("footer")).not.toHaveClass("flex-col");
     rerender(<Demo primary="Mở" secondary="Để sau" orientation="vertical" />);
     expect(screen.getByTestId("footer")).toHaveClass("flex-col");
-  });
-
-  it("layout (tên cũ) vẫn chạy và cảnh báo một lần; orientation thắng", () => {
-    const warnings = watchDeprecations();
-    const { rerender } = render(<Demo primary="Mở" layout="vertical" />);
-    rerender(<Demo primary="Mở" layout="vertical" />);
-    expect(screen.getByTestId("footer")).toHaveClass("flex-col");
-    expect(warnings("TeachingPopoverFooter.layout")).toBe(1);
-    rerender(<Demo primary="Mở" layout="vertical" orientation="horizontal" />);
-    expect(screen.getByTestId("footer")).not.toHaveClass("flex-col");
   });
 });
 

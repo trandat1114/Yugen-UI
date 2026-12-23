@@ -19,7 +19,7 @@ import {
 } from "./markdown";
 import { citationMessagesEn, streamingMarkdownMessagesEn, type StreamingMarkdownMessages } from "./messages";
 
-export { streamingMarkdownMessages, streamingMarkdownMessagesVi, streamingMarkdownMessagesEn, type StreamingMarkdownMessages } from "./messages";
+export { streamingMarkdownMessagesVi, streamingMarkdownMessagesEn, type StreamingMarkdownMessages } from "./messages";
 export { codeLanguageOf } from "./codeLanguage";
 
 type Size = "small" | "medium";

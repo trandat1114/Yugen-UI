@@ -40,14 +40,14 @@ import { Field } from "@/components/ui";
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value / defaultValue` | `Date \| null` | — | Selected date (controlled / uncontrolled). |
-| `onValueChange` | `(date: Date \| null) => void` | — | Called when a date is picked or cleared (null). The old name onSelectDate is deprecated (removed in 1.0). |
+| `onValueChange` | `(date: Date \| null) => void` | — | Called when a date is picked or cleared (null). |
 | `placeholder` | `string` | `"Select a date…"` | Text shown when the field is empty. |
 | `clearable` | `boolean` | `false` | Shows a clear button when there is a value. |
 | `minDate / maxDate` | `Date` | — | Range of dates that can be picked. |
 | `formatDate` | `(date: Date) => string` | `dd/MM/yyyy` | Display format. |
 | `size` | `"small" \| "medium" \| "large"` | `"medium"` | Height 24 / 32 / 40px. |
 | `disabled / required / id / aria-*` | `—` | — | Passed automatically by Field when wrapped in <Field>. |
-| `DateRangePicker.value / onValueChange` | `DateRange \| null / (range: DateRange \| null) => void` | — | Range { from, to }; numberOfMonths defaults to 2. The old name onSelectRange is deprecated (removed in 1.0). |
+| `DateRangePicker.value / onValueChange` | `DateRange \| null / (range: DateRange \| null) => void` | — | Range { from, to }; numberOfMonths defaults to 2. |
 
 ## Examples
 

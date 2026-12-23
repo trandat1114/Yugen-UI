@@ -23,6 +23,3 @@ export const resizableMessagesEn: ResizableMessages = {
   collapse: "Collapse panel",
   expand: "Expand panel",
 };
-
-/** @deprecated Use `resizableMessagesVi` (Vietnamese) or `resizableMessagesEn`. Will be removed in v1.0.0. */
-export const resizableMessages = resizableMessagesVi;

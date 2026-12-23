@@ -29,6 +29,3 @@ export const autocompleteMessagesEn: AutocompleteMessages = {
   searching: "Searching…",
   count: (count) => (count === 1 ? "1 suggestion" : `${count} suggestions`),
 };
-
-/** @deprecated Use `autocompleteMessagesVi` (Vietnamese) or `autocompleteMessagesEn`. Will be removed in v1.0.0. */
-export const autocompleteMessages = autocompleteMessagesVi;

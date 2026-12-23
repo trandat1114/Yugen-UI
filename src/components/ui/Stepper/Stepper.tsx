@@ -16,7 +16,7 @@ import { ProgressBar } from "../ProgressBar/ProgressBar";
 import { useYugenMessages } from "../YugenProvider/context";
 import { stepperMessagesEn, wizardMessagesEn } from "./messages";
 
-export { stepperMessages, stepperMessagesVi, stepperMessagesEn, wizardMessages, wizardMessagesVi, wizardMessagesEn, type StepperMessages, type WizardMessages } from "./messages";
+export { stepperMessagesVi, stepperMessagesEn, wizardMessagesVi, wizardMessagesEn, type StepperMessages, type WizardMessages } from "./messages";
 
 /* ------------------------------------------------------------------------------------------------
  * Stepper + Step

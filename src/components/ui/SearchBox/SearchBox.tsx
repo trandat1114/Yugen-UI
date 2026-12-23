@@ -7,7 +7,7 @@ import { Input, type InputProps } from "@/components/ui/Input/Input";
 import { useYugenMessages, useComponentDefaults, COMPACT_SIZE } from "../YugenProvider/context";
 import { searchBoxMessagesEn } from "./messages";
 
-export { searchBoxMessages, searchBoxMessagesVi, searchBoxMessagesEn, type SearchBoxMessages } from "./messages";
+export { searchBoxMessagesVi, searchBoxMessagesEn, type SearchBoxMessages } from "./messages";
 
 const ICONS = {
   small: { Search: Search16Regular, Dismiss: Dismiss16Regular },

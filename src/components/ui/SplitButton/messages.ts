@@ -13,6 +13,3 @@ declare module "../YugenProvider/context" {
 export const splitButtonMessagesVi: SplitButtonMessages = { menu: "Thêm tuỳ chọn" };
 
 export const splitButtonMessagesEn: SplitButtonMessages = { menu: "More options" };
-
-/** @deprecated Use `splitButtonMessagesVi` (Vietnamese) or `splitButtonMessagesEn`. Will be removed in v1.0.0. */
-export const splitButtonMessages = splitButtonMessagesVi;

@@ -44,7 +44,7 @@ import { NotificationCenter, useNotifications, type NotificationItem } from "@/c
 | `loading / error / onRetry` | `boolean / ReactNode / () => void` | — | Loading and error states. |
 | `now` | `Date \| number` | — | Fixed reference time (SSR, tests). |
 | `open / defaultOpen / onOpenChange` | `boolean` | — | Panel open state. |
-| `mode / breakpoint` | `"auto" \| "popover" \| "sheet" / "lg" \| "xl" \| "2xl" \| "3xl" \| "4xl" \| "5xl" \| number` | `"auto" / "3xl"` | Popover or bottom sheet; breakpoint takes the same tokens as Sheet (a px number is deprecated, removed in 1.0). |
+| `mode / breakpoint` | `"auto" \| "popover" \| "sheet" / "lg" \| "xl" \| "2xl" \| "3xl" \| "4xl" \| "5xl"` | `"auto" / "3xl"` | Popover or bottom sheet; breakpoint takes the same tokens as Sheet. |
 | `title / footer / announce` | `string / ReactNode / boolean` | `"Notifications" / — / true` | Title, panel footer, announcing new notifications. |
 | `useNotifications(initial)` | `{ items, unreadCount, add, markRead, markAllRead, dismiss, clear, bind }` | — | Small store for demos; spread bind into NotificationCenter. |
 

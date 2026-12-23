@@ -9,7 +9,7 @@ import { fieldAppearanceClass, type FieldAppearance } from "@/components/ui/Sele
 import { useYugenMessages, useComponentDefaults, COMPACT_SIZE } from "../YugenProvider/context";
 import { spinButtonMessagesEn } from "./messages";
 
-export { spinButtonMessages, spinButtonMessagesVi, spinButtonMessagesEn, type SpinButtonMessages } from "./messages";
+export { spinButtonMessagesVi, spinButtonMessagesEn, type SpinButtonMessages } from "./messages";
 
 const decimals = (n: number) => {
   const [, frac = ""] = String(n).split(".");

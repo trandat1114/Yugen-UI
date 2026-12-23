@@ -107,10 +107,9 @@ export default function Page() {
           />
           <P>
             esbuild assigns whole files to chunks before it drops unused exports. From the root,{" "}
-            <C>{"import { Combobox }"}</C> then brings the Toaster, Breadcrumb&apos;s menu and the citation card into the first chunk:
-            66.28 kB, against 38.07 kB from <C>yugen-ui/Combobox</C>. Two subpaths hold such a part themselves: <C>yugen-ui/AIKit</C>{" "}
-            also exports Citation, so StreamingMarkdown from it has the citation card in the first chunk, and <C>toast</C> from{" "}
-            <C>yugen-ui/Toast</C> brings the Toaster along, because both live in one file.
+            <C>{"import { Combobox }"}</C> then brings Breadcrumb&apos;s menu and the citation card into the first chunk: 60.28 kB,
+            against 39.60 kB from <C>yugen-ui/Combobox</C>. One subpath holds such a part itself: <C>yugen-ui/AIKit</C> also exports
+            Citation, so StreamingMarkdown from it has the citation card in the first chunk.
           </P>
           <P>
             Next.js: add the package to <C>optimizePackageImports</C> so the dev server and the server bundle load only what a page
@@ -123,22 +122,12 @@ export default function Page() {
       <DocSection
         id="on-demand"
         title="What loads on demand"
-        description="Four parts that only some apps render have their own chunk. Each one starts loading as soon as it is rendered on the client."
+        description="Three parts that only some apps render have their own chunk. Each one starts loading as soon as it is rendered on the client."
       >
         <div className="flex flex-col gap-4">
           <SimpleTable
             head={["Part", "Starts loading", "First chunk, 0.15 → 0.16", "Loaded later"]}
             rows={[
-              [
-                <>
-                  Toaster of <C>withToaster</C>
-                </>,
-                "First client render (after hydration with SSR)",
-                <>
-                  <C>{"{ YugenProvider }"}</C> 24.91 → 13.31 kB
-                </>,
-                "12.5 kB",
-              ],
               [
                 "Breadcrumb's “…” menu",
                 <>
@@ -178,13 +167,12 @@ export default function Page() {
               Alt + arrow keys work once Sortable has loaded, and a tag that has focus keeps it.
             </li>
             <li>
-              The server HTML has these placeholders and no Toaster, so hydration matches (
+              The server HTML has these placeholders, so hydration matches (
               <A href={docsPath("/concepts/ssr#hydration")}>SSR & Next.js</A>).
             </li>
             <li>
-              <C>toast()</C> calls made before the Toaster has loaded show once it mounts. A <C>{"<Toaster />"}</C> you render as a child
-              of the root provider is part of the first chunk instead: the first toast does not wait for a chunk, and its live region is
-              in the page from the first paint.
+              The <C>{"<Toaster />"}</C> you render as a child of the root provider is part of the first chunk: the first toast does not
+              wait for a chunk, and its live region is in the page from the first paint.
             </li>
             <li>
               Two components got smaller without loading anything later. Nav no longer imports Tooltip (AppShell&apos;s Sidebar adds the

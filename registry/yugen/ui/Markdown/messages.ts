@@ -30,6 +30,3 @@ export const markdownMessagesEn: MarkdownMessages = {
   taskTodo: "Not done:",
   table: "Table",
 };
-
-/** @deprecated Use `markdownMessagesVi` (Vietnamese) or `markdownMessagesEn`. Will be removed in v1.0.0. */
-export const markdownMessages = markdownMessagesVi;
