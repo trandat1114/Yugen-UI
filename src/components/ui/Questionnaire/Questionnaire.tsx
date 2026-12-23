@@ -24,7 +24,7 @@ import { Textarea } from "../Textarea/Textarea";
 import { useYugenMessages } from "../YugenProvider/context";
 import { questionnaireMessagesEn, type QuestionnaireMessages } from "./messages";
 
-export { questionnaireMessages, questionnaireMessagesVi, questionnaireMessagesEn, type QuestionnaireMessages } from "./messages";
+export { questionnaireMessagesVi, questionnaireMessagesEn, type QuestionnaireMessages } from "./messages";
 
 /* ================================================================ Kiểu cấu hình */
 

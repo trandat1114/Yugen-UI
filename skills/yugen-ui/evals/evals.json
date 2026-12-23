@@ -65,7 +65,7 @@
       "expectations": [
         "Calls toast({ intent: \"success\", title, ... }) from yugen-ui (no sonner, no toast.success())",
         "Uses intent \"error\" with action: { label, onClick } for the retry",
-        "Makes sure <Toaster /> is rendered inside the root YugenProvider (not the deprecated withToaster prop)",
+        "Makes sure <Toaster /> is rendered inside the root YugenProvider (not the withToaster prop, removed in 1.0)",
         "check-code.mjs reports no problems"
       ]
     },

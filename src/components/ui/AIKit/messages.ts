@@ -141,15 +141,3 @@ export const reasoningMessagesEn: ReasoningMessages = {
   thought: "Thought",
   thoughtFor: (duration) => `Thought for ${duration}`,
 };
-
-/** @deprecated Use `promptInputMessagesVi` (Vietnamese) or `promptInputMessagesEn`. Will be removed in v1.0.0. */
-export const promptInputMessages = promptInputMessagesVi;
-
-/** @deprecated Use `streamingMarkdownMessagesVi` (Vietnamese) or `streamingMarkdownMessagesEn`. Will be removed in v1.0.0. */
-export const streamingMarkdownMessages = streamingMarkdownMessagesVi;
-
-/** @deprecated Use `citationMessagesVi` (Vietnamese) or `citationMessagesEn`. Will be removed in v1.0.0. */
-export const citationMessages = citationMessagesVi;
-
-/** @deprecated Use `reasoningMessagesVi` (Vietnamese) or `reasoningMessagesEn`. Will be removed in v1.0.0. */
-export const reasoningMessages = reasoningMessagesVi;

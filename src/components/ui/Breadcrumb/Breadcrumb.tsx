@@ -12,7 +12,7 @@ import { lazyPart } from "../_internal/lazyPart";
 import { useYugenMessages, useComponentDefaults, COMPACT_SIZE } from "../YugenProvider/context";
 import { breadcrumbMessagesEn } from "./messages";
 
-export { breadcrumbMessages, breadcrumbMessagesVi, breadcrumbMessagesEn, type BreadcrumbMessages } from "./messages";
+export { breadcrumbMessagesVi, breadcrumbMessagesEn, type BreadcrumbMessages } from "./messages";
 
 /** Fluent 2 Breadcrumb — https://fluent2.microsoft.design/components/web/react/core/breadcrumb/usage */
 type BreadcrumbSize = "small" | "medium" | "large";

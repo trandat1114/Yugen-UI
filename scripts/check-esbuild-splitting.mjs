@@ -2,16 +2,15 @@
 /**
  * Parts that load on demand stay out of the first chunk with esbuild code splitting (#370).
  *
- * The Toaster of `withToaster` (#346), Breadcrumb's overflow menu and StreamingMarkdown's citation card (#350) load with
+ * Breadcrumb's overflow menu and StreamingMarkdown's citation card (#350) load with
  * `import()`. esbuild with `splitting: true` assigns whole files to chunks before it drops unused exports, so with
  * `import { … } from "yugen-ui"` these parts land in the first chunk anyway. The docs (Quick start › Import paths,
  * Performance) tell esbuild users to import from `yugen-ui/<Folder>`; this script keeps that advice true. It bundles a
  * few subpath imports from the built package (dist/, resolved through package.json `exports`) and fails when a part
  * is in the first chunk (the entry and the chunks it imports statically) or missing from the chunks loaded later.
  *
- * Two subpaths hold a lazy part themselves, so under esbuild splitting it is in their first chunk by design (the
- * Performance page says so): `yugen-ui/AIKit` also exports Citation (the StreamingMarkdown module is checked instead),
- * and `yugen-ui/Toast` is the file with the Toaster (`toast` from it brings the Toaster along; not checked).
+ * `yugen-ui/AIKit` holds a lazy part itself, so under esbuild splitting it is in its first chunk by design (the
+ * Performance page says so): it also exports Citation (the StreamingMarkdown module is checked instead).
  *
  *   npm run build:lib && node scripts/check-esbuild-splitting.mjs
  */
@@ -33,7 +32,6 @@ const esbuild = await import(pathToFileURL(createRequire(require.resolve("@size-
 
 const MENU = [/\/Menu\/Menu\.js$/, /\/@radix-ui\/react-dropdown-menu\//];
 const CITATION = [/\/AIKit\/Citation\.js$/, /\/Popover\/Popover\.js$/, /\/@radix-ui\/react-popover\//];
-const TOASTER = [/\/Toast\/Toast\.js$/, /\/@radix-ui\/react-toast\//];
 
 /** `code`: the app's imports. `deferred`: modules that must be in a later chunk, never in the first one. */
 const cases = [
@@ -41,11 +39,6 @@ const cases = [
     name: 'yugen-ui/Breadcrumb',
     code: 'export { Breadcrumb, BreadcrumbItem, BreadcrumbButton, BreadcrumbDivider, BreadcrumbOverflow } from "yugen-ui/Breadcrumb";',
     deferred: [/\/Breadcrumb\/BreadcrumbOverflowMenu\.js$/, ...MENU],
-  },
-  {
-    name: 'yugen-ui/YugenProvider',
-    code: 'export { YugenProvider } from "yugen-ui/YugenProvider";',
-    deferred: TOASTER,
   },
   {
     name: "StreamingMarkdown module",
@@ -61,7 +54,7 @@ const cases = [
       'export { Field } from "yugen-ui/Field";',
       'export { Input } from "yugen-ui/Input";',
     ].join("\n"),
-    deferred: [...MENU, ...TOASTER],
+    deferred: MENU,
   },
 ];
 

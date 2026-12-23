@@ -54,7 +54,6 @@ import { Calendar } from "@/components/ui/dates";
 | `navLayout / hideNavigation / disableNavigation / pagedNavigation / reverseMonths / reverseYears` | `"around" \| "after" / boolean` | — | Where the month navigation buttons go and how they behave. |
 | `fixedWeeks / showWeekNumber / ISOWeek / firstWeekContainsDate / hideWeekdays / today` | `boolean / 1 \| 4 / Date` | — | Day grid: always six weeks, week numbers, ISO weeks, first week of the year, hidden weekday names, the day marked as today. |
 | `autoFocus / footer / dir / role / id / title / lang` | `boolean / ReactNode / string` | — | Focus on mount, calendar footer, reading direction and HTML attributes. |
-| `classNames / components / formatters / labels` | `react-day-picker` | — | Deprecated: react-day-picker props, still forwarded with a development warning, removed in 1.0 (#371). |
 
 ## Examples
 

@@ -49,7 +49,7 @@ import { Timeline, TimelineItem } from "@/components/ui";
 | `TimelineItem.time` | `ReactNode` | — | Time shown to people. |
 | `TimelineItem.dateTime` | `string` | — | ISO 8601 timestamp → <time dateTime>. |
 | `TimelineItem.icon` | `ReactNode` | — | Icon or Avatar; empty = dot. |
-| `TimelineItem.intent` | `"neutral" \| "brand" \| "success" \| "warning" \| "error"` | `"neutral"` | Color of the icon or dot. The old value "danger" is deprecated (removed in 1.0). |
+| `TimelineItem.intent` | `"neutral" \| "brand" \| "success" \| "warning" \| "error"` | `"neutral"` | Color of the icon or dot. |
 | `TimelineItem.status` | `"upcoming" \| "current" \| "complete"` | — | upcoming, current or complete; overrides the automatically derived state. |
 | `TimelineItem.children` | `ReactNode` | — | Extra content: a comment, files, tags. |
 

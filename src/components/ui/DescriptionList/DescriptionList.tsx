@@ -7,7 +7,7 @@ import { descriptionListMessagesEn } from "./messages";
 import { cn } from "@/lib/cn";
 
 export {
-  descriptionListMessages, descriptionListMessagesVi,
+  descriptionListMessagesVi,
   descriptionListMessagesEn,
   type DescriptionListMessages,
 } from "./messages";

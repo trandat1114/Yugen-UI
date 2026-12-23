@@ -6,7 +6,7 @@ import { VisuallyHidden } from "../VisuallyHidden/VisuallyHidden";
 import { useYugenMessages, useComponentDefaults } from "../YugenProvider/context";
 import { counterBadgeMessagesEn } from "./messages";
 
-export { counterBadgeMessages, counterBadgeMessagesVi, counterBadgeMessagesEn, type CounterBadgeMessages } from "./messages";
+export { counterBadgeMessagesVi, counterBadgeMessagesEn, type CounterBadgeMessages } from "./messages";
 
 type CounterBadgeSize = "small" | "medium" | "large" | "extra-large";
 type CounterBadgeColor = "brand" | "danger" | "important" | "informative";

@@ -15,6 +15,3 @@ declare module "../YugenProvider/context" {
 export const swatchPickerMessagesVi: SwatchPickerMessages = { emptySwatch: "Ô trống" };
 
 export const swatchPickerMessagesEn: SwatchPickerMessages = { emptySwatch: "Empty swatch" };
-
-/** @deprecated Use `swatchPickerMessagesVi` (Vietnamese) or `swatchPickerMessagesEn`. Will be removed in v1.0.0. */
-export const swatchPickerMessages = swatchPickerMessagesVi;

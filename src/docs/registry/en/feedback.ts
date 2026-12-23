@@ -134,12 +134,12 @@ export const en: Record<string, ComponentDocEn> = {
       "Toaster.position": "Position of the notification region.",
       "Toaster.toasterId": "Identifier when there are several Toasters; use it with useToast(toasterId).",
       "Toaster.limit": "Number of toasts shown at once.",
-      "useToast(toasterId?)": "Imperative API; dispatchToast returns the id. The dispatchToast function imported straight from the package is deprecated (removed in 1.0): use toast() or useToast().dispatchToast.",
+      "useToast(toasterId?)": "Imperative API; dispatchToast returns the id.",
       intent: "Icon and icon color.",
       "title / body": "Title (body1 semibold) and body.",
       action: "Link-style action to the right of the title.",
       timeout: "Time before the toast closes on its own (ms); -1 = never.",
-      "toastId / onDismiss / dismissible": "Fixed id, callback on dismiss, shows the X button. The old name hideDismiss is deprecated (removed in 1.0).",
+      "toastId / onDismiss / dismissible": "Fixed id, callback on dismiss, shows the X button.",
     },
   },
 
@@ -311,8 +311,6 @@ export const en: Record<string, ComponentDocEn> = {
       "fixedWeeks / showWeekNumber / ISOWeek / firstWeekContainsDate / hideWeekdays / today":
         "Day grid: always six weeks, week numbers, ISO weeks, first week of the year, hidden weekday names, the day marked as today.",
       "autoFocus / footer / dir / role / id / title / lang": "Focus on mount, calendar footer, reading direction and HTML attributes.",
-      "classNames / components / formatters / labels":
-        "Deprecated: react-day-picker props, still forwarded with a development warning, removed in 1.0 (#371).",
     },
   },
 
@@ -335,14 +333,14 @@ export const en: Record<string, ComponentDocEn> = {
     ],
     props: {
       "value / defaultValue": "Selected date (controlled / uncontrolled).",
-      onValueChange: "Called when a date is picked or cleared (null). The old name onSelectDate is deprecated (removed in 1.0).",
+      onValueChange: "Called when a date is picked or cleared (null).",
       placeholder: "Text shown when the field is empty.",
       clearable: "Shows a clear button when there is a value.",
       "minDate / maxDate": "Range of dates that can be picked.",
       formatDate: "Display format.",
       size: "Height 24 / 32 / 40px.",
       "disabled / required / id / aria-*": "Passed automatically by Field when wrapped in <Field>.",
-      "DateRangePicker.value / onValueChange": "Range { from, to }; numberOfMonths defaults to 2. The old name onSelectRange is deprecated (removed in 1.0).",
+      "DateRangePicker.value / onValueChange": "Range { from, to }; numberOfMonths defaults to 2.",
     },
   },
 };

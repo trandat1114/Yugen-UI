@@ -42,7 +42,7 @@ import { List, ListItem } from "@/components/ui";
 | `selectedItems / defaultSelectedItems` | `string[]` | — | Values of the selected items (controlled / uncontrolled). |
 | `onSelectionChange` | `(selectedItems: string[]) => void` | — | Called when an item is selected or deselected. |
 | `navigationMode` | `"items" \| "composite"` | `items when selection is on` | Arrow key navigation (roving tabindex). |
-| `appearance` | `"default" \| "outline"` | `"default"` | outline: each item is a bordered card with rounded-xlarge corners. The old name variant is deprecated (removed in 1.0). |
+| `appearance` | `"default" \| "outline"` | `"default"` | outline: each item is a bordered card with rounded-xlarge corners. |
 | `ListItem.media / title / description / actions` | `ReactNode` | — | Content areas of the item. |
 | `ListItem.onAction` | `(event) => void` | — | Main action on click / Enter. |
 | `ListItem.value / disabled` | `string / boolean` | — | Identifier and disabled state. |

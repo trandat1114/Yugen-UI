@@ -237,7 +237,7 @@ export const en: Record<string, ComponentDocEn> = {
       "TeachingPopoverHeader.icon / dismissible": "Icon before the title; close button.",
       "TeachingPopoverBody.media": "Illustration above the content.",
       "TeachingPopoverFooter.primary / secondary": "Labels of the two buttons; the secondary button closes the popover.",
-      "TeachingPopoverFooter.closeOnPrimary / orientation": "Closes the popover when the primary button is clicked; direction of the buttons. The old name layout is deprecated (removed in 1.0).",
+      "TeachingPopoverFooter.closeOnPrimary / orientation": "Closes the popover when the primary button is clicked; direction of the buttons.",
       "TeachingPopoverCarousel.step / defaultStep / onStepChange": "Current step (starting at 0).",
       "TeachingPopoverCarousel.onFinish / *Label":
         "onFinish runs when “Finish” is clicked. nextLabel / previousLabel / finishLabel / dismissLabel replace “Next” / “Back” / “Finish” / “Not now”.",

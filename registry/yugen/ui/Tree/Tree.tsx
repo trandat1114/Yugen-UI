@@ -5,7 +5,6 @@ import { useControllableState } from "../hooks/useControllableState";
 import { useDirection } from "@radix-ui/react-direction";
 import { ChevronRight12Regular } from "../_internal/icons";
 import { cn } from "@/lib/cn";
-import { warnDeprecated } from "@/lib/deprecate";
 import { useComposedRefs } from "../_internal/composeRefs";
 import { useComponentDefaults, COMPACT_SIZE } from "../YugenProvider/context";
 
@@ -92,8 +91,6 @@ export interface TreeProps extends React.HTMLAttributes<HTMLDivElement> {
   defaultSelectedValue?: string;
   /** Gọi khi chọn một mục (kể cả chọn lại mục đang chọn). */
   onSelectionChange?: (value: string) => void;
-  /** @deprecated Use `onSelectionChange`. Will be removed in v1.0.0. */
-  onSelectedChange?: (value: string) => void;
 }
 
 /** Tree gốc (`role="tree"`); đặt bên trong TreeItem nhánh thì thành subtree (`role="group"`). */
@@ -115,7 +112,6 @@ function Subtree({
   selectedValue,
   defaultSelectedValue,
   onSelectionChange,
-  onSelectedChange,
   className,
   ref,
   ...props
@@ -138,15 +134,12 @@ function TreeRoot({
   selectionMode = "none",
   selectedValue,
   defaultSelectedValue,
-  onSelectionChange: onSelectionChangeProp,
-  onSelectedChange,
+  onSelectionChange,
   className,
   onKeyDown,
   ref,
   ...props
 }: TreeProps & { ref?: React.Ref<HTMLDivElement> }) {
-  if (onSelectedChange !== undefined) warnDeprecated("Tree.onSelectedChange", "use onSelectionChange", "1.0.0");
-  const onSelectionChange = onSelectionChangeProp ?? onSelectedChange;
   // Tự gọi callback: onOpenChange có thêm `data`, onSelectionChange chạy cả khi chọn lại mục đang chọn.
   const [open, setOpen] = useControllableState({ value: openItems, defaultValue: defaultOpenItems ?? [] });
   const [selected, setSelected] = useControllableState({ value: selectedValue, defaultValue: defaultSelectedValue });

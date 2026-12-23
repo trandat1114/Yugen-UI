@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 import { useYugenMessages, useComponentDefaults } from "../YugenProvider/context";
 import { skeletonMessagesEn } from "./messages";
 
-export { skeletonMessages, skeletonMessagesVi, skeletonMessagesEn, type SkeletonMessages } from "./messages";
+export { skeletonMessagesVi, skeletonMessagesEn, type SkeletonMessages } from "./messages";
 
 /** Fluent 2 Skeleton — https://fluent2.microsoft.design/components/web/react/core/skeleton/usage */
 type SkeletonAnimation = "wave" | "pulse";

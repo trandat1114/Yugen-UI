@@ -96,18 +96,3 @@ export const optimisticListMessagesEn: OptimisticListMessages = {
   retry: "Retry",
   retryAltText: "Retry the last action",
 };
-
-/** @deprecated Use `loadingOverlayMessagesVi` (Vietnamese) or `loadingOverlayMessagesEn`. Will be removed in v1.0.0. */
-export const loadingOverlayMessages = loadingOverlayMessagesVi;
-
-/** @deprecated Use `pageProgressMessagesVi` (Vietnamese) or `pageProgressMessagesEn`. Will be removed in v1.0.0. */
-export const pageProgressMessages = pageProgressMessagesVi;
-
-/** @deprecated Use `errorStateMessagesVi` (Vietnamese) or `errorStateMessagesEn`. Will be removed in v1.0.0. */
-export const errorStateMessages = errorStateMessagesVi;
-
-/** @deprecated Use `asyncContentMessagesVi` (Vietnamese) or `asyncContentMessagesEn`. Will be removed in v1.0.0. */
-export const asyncContentMessages = asyncContentMessagesVi;
-
-/** @deprecated Use `optimisticListMessagesVi` (Vietnamese) or `optimisticListMessagesEn`. Will be removed in v1.0.0. */
-export const optimisticListMessages = optimisticListMessagesVi;

@@ -5,7 +5,7 @@ import { Checkbox } from "../Checkbox/Checkbox";
 import { useYugenMessages, useComponentDefaults, COMPACT_SIZE } from "../YugenProvider/context";
 import { tableMessagesEn } from "./messages";
 
-export { tableMessages, tableMessagesVi, tableMessagesEn, type TableMessages } from "./messages";
+export { tableMessagesVi, tableMessagesEn, type TableMessages } from "./messages";
 
 /** Fluent 2 Table — https://fluent2.microsoft.design/components/web/react/core/table/usage */
 export type TableSize = "extra-small" | "small" | "medium";

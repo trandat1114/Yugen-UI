@@ -36,7 +36,7 @@ import { Divider } from "@/components/ui";
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Direction of the line. The old boolean vertical is deprecated (removed in 1.0). |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Direction of the line. |
 | `alignContent` | `"start" \| "center" \| "end"` | `"center"` | Position of the text / icon on the line. |
 | `appearance` | `"default" \| "subtle" \| "brand" \| "strong"` | `"default"` | Color of the line and the text. |
 | `inset` | `boolean` | `false` | Indents both ends by 12px. |

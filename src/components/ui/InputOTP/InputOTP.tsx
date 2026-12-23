@@ -7,7 +7,7 @@ import { fieldControlClass } from "@/components/ui/Field/Field";
 import { useYugenMessages, useComponentDefaults, COMPACT_SIZE } from "../YugenProvider/context";
 import { inputOTPMessagesEn } from "./messages";
 
-export { inputOTPMessages, inputOTPMessagesVi, inputOTPMessagesEn, type InputOTPMessages } from "./messages";
+export { inputOTPMessagesVi, inputOTPMessagesEn, type InputOTPMessages } from "./messages";
 
 const PATTERNS = {
   digits: /^\d$/,

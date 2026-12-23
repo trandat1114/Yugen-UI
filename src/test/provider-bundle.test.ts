@@ -1,7 +1,7 @@
 // @vitest-environment node
 /**
- * YugenProvider không kéo Toaster vào chunk đầu (#346). size-limit bundle không tách chunk (esbuild gộp `import()` vào
- * cùng file) nên không thấy được điều này; ở đây build bằng Vite / Rolldown có tách chunk, như bundler của app.
+ * YugenProvider và Loading không kéo Toaster vào chunk đầu (#346); app tự đặt `<Toaster />` trong provider gốc. Build bằng
+ * Vite / Rolldown có tách chunk, như bundler của app.
  */
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -76,9 +76,9 @@ async function bundle(entries: Record<string, string>) {
   return { chunks, closure, entry };
 }
 
-describe("YugenProvider nạp Toaster lúc cần (#346)", () => {
+describe("YugenProvider không kéo Toaster (#346)", () => {
   it("chunk đầu của YugenProvider và Loading không có Toaster / @radix-ui/react-toast", { timeout: 60_000 }, async () => {
-    const { chunks, closure, entry } = await bundle({
+    const { closure, entry } = await bundle({
       provider: path.join(ui, "YugenProvider", "YugenProvider.tsx"),
       loading: path.join(ui, "Loading", "Loading.tsx"),
     });
@@ -88,10 +88,6 @@ describe("YugenProvider nạp Toaster lúc cần (#346)", () => {
     expect(provider.modules).not.toContain("Toast/Toast.tsx");
     expect(provider.packages).not.toContain("@radix-ui/react-toast");
 
-    // Toaster nằm trong chunk nạp động của YugenProvider.
-    const lazy = entry("provider").dynamicImports.map((file) => closure(chunks.get(file)!));
-    expect(lazy.some((c) => c.modules.has("Toast/Toast.tsx") && c.packages.has("@radix-ui/react-toast"))).toBe(true);
-
     // Loading chỉ cần toast(): store, không có UI.
     const loading = closure(entry("loading"));
     expect(loading.modules).toContain("Toast/toastStore.ts");
@@ -100,12 +96,10 @@ describe("YugenProvider nạp Toaster lúc cần (#346)", () => {
   });
 
   it("import { YugenProvider } từ entry gốc của gói cũng không kéo Toaster vào chunk đầu", { timeout: 120_000 }, async () => {
-    const { chunks, closure, entry } = await bundle({ root: ROOT_IMPORT });
+    const { closure, entry } = await bundle({ root: ROOT_IMPORT });
     const initial = closure(entry("root"));
     expect(initial.modules).toContain("YugenProvider/YugenProvider.tsx");
     expect(initial.modules).not.toContain("Toast/Toast.tsx");
     expect(initial.packages).not.toContain("@radix-ui/react-toast");
-    const lazy = entry("root").dynamicImports.map((file) => closure(chunks.get(file)!));
-    expect(lazy.some((c) => c.modules.has("Toast/Toast.tsx") && c.packages.has("@radix-ui/react-toast"))).toBe(true);
   });
 });

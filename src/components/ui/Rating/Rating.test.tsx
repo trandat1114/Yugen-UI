@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { watchDeprecations } from "@/test/deprecation";
 import { YugenProvider } from "../YugenProvider/YugenProvider";
 import { Rating, RatingDisplay, ratingMessagesEn } from "./Rating";
 
@@ -31,19 +30,5 @@ describe("RatingDisplay showValue", () => {
     expect(img()).toHaveTextContent("4,5");
     rerender(<RatingDisplay value={4.5} showValue={false} />);
     expect(img()).not.toHaveTextContent("4,5");
-  });
-
-  it("hideValue (tên cũ) vẫn chạy và cảnh báo một lần", () => {
-    const warnings = watchDeprecations();
-    const { rerender } = render(<RatingDisplay value={4.5} hideValue />);
-    rerender(<RatingDisplay value={4.5} hideValue />);
-    expect(img()).not.toHaveTextContent("4,5");
-    expect(warnings("RatingDisplay.hideValue")).toBe(1);
-  });
-
-  it("showValue thắng khi truyền cả hai", () => {
-    watchDeprecations();
-    render(<RatingDisplay value={4.5} showValue hideValue />);
-    expect(img()).toHaveTextContent("4,5");
   });
 });

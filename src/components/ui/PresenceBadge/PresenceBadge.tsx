@@ -37,7 +37,7 @@ import { cn } from "@/lib/cn";
 import { useYugenMessages, useComponentDefaults } from "../YugenProvider/context";
 import { presenceBadgeMessagesEn, type PresenceBadgeMessages } from "./messages";
 
-export { presenceBadgeMessages, presenceBadgeMessagesVi, presenceBadgeMessagesEn, type PresenceBadgeMessages } from "./messages";
+export { presenceBadgeMessagesVi, presenceBadgeMessagesEn, type PresenceBadgeMessages } from "./messages";
 
 export type PresenceBadgeStatus =
   | "available"

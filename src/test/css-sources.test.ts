@@ -21,8 +21,8 @@ describe("CSS theo component (#169)", () => {
     expect(button.some((p) => p.startsWith("Tooltip/"))).toBe(false);
   });
 
-  it("import() cũng được quét: YugenProvider giữ class của Toaster nạp lười (withToaster), Loading chỉ cần store (#346)", () => {
-    expect(files.get("YugenProvider")).toEqual(expect.arrayContaining(["Toast/Toast.js", "Toast/toastStore.js"]));
+  it("Loading chỉ cần store của Toast, YugenProvider không kéo Toaster (#346)", () => {
+    expect(files.get("YugenProvider")).not.toContain("Toast/Toast.js");
     const loading = files.get("Loading")!;
     expect(loading).toContain("Toast/toastStore.js");
     expect(loading).not.toContain("Toast/Toast.js");

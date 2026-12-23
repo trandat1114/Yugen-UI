@@ -13,11 +13,10 @@ import {
   Star28Regular,
 } from "../_internal/icons";
 import { cn } from "@/lib/cn";
-import { warnDeprecated } from "@/lib/deprecate";
 import { useYugenLocale, useYugenMessages, useComponentDefaults } from "../YugenProvider/context";
 import { ratingMessagesEn } from "./messages";
 
-export { ratingMessages, ratingMessagesVi, ratingMessagesEn, type RatingMessages } from "./messages";
+export { ratingMessagesVi, ratingMessagesEn, type RatingMessages } from "./messages";
 
 export type RatingColor = "brand" | "marigold" | "neutral";
 export type RatingSize = "small" | "medium" | "large" | "extra-large";
@@ -202,8 +201,6 @@ export interface RatingDisplayProps extends Omit<React.HTMLAttributes<HTMLDivEle
   size?: RatingSize;
   /** Hiện chữ giá trị cạnh các sao. Mặc định true. */
   showValue?: boolean;
-  /** @deprecated Use `showValue={false}`. Will be removed in v1.0.0. */
-  hideValue?: boolean;
 }
 
 /** RatingDisplay — hiển thị điểm đánh giá chỉ đọc, kèm giá trị và số lượt. */
@@ -214,14 +211,11 @@ export function RatingDisplay({
   compact,
   color = "neutral",
   size = "medium",
-  showValue: showValueProp,
-  hideValue,
+  showValue = true,
   className,
   ref,
   ...props
 }: RatingDisplayProps & { ref?: React.Ref<HTMLDivElement> }) {
-  if (hideValue !== undefined) warnDeprecated("RatingDisplay.hideValue", "use showValue={false}", "1.0.0");
-  const showValue = showValueProp ?? (hideValue === undefined ? true : !hideValue);
   const rounded = Math.round(Math.min(Math.max(value, 0), max) * 2) / 2;
   const { gap, text } = ICONS[size];
   const msg = useYugenMessages("rating", ratingMessagesEn);

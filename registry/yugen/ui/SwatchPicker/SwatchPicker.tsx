@@ -11,7 +11,7 @@ import { useYugenMessages, useComponentDefaults, COMPACT_SIZE } from "../YugenPr
 import { swatchPickerMessagesEn } from "./messages";
 import { useComposedRefs } from "../_internal/composeRefs";
 
-export { swatchPickerMessages, swatchPickerMessagesVi, swatchPickerMessagesEn, type SwatchPickerMessages } from "./messages";
+export { swatchPickerMessagesVi, swatchPickerMessagesEn, type SwatchPickerMessages } from "./messages";
 
 export type SwatchSize = "extra-small" | "small" | "medium" | "large";
 export type SwatchShape = "square" | "rounded" | "circular";

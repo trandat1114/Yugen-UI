@@ -6,7 +6,7 @@ import { Popover, PopoverSurface, PopoverTrigger } from "../Popover/Popover";
 import { useYugenMessages, useComponentDefaults } from "../YugenProvider/context";
 import { avatarGroupMessagesEn } from "./messages";
 
-export { avatarGroupMessages, avatarGroupMessagesVi, avatarGroupMessagesEn, type AvatarGroupMessages } from "./messages";
+export { avatarGroupMessagesVi, avatarGroupMessagesEn, type AvatarGroupMessages } from "./messages";
 
 /** Fluent 2 AvatarGroup — https://fluent2.microsoft.design/components/web/react/core/avatargroup/usage */
 export type AvatarGroupSize = 20 | 24 | 32 | 40 | 48 | 64 | 96;

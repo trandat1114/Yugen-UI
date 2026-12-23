@@ -21,7 +21,7 @@ import {
 import { appShellMessagesEn } from "./messages";
 import { readAppShellCookie, writeAppShellCookie, type AppShellSavedState } from "./cookie";
 
-export { appShellMessages, appShellMessagesVi, appShellMessagesEn, type AppShellMessages } from "./messages";
+export { appShellMessagesVi, appShellMessagesEn, type AppShellMessages } from "./messages";
 export type { AppShellBreakpoint, AppShellLayout, AppShellScroll } from "./context";
 // Server-safe module (no "use client" in dist): `yugen-ui` re-exports it from there, so Server Components can call it.
 export { readAppShellCookie, type AppShellSavedState } from "./cookie";

@@ -142,7 +142,7 @@ Conventions: named export matching the file name, import via `@/components/ui`, 
 | `*-5` / `*-6` / `*-8` | `spacingXL` / `XXL` / `XXXL` | 20 / 24 / 32 |
 
 Padding, margin and gap use only the ten steps above. Element sizes (`h-8`, `size-5`, `w-64`) use the remaining numbers.
-The uppercase aliases (`p-M`, `gap-SNudge`) remain in `theme.css` for older apps; they are deprecated and will be removed in 1.0.
+The uppercase aliases (`p-M`, `gap-SNudge`) were removed in 1.0; `yugen migrate` renames them.
 In the repo, `npm run lint:classes` reports them as errors (`-- --fix` replaces them automatically).
 
 ### 3.3 Type ramp
@@ -303,14 +303,15 @@ TooltipContent, DialogSurface, DrawerSurface, SheetContent), `appearance="glass"
 
 ### 6.1 YugenProvider (equivalent to FluentProvider)
 ```tsx
-<YugenProvider applyToDocument withToaster theme="light" brand="sakura" dir="ltr">
+<YugenProvider applyToDocument theme="light" brand="sakura" dir="ltr">
   <App />
+  <Toaster />
 </YugenProvider>
 ```
 - `theme`: `"light" | "dark" | "high-contrast"` · `brand`: `"sakura" | "web" | "teams" | <custom brand name>` · `dir`: `"ltr" | "rtl"`.
 - `applyToDocument` (root provider): writes `data-theme`, `data-brand`, `dir` on `<html>` so that portals (Dialog, Menu, Tooltip…) also get the right theme.
   A nested provider (without `applyToDocument`) wraps its content in `<div data-theme data-brand dir>`.
-- Includes Radix's `DirectionProvider` (required for RTL) and `TooltipProvider`; `withToaster` mounts `<Toaster />`.
+- Includes Radix's `DirectionProvider` (required for RTL) and `TooltipProvider`; render `<Toaster />` inside the root provider to use `toast()`.
 - `useYugen()` reads the current `{ theme, brand, dir }`.
 - An inline script in `index.html` applies theme/brand/dir before React renders (no flash). The docs site accepts the query
   `?theme=dark&brand=web&dir=rtl` (like Storybook's `globals`) so links can be shared with the right appearance.

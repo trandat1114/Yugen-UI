@@ -7,10 +7,10 @@ import { cn } from "@/lib/cn";
 import { useIsomorphicLayoutEffect } from "../_internal/useIsomorphicLayoutEffect";
 import { useComposedRefs } from "../_internal/composeRefs";
 import { useMediaQuery } from "../hooks/useMediaQuery";
-import { minWidthQuery, warnPxBreakpoint, type BreakpointToken } from "../_internal/breakpoint";
+import { minWidthQuery, type BreakpointToken } from "../_internal/breakpoint";
 import { sheetMessagesEn } from "./messages";
 
-export { sheetMessages, sheetMessagesVi, sheetMessagesEn, type SheetMessages } from "./messages";
+export { sheetMessagesVi, sheetMessagesEn, type SheetMessages } from "./messages";
 
 // useMediaQuery đã chuyển sang hooks/ (#172); giữ export cũ cho mã import từ Sheet.
 export { useMediaQuery, type UseMediaQueryOptions } from "../hooks/useMediaQuery";
@@ -67,11 +67,8 @@ export interface SheetProps {
   size?: SheetSize;
   /** "auto" theo `breakpoint`; "side" / "bottom" ép một dạng. */
   mode?: SheetMode;
-  /**
-   * Chiều rộng viewport tối thiểu để hiện dạng panel. Mặc định "3xl" (48rem = 768px).
-   * Số (px) vẫn chạy nhưng đã lỗi thời: dùng token. Bỏ ở 1.0.
-   */
-  breakpoint?: SheetBreakpoint | number;
+  /** Chiều rộng viewport tối thiểu để hiện dạng panel. Mặc định "3xl" (48rem = 768px). */
+  breakpoint?: SheetBreakpoint;
   /** Các nấc chiều cao của bottom sheet, tính theo phần của chiều cao viewport, ví dụ [0.45, 0.9]. */
   snapPoints?: number[];
   snapPoint?: number;
@@ -109,7 +106,6 @@ export function Sheet(inProps: SheetProps) {
   }, [snapKey]);
   const initialSnap = nearest(snapPoints, defaultSnapPoint ?? snapPoints[0]);
 
-  if (typeof breakpoint === "number") warnPxBreakpoint("Sheet", breakpoint);
   const isDesktop = useMediaQuery(minWidthQuery(breakpoint));
   const isBottom = mode === "bottom" || (mode === "auto" && !isDesktop);
 

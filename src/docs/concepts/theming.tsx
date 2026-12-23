@@ -296,13 +296,6 @@ export default function Page() {
               },
               { name: "withTooltipProvider", type: "boolean", defaultValue: "true", description: "Bọc TooltipProvider (delay 300ms) cho Tooltip bên trong." },
               {
-                name: "withToaster",
-                type: "boolean",
-                defaultValue: "false",
-                description:
-                  "Deprecated in 1.0.0. Gắn <Toaster /> làm con của provider gốc để toast() hoạt động, chọn vị trí và limit rõ ràng; mặc định bottom-end (bottom-start khi RTL).",
-              },
-              {
                 name: "messages",
                 type: "YugenMessagesInput",
                 description: "Đổi chuỗi có sẵn của component (mặc định tiếng Anh) theo namespace, vd. messagesVi cho tiếng Việt. Provider lồng kế thừa rồi ghi đè tiếp. Xem Ngôn ngữ giao diện.",

@@ -98,6 +98,9 @@ describe("check-changesets", () => {
 
   it("major chỉ từ 1.0 và luôn kèm **Breaking:**", () => {
     expect(errors("major", "**Breaking:** remove `transparent`.")[0]).toMatch(/chỉ dùng từ 1\.0/);
+    // Trước 1.0, major là bản phát hành 1.0.0.
+    expect(errors("major", "**Breaking:** 1.0 removes `transparent`.")).toEqual([]);
+    expect(errors("major", "1.0 removes `transparent`.")).toHaveLength(1);
     expect(errors("major", "**Breaking:** remove `transparent`.", { stable: true, patchOnly: false })).toEqual([]);
     expect(errors("major", "Remove `transparent`.", { stable: true, patchOnly: false })).toHaveLength(1);
     expect(errors("minor", "**Breaking:** rename `tone` to `intent`.")).toEqual([]);

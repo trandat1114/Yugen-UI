@@ -10,7 +10,7 @@ import { useYugenMessages } from "../YugenProvider/context";
 import { chatComposerMessagesEn } from "./messages";
 import { useComposedRefs } from "../_internal/composeRefs";
 
-export { chatComposerMessages, chatComposerMessagesVi, chatComposerMessagesEn, type ChatComposerMessages } from "./messages";
+export { chatComposerMessagesVi, chatComposerMessagesEn, type ChatComposerMessages } from "./messages";
 
 export interface ChatComposerProps
   extends Omit<React.FormHTMLAttributes<HTMLFormElement>, "onSubmit" | "onChange" | "defaultValue"> {

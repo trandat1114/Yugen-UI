@@ -10,12 +10,10 @@ import {
   ChevronUp20Regular,
 } from "../_internal/icons";
 import { cn } from "@/lib/cn";
-import { warnDeprecated } from "@/lib/deprecate";
 import { useYugenMessages } from "../YugenProvider/context";
 import { calendarMessagesEn, type CalendarLocale } from "./messages";
 
 export {
-  calendarMessages,
   calendarMessagesVi,
   calendarMessagesEn,
   type CalendarLocale,
@@ -145,85 +143,6 @@ export interface CalendarRangeProps extends CalendarBaseProps {
 /** Fluent 2 Calendar — https://fluent2.microsoft.design/components/web/react/core/calendar/usage */
 export type CalendarProps = CalendarNoSelectionProps | CalendarSingleProps | CalendarMultipleProps | CalendarRangeProps;
 
-/**
- * react-day-picker props that Calendar still forwards. They are not part of CalendarProps and go away in 1.0 (#371):
- * keeping them would tie Yugen's API to react-day-picker, which #356 replaces.
- */
-export interface CalendarDeprecatedProps {
-  /** @deprecated react-day-picker prop, removed in 1.0. Style days with `modifiers` + `modifiersClassNames`. */
-  classNames?: DayPickerProps["classNames"];
-  /** @deprecated react-day-picker prop, removed in 1.0. Use `className` or `modifiersClassNames`. */
-  styles?: DayPickerProps["styles"];
-  /** @deprecated react-day-picker prop, removed in 1.0. Use `modifiersClassNames`. */
-  modifiersStyles?: DayPickerProps["modifiersStyles"];
-  /** @deprecated react-day-picker prop, removed in 1.0. */
-  components?: DayPickerProps["components"];
-  /** @deprecated react-day-picker prop, removed in 1.0. Set `locale`. */
-  formatters?: DayPickerProps["formatters"];
-  /** @deprecated react-day-picker prop, removed in 1.0. Set `locale`. */
-  labels?: DayPickerProps["labels"];
-  /** @deprecated react-day-picker prop, removed in 1.0. Set `locale`. */
-  numerals?: DayPickerProps["numerals"];
-  /** @deprecated react-day-picker prop, removed in 1.0. Use `onSelect`. */
-  onDayClick?: DayPickerProps["onDayClick"];
-  /** @deprecated react-day-picker prop, removed in 1.0. */
-  onDayFocus?: DayPickerProps["onDayFocus"];
-  /** @deprecated react-day-picker prop, removed in 1.0. */
-  onDayBlur?: DayPickerProps["onDayBlur"];
-  /** @deprecated react-day-picker prop, removed in 1.0. */
-  onDayKeyDown?: DayPickerProps["onDayKeyDown"];
-  /** @deprecated react-day-picker prop, removed in 1.0. */
-  onDayMouseEnter?: DayPickerProps["onDayMouseEnter"];
-  /** @deprecated react-day-picker prop, removed in 1.0. */
-  onDayMouseLeave?: DayPickerProps["onDayMouseLeave"];
-  /** @deprecated react-day-picker prop, removed in 1.0. Use `onMonthChange`. */
-  onNextClick?: DayPickerProps["onNextClick"];
-  /** @deprecated react-day-picker prop, removed in 1.0. Use `onMonthChange`. */
-  onPrevClick?: DayPickerProps["onPrevClick"];
-  /** @deprecated react-day-picker prop, removed in 1.0. */
-  animate?: DayPickerProps["animate"];
-  /** @deprecated react-day-picker prop, removed in 1.0. */
-  broadcastCalendar?: DayPickerProps["broadcastCalendar"];
-  /** @deprecated react-day-picker prop, removed in 1.0. */
-  noonSafe?: DayPickerProps["noonSafe"];
-  /** @deprecated react-day-picker prop, removed in 1.0. */
-  nonce?: DayPickerProps["nonce"];
-  /** @deprecated react-day-picker prop, removed in 1.0. */
-  dateLib?: DayPickerProps["dateLib"];
-  /** @deprecated react-day-picker prop, removed in 1.0. */
-  useAdditionalWeekYearTokens?: DayPickerProps["useAdditionalWeekYearTokens"];
-  /** @deprecated react-day-picker prop, removed in 1.0. */
-  useAdditionalDayOfYearTokens?: DayPickerProps["useAdditionalDayOfYearTokens"];
-}
-
-const NO_REPLACEMENT = "it is a react-day-picker option without a Calendar prop (#371)";
-const SET_LOCALE = "set the locale (prop or messages.calendar.locale)";
-/** What to use instead of each deprecated prop, for the development warning. */
-const DEPRECATED: Record<keyof CalendarDeprecatedProps, string> = {
-  classNames: "style days with modifiers and modifiersClassNames, the calendar with className",
-  styles: "use className or modifiersClassNames",
-  modifiersStyles: "use modifiersClassNames",
-  components: NO_REPLACEMENT,
-  formatters: SET_LOCALE,
-  labels: SET_LOCALE,
-  numerals: SET_LOCALE,
-  onDayClick: "use onSelect",
-  onDayFocus: NO_REPLACEMENT,
-  onDayBlur: NO_REPLACEMENT,
-  onDayKeyDown: NO_REPLACEMENT,
-  onDayMouseEnter: NO_REPLACEMENT,
-  onDayMouseLeave: NO_REPLACEMENT,
-  onNextClick: "use onMonthChange",
-  onPrevClick: "use onMonthChange",
-  animate: NO_REPLACEMENT,
-  broadcastCalendar: NO_REPLACEMENT,
-  noonSafe: NO_REPLACEMENT,
-  nonce: NO_REPLACEMENT,
-  dateLib: NO_REPLACEMENT,
-  useAdditionalWeekYearTokens: NO_REPLACEMENT,
-  useAdditionalDayOfYearTokens: NO_REPLACEMENT,
-};
-
 const WEEKDAY_VI = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"] as const;
 
 const CHEVRON = {
@@ -297,16 +216,12 @@ function CalendarDayButton({ day, modifiers, className, ...props }: DayButtonPro
 }
 
 /**
- * Lịch tháng theo phong cách Fluent, dựng trên react-day-picker v10. Nhận mọi prop của DayPicker
+ * Lịch tháng theo phong cách Fluent, dựng trên react-day-picker v10. Nhận các prop của CalendarProps
  * (`mode="single" | "range" | "multiple"`, `selected`, `onSelect`, `disabled`, `numberOfMonths`…).
  * Mặc định dùng locale tiếng Việt và tuần bắt đầu từ Thứ Hai; locale mặc định lấy từ `messages.calendar.locale`.
  */
-export function Calendar(allProps: CalendarProps & CalendarDeprecatedProps) {
-  const { className, classNames, components, formatters, labels, locale: localeProp, showOutsideDays = true, dir: dirProp, ...props } =
-    allProps;
-  for (const key of Object.keys(DEPRECATED) as (keyof CalendarDeprecatedProps)[]) {
-    if (allProps[key] !== undefined) warnDeprecated(`Calendar.${key}`, DEPRECATED[key], "1.0.0");
-  }
+export function Calendar(allProps: CalendarProps) {
+  const { className, locale: localeProp, showOutsideDays = true, dir: dirProp, ...props } = allProps;
   const msg = useYugenMessages("calendar", calendarMessagesEn);
   const locale = (localeProp ?? msg.locale) as DayPickerProps["locale"];
   // So mã, không import locale `vi`: app tiếng Anh không mang theo nó (#349). App tiếng Việt có locale qua calendarMessagesVi.
@@ -322,7 +237,7 @@ export function Calendar(allProps: CalendarProps & CalendarDeprecatedProps) {
       <DayPicker
         dir={dir}
         locale={locale}
-        labels={{ labelDayButton: labelDayButtonPlain, ...labels }}
+        labels={{ labelDayButton: labelDayButtonPlain }}
         showOutsideDays={showOutsideDays}
         className={cn("w-fit text-body1 text-foreground-1", className)}
         classNames={{
@@ -359,10 +274,9 @@ export function Calendar(allProps: CalendarProps & CalendarDeprecatedProps) {
           range_end: "",
           hidden: "invisible",
           footer: "pt-2 text-caption1 text-foreground-3",
-          ...classNames,
         }}
-        components={{ Chevron: CalendarChevron, DayButton: CalendarDayButton, ...components }}
-        formatters={isVi ? { formatWeekdayName: (date: Date) => WEEKDAY_VI[date.getDay()], ...formatters } : formatters}
+        components={{ Chevron: CalendarChevron, DayButton: CalendarDayButton }}
+        formatters={isVi ? { formatWeekdayName: (date: Date) => WEEKDAY_VI[date.getDay()] } : undefined}
         {...(props as DayPickerProps)}
       />
     </CalendarMirrorContext.Provider>

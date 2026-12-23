@@ -4,7 +4,6 @@ import * as React from "react";
 import { useControllableState } from "../hooks/useControllableState";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { cn } from "@/lib/cn";
-import { warnDeprecated } from "@/lib/deprecate";
 import { normalizeSearchText } from "../Combobox/Combobox";
 import { listboxGroupLabelClass, listboxOptionClass } from "../Dropdown/Dropdown";
 import { useSpinDelay } from "../Loading/Loading";
@@ -14,21 +13,14 @@ import { Spinner } from "../Spinner/Spinner";
 import { usePortalThemeProps, useYugenMessages, useComponentDefaults, COMPACT_SIZE } from "../YugenProvider/context";
 import { autocompleteMessagesEn } from "./messages";
 
-export { autocompleteMessages, autocompleteMessagesVi, autocompleteMessagesEn, type AutocompleteMessages } from "./messages";
+export { autocompleteMessagesVi, autocompleteMessagesEn, type AutocompleteMessages } from "./messages";
 
 /* ================================================================ HighlightMatch */
 
 /**
  * Vị trí [đầu, cuối) của mọi đoạn khớp `query` trong `text`, so khớp không dấu & không phân biệt hoa thường
  * ("xoai" khớp "Xoài"). Chỉ số trả về là chỉ số trong chuỗi gốc.
- * @deprecated Internal helper of `HighlightMatch`; use `<HighlightMatch text query />`. Will be removed from the package
- * exports in v1.0.0.
  */
-export function highlightRanges(text: string, query: string): [number, number][] {
-  warnDeprecated("highlightRanges", "use <HighlightMatch text query />", "1.0.0");
-  return findHighlightRanges(text, query);
-}
-
 function findHighlightRanges(text: string, query: string): [number, number][] {
   const needle = normalizeSearchText(query.trim());
   if (!needle) return [];
@@ -115,8 +107,6 @@ export interface AutocompleteProps extends Omit<SearchBoxProps, "onSelect" | "on
   loading?: boolean;
   /** Nội dung khi không có gợi ý nào khớp. null = đóng danh sách. Mặc định lấy từ `messages.autocomplete.empty`. */
   noResultsText?: React.ReactNode;
-  /** @deprecated Use `noResultsText`. Will be removed in v1.0.0. */
-  emptyMessage?: React.ReactNode;
   maxSuggestions?: number;
   /** Số ký tự tối thiểu trước khi mở gợi ý (0 = mở ngay khi focus, hợp với "Tìm gần đây"). */
   minChars?: number;
@@ -143,8 +133,7 @@ export function Autocomplete(inProps: AutocompleteProps & { ref?: React.Ref<HTML
     onSelect,
     onSubmit,
     loading = false,
-    noResultsText: noResultsTextProp,
-    emptyMessage,
+    noResultsText,
     maxSuggestions = 8,
     minChars = 1,
     highlight = true,
@@ -160,8 +149,6 @@ export function Autocomplete(inProps: AutocompleteProps & { ref?: React.Ref<HTML
     ref,
     ...props
   } = useComponentDefaults("Autocomplete", inProps, COMPACT_SIZE);
-  if (emptyMessage !== undefined) warnDeprecated("Autocomplete.emptyMessage", "use noResultsText", "1.0.0");
-  const noResultsText = noResultsTextProp !== undefined ? noResultsTextProp : emptyMessage;
   const portalTheme = usePortalThemeProps();
   const msg = useYugenMessages("autocomplete", autocompleteMessagesEn);
   const baseId = React.useId();

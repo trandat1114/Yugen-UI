@@ -91,15 +91,3 @@ export const codeTabsMessagesEn: CodeTabsMessages = { files: "Files" };
 export const packageManagerTabsMessagesVi: PackageManagerTabsMessages = { label: "Trình quản lý gói" };
 
 export const packageManagerTabsMessagesEn: PackageManagerTabsMessages = { label: "Package manager" };
-
-/** @deprecated Use `copyCodeButtonMessagesVi` (Vietnamese) or `copyCodeButtonMessagesEn`. Will be removed in v1.0.0. */
-export const copyCodeButtonMessages = copyCodeButtonMessagesVi;
-
-/** @deprecated Use `codeBlockMessagesVi` (Vietnamese) or `codeBlockMessagesEn`. Will be removed in v1.0.0. */
-export const codeBlockMessages = codeBlockMessagesVi;
-
-/** @deprecated Use `codeTabsMessagesVi` (Vietnamese) or `codeTabsMessagesEn`. Will be removed in v1.0.0. */
-export const codeTabsMessages = codeTabsMessagesVi;
-
-/** @deprecated Use `packageManagerTabsMessagesVi` (Vietnamese) or `packageManagerTabsMessagesEn`. Will be removed in v1.0.0. */
-export const packageManagerTabsMessages = packageManagerTabsMessagesVi;

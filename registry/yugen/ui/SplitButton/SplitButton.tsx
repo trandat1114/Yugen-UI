@@ -8,7 +8,7 @@ import { Menu, MenuPopover, MenuTrigger } from "../Menu/Menu";
 import { useYugenMessages, useComponentDefaults, COMPACT_SIZE } from "../YugenProvider/context";
 import { splitButtonMessagesEn } from "./messages";
 
-export { splitButtonMessages, splitButtonMessagesVi, splitButtonMessagesEn, type SplitButtonMessages } from "./messages";
+export { splitButtonMessagesVi, splitButtonMessagesEn, type SplitButtonMessages } from "./messages";
 
 /** Fluent 2 SplitButton — https://fluent2.microsoft.design/components/web/react/core/splitbutton/usage */
 export interface SplitButtonProps extends Omit<ButtonProps, "appearance" | "asChild" | "iconOnly" | "shape"> {

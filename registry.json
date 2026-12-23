@@ -221,20 +221,6 @@
       ]
     },
     {
-      "name": "deprecate",
-      "type": "registry:lib",
-      "title": "deprecate.ts",
-      "description": "Yugen UI helper deprecate.ts.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "registry/yugen/lib/deprecate.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
       "name": "autocomplete",
       "type": "registry:ui",
       "title": "Autocomplete",
@@ -245,7 +231,6 @@
       "registryDependencies": [
         "trandat1114/Yugen-UI/cn",
         "trandat1114/Yugen-UI/combobox",
-        "trandat1114/Yugen-UI/deprecate",
         "trandat1114/Yugen-UI/dropdown",
         "trandat1114/Yugen-UI/hooks",
         "trandat1114/Yugen-UI/loading",
@@ -344,6 +329,20 @@
         {
           "path": "registry/yugen/ui/Badge/Badge.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "deprecate",
+      "type": "registry:lib",
+      "title": "deprecate.ts",
+      "description": "Yugen UI helper deprecate.ts.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/yugen/lib/deprecate.ts",
+          "type": "registry:lib"
         }
       ]
     },
@@ -471,7 +470,6 @@
       "registryDependencies": [
         "trandat1114/Yugen-UI/_internal",
         "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate",
         "trandat1114/Yugen-UI/yugen-provider"
       ],
       "files": [
@@ -540,7 +538,6 @@
         "trandat1114/Yugen-UI/_internal",
         "trandat1114/Yugen-UI/button",
         "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate",
         "trandat1114/Yugen-UI/hooks",
         "trandat1114/Yugen-UI/yugen-provider"
       ],
@@ -923,7 +920,6 @@
         "trandat1114/Yugen-UI/button",
         "trandat1114/Yugen-UI/calendar",
         "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate",
         "trandat1114/Yugen-UI/field",
         "trandat1114/Yugen-UI/hooks",
         "trandat1114/Yugen-UI/popover",
@@ -1026,7 +1022,6 @@
       "dependencies": [],
       "registryDependencies": [
         "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate",
         "trandat1114/Yugen-UI/yugen-provider"
       ],
       "files": [
@@ -1421,7 +1416,6 @@
       "registryDependencies": [
         "trandat1114/Yugen-UI/_internal",
         "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate",
         "trandat1114/Yugen-UI/hooks",
         "trandat1114/Yugen-UI/yugen-provider"
       ],
@@ -1723,8 +1717,7 @@
       "dependencies": [],
       "registryDependencies": [
         "trandat1114/Yugen-UI/_internal",
-        "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate"
+        "trandat1114/Yugen-UI/cn"
       ],
       "files": [
         {
@@ -1960,7 +1953,6 @@
       "registryDependencies": [
         "trandat1114/Yugen-UI/_internal",
         "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate",
         "trandat1114/Yugen-UI/hooks",
         "trandat1114/Yugen-UI/yugen-provider"
       ],
@@ -2260,7 +2252,6 @@
       "registryDependencies": [
         "trandat1114/Yugen-UI/_internal",
         "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate",
         "trandat1114/Yugen-UI/yugen-provider"
       ],
       "files": [
@@ -2485,7 +2476,6 @@
         "trandat1114/Yugen-UI/_internal",
         "trandat1114/Yugen-UI/button",
         "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate",
         "trandat1114/Yugen-UI/hooks",
         "trandat1114/Yugen-UI/popover",
         "trandat1114/Yugen-UI/yugen-provider"
@@ -2573,7 +2563,6 @@
       "dependencies": [],
       "registryDependencies": [
         "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate",
         "trandat1114/Yugen-UI/yugen-provider"
       ],
       "files": [
@@ -2599,7 +2588,6 @@
       "registryDependencies": [
         "trandat1114/Yugen-UI/_internal",
         "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate",
         "trandat1114/Yugen-UI/yugen-provider"
       ],
       "files": [
@@ -2793,7 +2781,6 @@
       "registryDependencies": [
         "trandat1114/Yugen-UI/_internal",
         "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate",
         "trandat1114/Yugen-UI/hooks",
         "trandat1114/Yugen-UI/yugen-provider"
       ],
@@ -2881,8 +2868,6 @@
       "registryDependencies": [
         "trandat1114/Yugen-UI/_internal",
         "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate",
-        "trandat1114/Yugen-UI/toast",
         "trandat1114/Yugen-UI/tooltip"
       ],
       "files": [
@@ -2908,7 +2893,6 @@
       "dependencies": [],
       "registryDependencies": [
         "trandat1114/Yugen-UI/cn",
-        "trandat1114/Yugen-UI/deprecate",
         "trandat1114/Yugen-UI/dropdown"
       ],
       "files": [

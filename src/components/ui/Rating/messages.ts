@@ -25,6 +25,3 @@ export const ratingMessagesEn: RatingMessages = {
   summary: (valueText, max) => `Rated ${valueText} out of ${max} stars`,
   count: (count, countText) => (count === 1 ? `${countText} rating` : `${countText} ratings`),
 };
-
-/** @deprecated Use `ratingMessagesVi` (Vietnamese) or `ratingMessagesEn`. Will be removed in v1.0.0. */
-export const ratingMessages = ratingMessagesVi;

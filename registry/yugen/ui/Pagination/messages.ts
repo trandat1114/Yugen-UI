@@ -39,6 +39,3 @@ export const paginationMessagesEn: PaginationMessages = {
   next: "Next",
   page: (page) => `Page ${page}`,
 };
-
-/** @deprecated Use `paginationMessagesVi` (Vietnamese) or `paginationMessagesEn`. Will be removed in v1.0.0. */
-export const paginationMessages = paginationMessagesVi;

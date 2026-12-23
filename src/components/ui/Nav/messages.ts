@@ -13,6 +13,3 @@ declare module "../YugenProvider/context" {
 export const navMessagesVi: NavMessages = { label: "Điều hướng chính" };
 
 export const navMessagesEn: NavMessages = { label: "Main navigation" };
-
-/** @deprecated Use `navMessagesVi` (Vietnamese) or `navMessagesEn`. Will be removed in v1.0.0. */
-export const navMessages = navMessagesVi;

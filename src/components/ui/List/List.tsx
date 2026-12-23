@@ -3,7 +3,6 @@ import { useControllableState } from "../hooks/useControllableState";
 import { useDirection } from "@radix-ui/react-direction";
 import { Checkmark12Filled, Checkmark20Regular } from "../_internal/icons";
 import { cn } from "@/lib/cn";
-import { warnDeprecated } from "@/lib/deprecate";
 import { useComposedRefs } from "../_internal/composeRefs";
 import { useComponentDefaults } from "../YugenProvider/context";
 
@@ -73,8 +72,6 @@ export interface ListProps extends React.HTMLAttributes<HTMLUListElement> {
   onSelectionChange?: (selectedItems: string[]) => void;
   /** default: item phẳng · outline: mỗi item là thẻ có viền. */
   appearance?: ListAppearance;
-  /** @deprecated Use `appearance`. Will be removed in v1.0.0. */
-  variant?: ListAppearance;
 }
 
 export function List(inProps: ListProps & { ref?: React.Ref<HTMLUListElement> }) {
@@ -84,15 +81,12 @@ export function List(inProps: ListProps & { ref?: React.Ref<HTMLUListElement> })
     selectedItems,
     defaultSelectedItems,
     onSelectionChange,
-    appearance: appearanceProp,
-    variant,
+    appearance = "default",
     className,
     onKeyDown,
     ref,
     ...props
   } = useComponentDefaults("List", inProps);
-  if (variant !== undefined) warnDeprecated("List.variant", "use appearance", "1.0.0");
-  const appearance = appearanceProp ?? variant ?? "default";
   const [selected, setSelected] = useControllableState<string[]>({
     value: selectedItems,
     defaultValue: defaultSelectedItems ?? [],

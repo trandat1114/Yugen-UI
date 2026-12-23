@@ -15,7 +15,7 @@ import { cmdkOptionClass, normalizeSearchText } from "@/components/ui/Combobox/C
 import { Tag, TagGroup, type TagAppearance, type TagShape, type TagSize } from "@/components/ui/Tag/Tag";
 import { tagPickerMessagesEn } from "./messages";
 
-export { tagPickerMessages, tagPickerMessagesVi, tagPickerMessagesEn, type TagPickerMessages } from "./messages";
+export { tagPickerMessagesVi, tagPickerMessagesEn, type TagPickerMessages } from "./messages";
 
 export interface TagPickerOption {
   value: string;

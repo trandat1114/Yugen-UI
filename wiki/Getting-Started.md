@@ -30,12 +30,13 @@ the result with `npx @yugen-ui/cli doctor`. By hand:
 ```
 
 ```tsx
-import { YugenProvider, Button } from "yugen-ui";
+import { YugenProvider, Button, Toaster } from "yugen-ui";
 
 export function App() {
   return (
-    <YugenProvider applyToDocument withToaster theme="light" brand="sakura">
+    <YugenProvider applyToDocument theme="light" brand="sakura">
       <Button appearance="primary">Xin chào</Button>
+      <Toaster />
     </YugenProvider>
   );
 }

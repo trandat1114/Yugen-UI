@@ -2,16 +2,15 @@ import * as React from "react";
 import { useControllableState } from "../hooks/useControllableState";
 import type { DateRange } from "@/components/ui/Calendar/Calendar";
 import { cn } from "@/lib/cn";
-import { warnDeprecated } from "@/lib/deprecate";
 import { Calendar } from "@/components/ui/Calendar/Calendar";
 import { useYugenLocale, useYugenMessages, useComponentDefaults, COMPACT_SIZE } from "../YugenProvider/context";
 import { PickerShell, boundsOf, numericDateFormat, type PickerBaseProps } from "./pickerShell";
 import { datePickerMessagesEn, dateRangePickerMessagesEn, type DateRangePickerMessages } from "./messages";
 
 export {
-  datePickerMessages, datePickerMessagesVi,
+  datePickerMessagesVi,
   datePickerMessagesEn,
-  dateRangePickerMessages, dateRangePickerMessagesVi,
+  dateRangePickerMessagesVi,
   dateRangePickerMessagesEn,
   type DatePickerMessages,
   type DateRangePickerMessages,
@@ -24,18 +23,6 @@ export * from "./DateTimePicker";
 /** Fluent 2 DatePicker — https://fluent2.microsoft.design/components/web/react/core/datepicker/usage */
 export type { DateRange };
 
-/**
- * Định dạng dd/MM/yyyy (như vi-VN).
- * @deprecated DatePicker formats dates by `locale`; use `new Intl.DateTimeFormat("vi-VN").format(date)` or the
- * `formatDate` prop. Will be removed from the package exports in v1.0.0.
- */
-export function formatDateVi(date: Date) {
-  warnDeprecated("formatDateVi", 'use new Intl.DateTimeFormat("vi-VN").format(date) or the formatDate prop', "1.0.0");
-  const dd = String(date.getDate()).padStart(2, "0");
-  const mm = String(date.getMonth() + 1).padStart(2, "0");
-  return `${dd}/${mm}/${date.getFullYear()}`;
-}
-
 /* ------------------------------------------------------------------ DatePicker */
 
 export interface DatePickerProps extends PickerBaseProps {
@@ -44,8 +31,6 @@ export interface DatePickerProps extends PickerBaseProps {
   defaultValue?: Date | null;
   /** Gọi khi chọn hoặc xoá ngày; `null` khi xoá (cùng kiểu với `value`). */
   onValueChange?: (date: Date | null) => void;
-  /** @deprecated Use `onValueChange` (receives `null` instead of `undefined` when cleared). Will be removed in v1.0.0. */
-  onSelectDate?: (date: Date | undefined) => void;
 }
 
 export function DatePicker(inProps: DatePickerProps) {
@@ -53,7 +38,6 @@ export function DatePicker(inProps: DatePickerProps) {
     value,
     defaultValue = null,
     onValueChange,
-    onSelectDate,
     placeholder,
     clearable = false,
     formatDate,
@@ -65,15 +49,13 @@ export function DatePicker(inProps: DatePickerProps) {
   const locale = useYugenLocale();
   const format = formatDate ?? numericDateFormat(locale);
   const [open, setOpen] = React.useState(false);
-  if (onSelectDate !== undefined) warnDeprecated("DatePicker.onSelectDate", "use onValueChange", "1.0.0");
-  // Callback gọi riêng, không qua hook: chọn lại đúng ngày đang chọn vẫn báo (như trước), và onSelectDate cũ nhận undefined.
+  // Callback gọi riêng, không qua hook: chọn lại đúng ngày đang chọn vẫn báo (như trước).
   const [selected, setSelected] = useControllableState<Date | null>({ value, defaultValue });
   const current = selected ?? undefined;
 
   const commit = (date: Date | undefined) => {
     setSelected(date ?? null);
-    if (onValueChange) onValueChange(date ?? null);
-    else onSelectDate?.(date);
+    onValueChange?.(date ?? null);
   };
 
   return (
@@ -200,8 +182,6 @@ export interface DateRangePickerProps extends PickerBaseProps {
   defaultValue?: DateRange | null;
   /** Gọi khi chọn hoặc xoá khoảng ngày; `null` khi xoá (cùng kiểu với `value`). */
   onValueChange?: (range: DateRange | null) => void;
-  /** @deprecated Use `onValueChange` (receives `null` instead of `undefined` when cleared). Will be removed in v1.0.0. */
-  onSelectRange?: (range: DateRange | undefined) => void;
   /** Số tháng hiển thị trong popover. */
   numberOfMonths?: number;
   /** Lựa chọn nhanh hiển thị cạnh lịch (xếp trên lịch ở màn hẹp), vd. `DEFAULT_RANGE_PRESETS`. */
@@ -215,7 +195,6 @@ export function DateRangePicker(inProps: DateRangePickerProps) {
     value,
     defaultValue = null,
     onValueChange,
-    onSelectRange,
     placeholder,
     clearable = false,
     formatDate,
@@ -230,14 +209,12 @@ export function DateRangePicker(inProps: DateRangePickerProps) {
   const locale = useYugenLocale();
   const format = formatDate ?? numericDateFormat(locale);
   const [open, setOpen] = React.useState(false);
-  if (onSelectRange !== undefined) warnDeprecated("DateRangePicker.onSelectRange", "use onValueChange", "1.0.0");
   const [selected, setSelected] = useControllableState<DateRange | null>({ value, defaultValue });
   const current = selected ?? undefined;
 
   const commit = (range: DateRange | undefined) => {
     setSelected(range ?? null);
-    if (onValueChange) onValueChange(range ?? null);
-    else onSelectRange?.(range);
+    onValueChange?.(range ?? null);
   };
 
   const display = current?.from ? `${format(current.from)} – ${current.to ? format(current.to) : "…"}` : "";

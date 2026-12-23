@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ErrorBoundary, PageProgress, PageProgressFallback, YugenProvider } from "@/components/ui";
 import { useAppearance, type Appearance } from "@/hooks/useAppearance";
 import { docsPath, hrefOf, localePathOf, navigate, parseLocation, useDocsLocation } from "@/docs/router";
@@ -287,12 +287,30 @@ export default function App({ path }: { path?: string }) {
   );
 }
 
+const LazyToaster = lazy(() => import("@/components/ui/Toast/Toast").then((m) => ({ default: m.Toaster })));
+const subscribeNothing = () => () => {};
+
+/**
+ * Toaster mặc định của docs (toast() ở block, trang khái niệm), nạp riêng sau lần render đầu trên client: không kéo
+ * @radix-ui/react-toast vào chunk đầu, prerender không có nó. toast() gọi trước đó vẫn hiện khi nó mount.
+ */
+function DocsToaster() {
+  const client = useSyncExternalStore(subscribeNothing, () => true, () => false);
+  if (!client) return null;
+  return (
+    <Suspense fallback={null}>
+      <LazyToaster position="bottom-end" />
+    </Suspense>
+  );
+}
+
 /** YugenProvider gốc của docs, nằm trong LocaleProvider: demo ở trang /en/ có chuỗi có sẵn và định dạng Intl tiếng Anh. */
 function DocsProvider({ children, ...appearance }: Pick<Appearance, "theme" | "brand" | "dir"> & { children: ReactNode }) {
   const { ui, locale } = useLocale();
   return (
-    <YugenProvider applyToDocument withToaster {...appearance} messages={ui} locale={locale === "en" ? "en-US" : "vi-VN"}>
+    <YugenProvider applyToDocument {...appearance} messages={ui} locale={locale === "en" ? "en-US" : "vi-VN"}>
       {children}
+      <DocsToaster />
     </YugenProvider>
   );
 }

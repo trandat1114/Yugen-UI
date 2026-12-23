@@ -13,6 +13,3 @@ declare module "../YugenProvider/context" {
 export const spinnerMessagesVi: SpinnerMessages = { label: "Đang tải" };
 
 export const spinnerMessagesEn: SpinnerMessages = { label: "Loading" };
-
-/** @deprecated Use `spinnerMessagesVi` (Vietnamese) or `spinnerMessagesEn`. Will be removed in v1.0.0. */
-export const spinnerMessages = spinnerMessagesVi;

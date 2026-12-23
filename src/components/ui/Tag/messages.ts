@@ -21,6 +21,3 @@ export const tagMessagesEn: TagMessages = {
   dismiss: "Remove",
   dismissNamed: (name) => `Remove ${name}`,
 };
-
-/** @deprecated Use `tagMessagesVi` (Vietnamese) or `tagMessagesEn`. Will be removed in v1.0.0. */
-export const tagMessages = tagMessagesVi;

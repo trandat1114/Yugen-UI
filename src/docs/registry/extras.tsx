@@ -1825,7 +1825,7 @@ function SwatchPickerDemo() {
       { name: "TeachingPopoverHeader.icon / dismissible", type: "ReactNode / boolean", defaultValue: "bóng đèn / true", description: "Icon trước tiêu đề; nút đóng." },
       { name: "TeachingPopoverBody.media", type: "ReactNode", description: "Ảnh minh hoạ phía trên." },
       { name: "TeachingPopoverFooter.primary / secondary", type: "ReactNode", description: "Nhãn hai nút; nút phụ đóng popover." },
-      { name: "TeachingPopoverFooter.closeOnPrimary / orientation", type: `boolean / "horizontal" | "vertical"`, description: "Đóng khi bấm nút chính; hướng xếp nút. Tên cũ layout đã lỗi thời (bỏ ở 1.0)." },
+      { name: "TeachingPopoverFooter.closeOnPrimary / orientation", type: `boolean / "horizontal" | "vertical"`, description: "Đóng khi bấm nút chính; hướng xếp nút." },
       { name: "TeachingPopoverCarousel.step / defaultStep / onStepChange", type: "number", description: "Bước hiện tại (bắt đầu từ 0)." },
       { name: "TeachingPopoverCarousel.onFinish / *Label", type: "() => void / string", description: "Bấm Hoàn tất; đổi nhãn Tiếp / Quay lại / Hoàn tất / Để sau." },
     ],

@@ -23,6 +23,3 @@ export const descriptionListMessagesEn: DescriptionListMessages = {
   copy: "Copy",
   copied: "Copied to clipboard",
 };
-
-/** @deprecated Use `descriptionListMessagesVi` (Vietnamese) or `descriptionListMessagesEn`. Will be removed in v1.0.0. */
-export const descriptionListMessages = descriptionListMessagesVi;
