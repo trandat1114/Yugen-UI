@@ -7,12 +7,12 @@ Design notes for the seasonal theme packs on the docs home page: [#517](https://
 [#519](https://github.com/trandat1114/Yugen-UI/issues/519) (manifest and fallback) and
 [#520](https://github.com/trandat1114/Yugen-UI/issues/520) (Halloween and Mid-Autumn packs).
 
-| Pack | Hero effect | Hero scene | Object pictures | Community banner | Support picture |
-| --- | --- | --- | --- | --- | --- |
-| `winter` | snow | `winter-christmas` | `winter-christmas-tree`, `winter-christmas-gifts` | `winter-christmas-community` | `winter-christmas-support` |
-| `tet` | mai blossoms | `tet-nam-bo` | `tet-lucky-envelopes`, `tet-mai-sprig` | `tet-nam-bo-community` | `tet-nam-bo-support` |
-| `halloween` | slow fog | `halloween` | `halloween-pumpkins`, `halloween-moon-bats` | `halloween-community` | `halloween-support` |
-| `mid-autumn` | star lanterns | `mid-autumn` | `mid-autumn-lanterns`, `mid-autumn-moon-cloud` | `mid-autumn-community` | `mid-autumn-support` |
+| Pack | Hero effect | Hero scene | Object pictures | Community banner | Support picture | 404 picture |
+| --- | --- | --- | --- | --- | --- | --- |
+| `winter` | snow | `winter-christmas` | `winter-christmas-tree`, `winter-christmas-gifts` | `winter-christmas-community` | `winter-christmas-support` | `winter-christmas-notfound` |
+| `tet` | mai blossoms | `tet-nam-bo` | `tet-lucky-envelopes`, `tet-mai-sprig` | `tet-nam-bo-community` | `tet-nam-bo-support` | `tet-nam-bo-notfound` |
+| `halloween` | slow fog | `halloween` | `halloween-pumpkins`, `halloween-moon-bats` | `halloween-community` | `halloween-support` | `halloween-notfound` |
+| `mid-autumn` | star lanterns | `mid-autumn` | `mid-autumn-lanterns`, `mid-autumn-moon-cloud` | `mid-autumn-community` | `mid-autumn-support` | `mid-autumn-notfound` |
 
 Every pack can also run with no effect.
 
@@ -43,7 +43,7 @@ Every pack can also run with no effect.
    - Click effect (`burst.ts`): six of the pack's marks spring out where the primary button goes down and fade in about
      600 ms. Off with reduced motion, in high contrast and forced colors, and on fields that take input.
    - Favicon (`favicon.ts`): the site icon with the pack's mark on a badge; the original returns when the theme ends.
-   - 404 page: the pack's crest, faint, behind the 404 code. Scrollbar: the theme's brand color (Sakura brand only).
+   - 404 page: the pack's lost-path picture above the 404 code (`notFoundArtAsset`). Scrollbar: the theme's brand color (Sakura brand only).
    - The dashboard can turn the cursors and the click effect off per theme: `decor: { cursor, clickBurst }` in the
      manifest, both on when missing (#537).
    - Readers can turn all of it off in the appearance menu ("Seasonal decorations", #533). The choice is kept in
@@ -76,8 +76,8 @@ Sakura and makes no request. `VITE_SEASONAL_PREVIEW_ORIGINS` lists the dashboard
 
 Two kinds of artwork, each with its own job:
 
-- **Raster scenes** (`public/seasonal/*.webp`): one hero scene, two object pictures, one community banner and one
-  support picture per pack.
+- **Raster scenes** (`public/seasonal/*.webp`): one hero scene, two object pictures, one community banner, one
+  support picture and one 404 picture per pack.
   The manifest picks which ones the home section shows (`PACK_ALLOWLIST` in `manifest.ts`, `SEASONAL_ASSETS` in
   `packs.ts`). Page headers show the pack's other object picture (`pageArtAsset` in `packs.ts`), so the two never
   repeat. The support page shows the pack's sharing picture (`supportArtAsset`), the community page its banner
@@ -168,8 +168,8 @@ schema. The bootstrap in `index.html` lists the pack names too.
 - The raster scenes in `public/seasonal/` were made by the maintainer for #517 and #520 and are covered by the same
   license. The community banners (#538) are full-bleed 3:1 paintings the maintainer generated with ChatGPT in the same
   paper-cut style; the band shows them with `object-fit: cover`, so the top and bottom edges of each painting are
-  plain sky and ground. The support pictures (#543) were made the same way, on a transparent background. The files
-  here are WebP exports (720 and 1280 px for scenes, 800 and 1600 px for banners, 320 and 640 px for support pictures,
+  plain sky and ground. The support (#543) and 404 (#546) pictures were made the same way, on a transparent background. The files
+  here are WebP exports (720 and 1280 px for scenes, 800 and 1600 px for banners, 320 and 640 px for support and 404 pictures,
   640 px for objects); the source PNGs are not kept in the repository.
 
 ---
@@ -211,7 +211,7 @@ xem bảng ở phần tiếng Anh. Pack nào cũng chạy được khi tắt hi�
    - Hiệu ứng khi bấm (`burst.ts`): sáu dấu của pack bung ra tại chỗ bấm chuột chính rồi mờ dần trong khoảng 600 ms.
      Tắt khi giảm chuyển động, ở high contrast và forced colors, và khi bấm vào ô nhập liệu.
    - Favicon (`favicon.ts`): icon của site kèm dấu của pack trên một huy hiệu nhỏ; hết theme thì trả icon gốc.
-   - Trang 404: hình chính của pack mờ phía sau số 404. Thanh cuộn: màu brand của theme (chỉ với brand Sakura).
+   - Trang 404: hình "lạc đường" của pack phía trên số 404 (`notFoundArtAsset`). Thanh cuộn: màu brand của theme (chỉ với brand Sakura).
    - Dashboard tắt được con trỏ và hiệu ứng khi bấm cho từng theme: `decor: { cursor, clickBurst }` trong manifest,
      thiếu thì cả hai đều bật (#537).
    - Người đọc tắt được tất cả trong menu Giao diện ("Trang trí theo mùa", #533). Lựa chọn lưu trong localStorage
@@ -243,8 +243,8 @@ không gửi request nào. `VITE_SEASONAL_PREVIEW_ORIGINS` liệt kê origin c�
 
 Hai loại hình, mỗi loại một việc:
 
-- **Tranh raster** (`public/seasonal/*.webp`): mỗi pack một cảnh hero, hai hình vật thể, một banner cộng đồng và
-  một hình trang ủng hộ.
+- **Tranh raster** (`public/seasonal/*.webp`): mỗi pack một cảnh hero, hai hình vật thể, một banner cộng đồng, một
+  hình trang ủng hộ và một hình trang 404.
   Manifest chọn theme hiện hình nào ở section trang chủ (`PACK_ALLOWLIST` trong `manifest.ts`, `SEASONAL_ASSETS` trong
   `packs.ts`). Đầu các trang khác dùng hình vật thể còn lại của pack (`pageArtAsset` trong `packs.ts`) để hai chỗ không
   lặp nhau. Trang ủng hộ dùng hình "sẻ chia" riêng (`supportArtAsset`), trang cộng đồng dùng banner riêng
@@ -294,6 +294,6 @@ bootstrap trong `index.html` cũng liệt kê tên pack.
 
 - Các hình SVG được vẽ tay cho repo này và theo license của repo (MIT).
 - Tranh raster trong `public/seasonal/` do maintainer tự làm cho #517 và #520, theo cùng license. File trong repo là bản
-  xuất WebP (cảnh 720 và 1280 px, banner 800 và 1600 px, hình trang ủng hộ 320 và 640 px, vật thể 640 px); ảnh PNG gốc không giữ trong repo. Banner cộng
+  xuất WebP (cảnh 720 và 1280 px, banner 800 và 1600 px, hình trang ủng hộ và trang 404 cùng 320 và 640 px, vật thể 640 px); ảnh PNG gốc không giữ trong repo. Banner cộng
   đồng (#538) là tranh 3:1 tràn nền, maintainer tạo bằng ChatGPT theo cùng phong cách giấy cắt; dải hiển thị bằng
-  `object-fit: cover` nên mép trên và dưới của tranh chỉ là trời và đất. Hình trang ủng hộ (#543) làm cùng cách, nền trong suốt.
+  `object-fit: cover` nên mép trên và dưới của tranh chỉ là trời và đất. Hình trang ủng hộ (#543) và trang 404 (#546) làm cùng cách, nền trong suốt.

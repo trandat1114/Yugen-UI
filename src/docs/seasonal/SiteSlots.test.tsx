@@ -89,13 +89,13 @@ describe("seasonal art on every page (#518)", () => {
     expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("sets the pack's crest behind the 404 code (#536)", async () => {
+  it("puts the pack's lost-path picture above the 404 code (#546)", async () => {
     setSeasonal({ entry: entryOf({ pack: "tet", heroAsset: "tet-nam-bo", supportingAsset: null, effect: { kind: "none", intensity: "low" } }), source: "live" });
     const { container } = render(<SeasonalNotFoundArtSlot />);
-    await vi.waitFor(() => expect(container.querySelector(".yg-notfound-art svg")).not.toBeNull());
-    const art = container.querySelector<HTMLElement>(".yg-notfound-art")!;
-    expect(art).toHaveAttribute("aria-hidden");
-    expect(art.style.getPropertyValue("--palette-accent")).toBe("#1d514a");
+    await vi.waitFor(() => expect(container.querySelector(".yg-notfound-art img")).not.toBeNull());
+    expect(container.querySelector(".yg-notfound-art")).toHaveAttribute("aria-hidden");
+    expect(container.querySelector("img")).toHaveAttribute("src", "/seasonal/tet-nam-bo-notfound-640.webp");
+    expect(container.querySelector("img")).toHaveAttribute("alt", "");
   });
 
   it("puts the pack's banner as a band in the community header", async () => {
