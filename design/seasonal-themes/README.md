@@ -7,12 +7,12 @@ Design notes for the seasonal theme packs on the docs home page: [#517](https://
 [#519](https://github.com/trandat1114/Yugen-UI/issues/519) (manifest and fallback) and
 [#520](https://github.com/trandat1114/Yugen-UI/issues/520) (Halloween and Mid-Autumn packs).
 
-| Pack | Hero effect | Hero scene | Object pictures | Community banner |
-| --- | --- | --- | --- | --- |
-| `winter` | snow | `winter-christmas` | `winter-christmas-tree`, `winter-christmas-gifts` | `winter-christmas-community` |
-| `tet` | mai blossoms | `tet-nam-bo` | `tet-lucky-envelopes`, `tet-mai-sprig` | `tet-nam-bo-community` |
-| `halloween` | slow fog | `halloween` | `halloween-pumpkins`, `halloween-moon-bats` | `halloween-community` |
-| `mid-autumn` | star lanterns | `mid-autumn` | `mid-autumn-lanterns`, `mid-autumn-moon-cloud` | `mid-autumn-community` |
+| Pack | Hero effect | Hero scene | Object pictures | Community banner | Support picture |
+| --- | --- | --- | --- | --- | --- |
+| `winter` | snow | `winter-christmas` | `winter-christmas-tree`, `winter-christmas-gifts` | `winter-christmas-community` | `winter-christmas-support` |
+| `tet` | mai blossoms | `tet-nam-bo` | `tet-lucky-envelopes`, `tet-mai-sprig` | `tet-nam-bo-community` | `tet-nam-bo-support` |
+| `halloween` | slow fog | `halloween` | `halloween-pumpkins`, `halloween-moon-bats` | `halloween-community` | `halloween-support` |
+| `mid-autumn` | star lanterns | `mid-autumn` | `mid-autumn-lanterns`, `mid-autumn-moon-cloud` | `mid-autumn-community` | `mid-autumn-support` |
 
 Every pack can also run with no effect.
 
@@ -34,7 +34,7 @@ Every pack can also run with no effect.
    - Page headers: the pack's object picture (screens 1280 px and wider, in the header's own padding so it never covers
      text). The community page shows the pack's banner as a band above its title instead (`communityArtAsset`, a 3:1
      painting cut to a 4:1 band); `PageHeader` keeps the room for it before the first paint.
-   - Support page: the pack's giving picture in place of the coffee cup (`supportArtAsset` in `packs.ts`) and the
+   - Support page: the pack's sharing picture in place of the coffee cup (`supportArtAsset` in `packs.ts`) and the
      pack's marks on the GitHub Sponsors panel in place of the sakura blossoms.
    - Footer: the pack's divider on the footer rule.
    - Mouse cursors (`cursor.ts`): the arrow and the hand in the theme's colors with the pack's mark. The page still
@@ -76,10 +76,11 @@ Sakura and makes no request. `VITE_SEASONAL_PREVIEW_ORIGINS` lists the dashboard
 
 Two kinds of artwork, each with its own job:
 
-- **Raster scenes** (`public/seasonal/*.webp`): one hero scene, two object pictures and one community banner per pack.
+- **Raster scenes** (`public/seasonal/*.webp`): one hero scene, two object pictures, one community banner and one
+  support picture per pack.
   The manifest picks which ones the home section shows (`PACK_ALLOWLIST` in `manifest.ts`, `SEASONAL_ASSETS` in
   `packs.ts`). Page headers show the pack's other object picture (`pageArtAsset` in `packs.ts`), so the two never
-  repeat. The support page shows the pack's giving picture (`supportArtAsset`), the community page its banner
+  repeat. The support page shows the pack's sharing picture (`supportArtAsset`), the community page its banner
   (`communityArtAsset`). The hero scenes are corner frames on white, so a band cropped from them loses its subject.
 - **SVG art** (`src/docs/seasonal/art/`): flat pieces for details: the crest and seal on the home hero, the divider above
   the greeting and on the footer rule, the blossoms and lanterns in the hero effect, the marks on the support panel, and
@@ -167,8 +168,9 @@ schema. The bootstrap in `index.html` lists the pack names too.
 - The raster scenes in `public/seasonal/` were made by the maintainer for #517 and #520 and are covered by the same
   license. The community banners (#538) are full-bleed 3:1 paintings the maintainer generated with ChatGPT in the same
   paper-cut style; the band shows them with `object-fit: cover`, so the top and bottom edges of each painting are
-  plain sky and ground. The files here are WebP exports (720 and 1280 px for scenes, 800
-  and 1600 px for banners, 640 px for objects); the source PNGs are not kept in the repository.
+  plain sky and ground. The support pictures (#543) were made the same way, on a transparent background. The files
+  here are WebP exports (720 and 1280 px for scenes, 800 and 1600 px for banners, 320 and 640 px for support pictures,
+  640 px for objects); the source PNGs are not kept in the repository.
 
 ---
 
@@ -200,7 +202,7 @@ xem bảng ở phần tiếng Anh. Pack nào cũng chạy được khi tắt hi�
    - Đầu trang: hình vật thể của pack (màn hình từ 1280 px, nằm trong phần đệm của header nên không đè chữ). Trang cộng
      đồng thay bằng banner của pack thành một dải phía trên tiêu đề (`communityArtAsset`, tranh 3:1 cắt thành dải
      4:1); `PageHeader` giữ sẵn chỗ từ lần vẽ đầu.
-   - Trang ủng hộ: hình về quà tặng của pack thay tách cà phê (`supportArtAsset` trong `packs.ts`), các dấu của pack thay
+   - Trang ủng hộ: hình "sẻ chia" của pack thay tách cà phê (`supportArtAsset` trong `packs.ts`), các dấu của pack thay
      hoa anh đào trên khung GitHub Sponsors.
    - Footer: divider của pack trên đường kẻ footer.
    - Con trỏ chuột (`cursor.ts`): mũi tên và bàn tay theo màu theme, kèm dấu của pack. Trang vẫn quyết định hiện loại
@@ -241,10 +243,11 @@ không gửi request nào. `VITE_SEASONAL_PREVIEW_ORIGINS` liệt kê origin c�
 
 Hai loại hình, mỗi loại một việc:
 
-- **Tranh raster** (`public/seasonal/*.webp`): mỗi pack một cảnh hero, hai hình vật thể và một banner cộng đồng.
+- **Tranh raster** (`public/seasonal/*.webp`): mỗi pack một cảnh hero, hai hình vật thể, một banner cộng đồng và
+  một hình trang ủng hộ.
   Manifest chọn theme hiện hình nào ở section trang chủ (`PACK_ALLOWLIST` trong `manifest.ts`, `SEASONAL_ASSETS` trong
   `packs.ts`). Đầu các trang khác dùng hình vật thể còn lại của pack (`pageArtAsset` trong `packs.ts`) để hai chỗ không
-  lặp nhau. Trang ủng hộ dùng hình về quà tặng (`supportArtAsset`), trang cộng đồng dùng banner riêng
+  lặp nhau. Trang ủng hộ dùng hình "sẻ chia" riêng (`supportArtAsset`), trang cộng đồng dùng banner riêng
   (`communityArtAsset`). Cảnh hero là khung góc trên nền trắng, cắt thành dải sẽ mất chủ thể.
 - **SVG** (`src/docs/seasonal/art/`): chi tiết phẳng: hình chính và ô ấn ở hero trang chủ, divider phía trên lời chúc và
   trên đường kẻ footer, hoa mai và đèn ông sao trong hiệu ứng hero, các dấu trên khung ủng hộ, pattern dạng tile. Đây là
@@ -291,6 +294,6 @@ bootstrap trong `index.html` cũng liệt kê tên pack.
 
 - Các hình SVG được vẽ tay cho repo này và theo license của repo (MIT).
 - Tranh raster trong `public/seasonal/` do maintainer tự làm cho #517 và #520, theo cùng license. File trong repo là bản
-  xuất WebP (cảnh 720 và 1280 px, banner 800 và 1600 px, vật thể 640 px); ảnh PNG gốc không giữ trong repo. Banner cộng
+  xuất WebP (cảnh 720 và 1280 px, banner 800 và 1600 px, hình trang ủng hộ 320 và 640 px, vật thể 640 px); ảnh PNG gốc không giữ trong repo. Banner cộng
   đồng (#538) là tranh 3:1 tràn nền, maintainer tạo bằng ChatGPT theo cùng phong cách giấy cắt; dải hiển thị bằng
-  `object-fit: cover` nên mép trên và dưới của tranh chỉ là trời và đất.
+  `object-fit: cover` nên mép trên và dưới của tranh chỉ là trời và đất. Hình trang ủng hộ (#543) làm cùng cách, nền trong suốt.
