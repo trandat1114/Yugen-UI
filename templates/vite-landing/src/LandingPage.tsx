@@ -22,6 +22,7 @@ export interface LandingPageProps {
 }
 
 const NAV: SectionId[] = ["features", "pricing", "faq"];
+const SECTIONS: readonly string[] = ["top", "features", "pricing", "faq", "signup"] satisfies SectionId[];
 
 /**
  * The whole page: sticky header, hero, logo row, features, pricing, testimonials, FAQ, sign-up and footer. Layout uses
@@ -85,6 +86,14 @@ export function LandingPage({ t, theme, onThemeChange, embedded }: LandingPagePr
         // Embedded: scrolls inside the preview, no skip link.
         className={cn("bg-background-1", embedded && "h-full min-h-0 overflow-y-auto")}
         skipLink={!embedded}
+        // Blocks link to sections with plain anchors (href="#signup"): in the preview they scroll its frame instead.
+        onClickCapture={(e) => {
+          if (!embedded || e.defaultPrevented) return;
+          const section = (e.target as Element).closest?.("a[href^='#']")?.getAttribute("href")?.slice(1);
+          if (!section || !SECTIONS.includes(section)) return;
+          e.preventDefault();
+          context.scrollTo(section as SectionId);
+        }}
       >
         <AppShellHeader asChild className="px-0 @lg/app-shell:px-0">
           <Header>

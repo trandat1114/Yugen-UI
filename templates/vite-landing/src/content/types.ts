@@ -1,18 +1,8 @@
 import type { YugenMessagesInput, YugenTheme } from "yugen-ui";
-
-export type FeatureIcon = "search" | "spaces" | "comments" | "templates" | "offline" | "history";
-
-export interface Plan {
-  id: string;
-  name: string;
-  description: string;
-  /** Price per person per month in `currency`: billed monthly, and billed yearly. 0 = free. */
-  price: { monthly: number; yearly: number };
-  features: string[];
-  cta: string;
-  /** The plan most teams pick: highlighted, with a badge. */
-  featured?: boolean;
-}
+import type { FaqContent } from "../components/blocks/faq";
+import type { FeaturesGridContent } from "../components/blocks/features-grid";
+import type { PricingTiersContent } from "../components/blocks/pricing-tiers";
+import type { TestimonialsContent } from "../components/blocks/testimonials";
 
 /**
  * Every string on the page, and what the SEO plugin in vite.config.ts writes into <head> (title, description, the plans
@@ -56,21 +46,12 @@ export interface Content {
     };
   };
   logos: { title: string };
-  features: { title: string; lead: string; items: { icon: FeatureIcon; title: string; body: string }[] };
-  pricing: {
-    title: string;
-    lead: string;
-    period: { label: string; monthly: string; yearly: string; save: string };
-    perPerson: string;
-    billedMonthly: string;
-    /** "$76.80 per person, billed yearly". */
-    billedYearly: (total: string) => string;
-    freeForever: string;
-    featured: string;
-    plans: Plan[];
-  };
-  testimonials: { title: string; items: { quote: string; name: string; role: string }[] };
-  faq: { title: string; lead: string; contact: string; email: string; items: { question: string; answer: string }[] };
+  /** The sections below the hero are blocks (src/components/blocks/); each takes its text in this shape. */
+  features: FeaturesGridContent;
+  /** Prices per person per month in `currency` (0 = free); the block takes `locale` and `currency` from above. */
+  pricing: Omit<PricingTiersContent, "locale" | "currency">;
+  testimonials: TestimonialsContent;
+  faq: FaqContent;
   signUp: {
     title: string;
     lead: string;

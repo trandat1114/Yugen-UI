@@ -6,6 +6,7 @@ import {
   DocumentCopy24Regular,
   History24Regular,
   LockClosed24Regular,
+  PeopleTeam24Regular,
   Search24Regular,
 } from "@fluentui/react-icons";
 
@@ -16,6 +17,7 @@ const ICONS = {
   sync: <ArrowSync24Regular />,
   history: <History24Regular />,
   security: <LockClosed24Regular />,
+  spaces: <PeopleTeam24Regular />,
 };
 
 const CONTENT = {

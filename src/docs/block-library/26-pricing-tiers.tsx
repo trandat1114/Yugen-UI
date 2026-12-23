@@ -18,7 +18,9 @@ const CONTENT = {
   currency: "USD",
   period: { label: "Billing period", monthly: "Monthly", yearly: "Yearly", save: "Save 20%" },
   perPerson: "per person / month",
-  billedYearly: "billed yearly",
+  billedMonthly: "billed monthly",
+  /** `{total}`: the price of a year. */
+  billedYearly: "{total} per person, billed yearly",
   free: "Free forever",
   popular: "Most popular",
   plans: [
@@ -28,6 +30,7 @@ const CONTENT = {
       price: { monthly: 0, yearly: 0 },
       features: ["Up to 5 people", "Unlimited pages", "7 days of history"],
       cta: "Start for free",
+      href: "#sign-up",
     },
     {
       name: "Team",
@@ -35,6 +38,7 @@ const CONTENT = {
       price: { monthly: 10, yearly: 8 },
       features: ["Unlimited people", "Guests and shared spaces", "1 year of history", "Priority support"],
       cta: "Start a free trial",
+      href: "#sign-up",
       featured: true,
     },
     {
@@ -43,6 +47,7 @@ const CONTENT = {
       price: { monthly: 18, yearly: 15 },
       features: ["Everything in Team", "SSO and audit log", "Data residency", "A named contact"],
       cta: "Contact sales",
+      href: "#contact",
     },
   ],
 };
@@ -53,7 +58,14 @@ export default function PricingTiers({ content = CONTENT, id, level = 2 }: { con
   const Heading = level === 2 ? "h2" : "h3";
   const Plan = level === 2 ? "h3" : "h4";
   const [period, setPeriod] = useState<"monthly" | "yearly">("yearly");
-  const money = new Intl.NumberFormat(content.locale, { style: "currency", currency: content.currency, maximumFractionDigits: 0 });
+  // Whole prices without decimals ($8), others with two ($6.40).
+  const money = (amount: number) =>
+    new Intl.NumberFormat(content.locale, {
+      style: "currency",
+      currency: content.currency,
+      minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+      maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+    }).format(amount);
 
   return (
     <section id={id} className="@container px-4 py-16 @3xl:py-24">
@@ -98,14 +110,18 @@ export default function PricingTiers({ content = CONTENT, id, level = 2 }: { con
               </div>
               <p className="mt-1 text-body1 text-foreground-2">{plan.description}</p>
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2">
-                <span className="font-display text-title1 font-semibold text-foreground-1 tabular-nums">{money.format(price)}</span>
+                <span className="font-display text-title1 font-semibold text-foreground-1 tabular-nums">{money(price)}</span>
                 <span className="text-body1 text-foreground-3">{content.perPerson}</span>
               </p>
               <p className="mt-1 min-h-5 text-caption1 text-foreground-3">
-                {price === 0 ? content.free : period === "yearly" ? content.billedYearly : ""}
+                {price === 0
+                  ? content.free
+                  : period === "yearly"
+                    ? content.billedYearly.replace("{total}", money(Math.round(price * 1200) / 100))
+                    : content.billedMonthly}
               </p>
-              <Button appearance={plan.featured ? "primary" : "secondary"} size="large" className="mt-6 w-full">
-                {plan.cta}
+              <Button asChild appearance={plan.featured ? "primary" : "secondary"} size="large" className="mt-6 w-full">
+                <a href={plan.href}>{plan.cta}</a>
               </Button>
               <ul className="mt-6 flex flex-col gap-2.5 border-t border-stroke-2 pt-6">
                 {plan.features.map((feature) => (

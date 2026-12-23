@@ -32,7 +32,9 @@ rejects the name `yugen` as too similar to an existing package.
 npx @yugen-ui/cli@latest create my-app --template saas
 ```
 
-Templates ship inside the CLI, so this works offline apart from installing dependencies. Options: `-t, --template`,
+Templates ship inside the CLI, so this works offline apart from installing dependencies, and apart from the Glass
+template: its 38 photos (2 MB) are downloaded from the repository at the CLI's release tag and checked against their
+SHA-256. Options: `-t, --template`,
 `--lang <en|vi>` (language of the app's text, for templates that have both; English by default),
 `--pm <npm|pnpm|yarn|bun>`, `--no-install`, `--no-git`, `--force`, `-y`.
 
