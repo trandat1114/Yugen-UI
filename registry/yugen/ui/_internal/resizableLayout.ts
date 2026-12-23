@@ -24,7 +24,7 @@ const EPSILON = 0.001;
 
 export const near = (a: number, b: number) => Math.abs(a - b) < EPSILON;
 
-const SIZE = /^(-?\d*\.?\d+)\s*(%|px|rem|em|vh|vw)?$/;
+const SIZE = /^(-?(?:\d+(?:\.\d+)?|\.\d+)) *(%|px|rem|em|vh|vw)?$/;
 
 /**
  * Converts a size to a percentage of `available` pixels. Returns undefined while a pixel-based size cannot be
