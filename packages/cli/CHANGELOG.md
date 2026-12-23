@@ -8,7 +8,8 @@
 - `docs <component> [--json]`: the Markdown reference of a component from the docs site's `llms.txt` (#497).
 - `migrate [paths…] [--dry-run]`: rewrites app code that uses APIs 0.x deprecated and 1.0 removes (message exports,
   `dispatchToast`, the dates entry, renamed props and values, `withToaster`, `hideDismiss`, upper-case spacing classes)
-  and marks the rest with `// TODO(yugen 1.0)` comments (#164).
+  and marks the rest with `// TODO(yugen 1.0)` comments, such as a px `breakpoint` on Sheet or NotificationCenter, with
+  the nearest token (#164). Guide: docs › Upgrade from 0.x to 1.0.
 - `add block-<name>` writes a block of the docs Blocks page to `components/blocks/<name>.tsx`, in both modes: with
   imports from `yugen-ui` in package mode, and with the components it uses copied in source mode. `list --blocks` lists
   them. `diff` and `update` leave blocks alone (#163).

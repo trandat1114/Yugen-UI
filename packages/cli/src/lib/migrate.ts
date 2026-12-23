@@ -60,7 +60,7 @@ const PROP_RENAMES: Record<string, Record<string, string>> = {
   Carousel: { circular: "loop" },
   CarouselNavContainer: { autoplay: "showAutoplayToggle", prevLabel: "previousLabel" },
   List: { variant: "appearance" },
-  TeachingPopover: { layout: "orientation" },
+  TeachingPopoverFooter: { layout: "orientation" },
   Tree: { onSelectedChange: "onSelectionChange" },
   DatePicker: { onSelectDate: "onValueChange" },
   DateRangePicker: { onSelectRange: "onValueChange" },
@@ -101,6 +101,11 @@ const CALENDAR_REMOVED: Record<string, string> = {
   useAdditionalWeekYearTokens: "no replacement",
   useAdditionalDayOfYearTokens: "no replacement",
 };
+
+/** `breakpoint` tokens of Sheet and NotificationCenter, in rem; 1.0 drops the px numbers. */
+const BREAKPOINT_REM: Record<string, number> = { lg: 32, xl: 36, "2xl": 42, "3xl": 48, "4xl": 56, "5xl": 64 };
+const nearestBreakpoint = (px: number) =>
+  Object.keys(BREAKPOINT_REM).reduce((best, t) => (Math.abs(BREAKPOINT_REM[t] * 16 - px) < Math.abs(BREAKPOINT_REM[best] * 16 - px) ? t : best));
 
 /** Upper-case spacing aliases (#42) → Tailwind's numeric scale (4 px steps). */
 const SPACING: Record<string, string> = {
@@ -291,6 +296,15 @@ export function migrateSource(code: string, file: string, ctx: MigrateContext): 
       }
 
       if (name === "Calendar" && CALENDAR_REMOVED[attr.name]) todo(el.s, `Calendar: ${attr.name} is removed in 1.0; ${CALENDAR_REMOVED[attr.name]}.`);
+
+      // A px number is no longer accepted; the nearest token can move the breakpoint a little, so it is left to the reader.
+      if ((name === "Sheet" || name === "NotificationCenter") && attr.name === "breakpoint" && attr.value) {
+        const px = /^\{\s*(\d+)\s*\}$/.exec(code.slice(attr.value.s, attr.value.e))?.[1];
+        if (px) {
+          const token = nearestBreakpoint(Number(px));
+          todo(el.s, `${name}: breakpoint={${px}} (px) is removed; use a token such as breakpoint="${token}" (${BREAKPOINT_REM[token]}rem = ${BREAKPOINT_REM[token] * 16}px).`);
+        }
+      }
     }
 
     const flag = (prop: string, rewrite: (value: boolean | string) => string | null) => {
