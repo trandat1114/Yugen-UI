@@ -1,6 +1,6 @@
 import * as React from "react";
 import { ArrowDownload16Regular, Code16Regular, Eye16Regular } from "@fluentui/react-icons";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui";
+import { SearchBox, ToggleGroup, ToggleGroupItem } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { useIsomorphicLayoutEffect } from "@/components/ui/_internal/useIsomorphicLayoutEffect";
 import { PageHeader } from "../blocks";
@@ -17,6 +17,8 @@ export interface BlockMeta {
   category: BlockCategory;
   /** Block rộng (nhiều thẻ con): chiếm 2 cột khi lưới có từ 2 cột. */
   wide?: boolean;
+  /** Chiều cao tối thiểu của khung xem trước (CSS), cho menu thả xuống của block (site header) không bị thẻ cắt. */
+  minHeight?: string;
 }
 
 export const BLOCK_CATEGORIES = ["marketing", "app", "commerce"] as const;
@@ -43,6 +45,21 @@ export const META_VI: Record<string, Pick<BlockMeta, "title" | "description">> =
   "15-welcome-dialog": { title: "Hộp thoại chào mừng", description: "Dialog giữ focus bên trong, đóng bằng Esc và trả focus về nút mở" },
   "16-project-progress": { title: "Tiến độ dự án", description: "Slider điều khiển ProgressBar; màu success khi hoàn thành" },
   "17-online-team": { title: "Đang trực tuyến", description: "Persona có trạng thái hiện diện và AvatarGroup gọn khi đông người" },
+  "18-site-header": { title: "Header của site", description: "NavigationMenu có menu sản phẩm; Drawer khi header hẹp hơn 42rem" },
+  "19-hero-centered": { title: "Hero căn giữa", description: "Badge, tiêu đề, đoạn dẫn và hai nút kêu gọi trên nền gradient brand nhẹ" },
+  "20-hero-split": { title: "Hero chia đôi", description: "Tiêu đề và danh sách cạnh hình sản phẩm vẽ bằng Card; xếp chồng khi màn hình hẹp" },
+  "21-hero-sign-up": { title: "Hero kèm đăng ký", description: "Tiêu đề với Field email và nút trên một hàng, AvatarGroup làm bằng chứng xã hội" },
+  "22-logo-cloud": { title: "Dải logo", description: "Một hàng tên khách hàng tự xuống dòng; thay bằng file logo của bạn" },
+  "23-features-grid": { title: "Lưới tính năng", description: "Tiêu đề, đoạn dẫn và sáu tính năng có icon: một, hai hoặc ba cột theo bề ngang" },
+  "24-features-split": { title: "Tính năng chia đôi", description: "Ba tính năng dạng nút cạnh một hình đổi theo tính năng bạn chọn" },
+  "25-features-bento": { title: "Tính năng dạng bento", description: "BentoGrid gồm các ô tính năng nhiều cỡ, kèm Stat cho con số chính" },
+  "26-pricing-tiers": { title: "Bảng giá", description: "Ba gói với ToggleGroup tháng / năm, gói phổ biến được làm nổi bật" },
+  "27-pricing-compare": { title: "So sánh gói", description: "Table tính năng theo gói, có nhóm và caption; cuộn ngang trên màn hình nhỏ" },
+  "28-testimonials": { title: "Cảm nhận khách hàng", description: "Ba Quote kèm Avatar, tên và chức danh, trong thẻ xếp chồng khi màn hình hẹp" },
+  "29-faq": { title: "Câu hỏi thường gặp", description: "Câu hỏi trong Accordion, mở một câu mỗi lần, cạnh tiêu đề và link liên hệ" },
+  "30-cta-banner": { title: "Kêu gọi hành động", description: "Banner màu brand với tiêu đề và hai nút, nằm cạnh nhau khi đủ chỗ" },
+  "31-footer-columns": { title: "Footer nhiều cột", description: "Thương hiệu và khẩu hiệu, bốn cột link, hàng cuối có bản quyền và link pháp lý" },
+  "32-footer-simple": { title: "Footer gọn", description: "Một hàng gồm thương hiệu, vài link và bản quyền; xuống dòng khi màn hình hẹp" },
 };
 
 const fileOf = (path: string) => path.replace(/^.*\/(.+)\.tsx$/, "$1");
@@ -60,7 +77,8 @@ export const appSource = (source: string) =>
   source
     .replace(/^export const meta = \{[^\n]*\};[ \t]*\r?\n(?:\r?\n)*|^export const meta = \{\r?\n[\s\S]*?\r?\n\};[ \t]*\r?\n(?:\r?\n)*/m, "")
     .replace(/(["'])@\/components\/ui\/dates\1/g, '"yugen-ui/dates"')
-    .replace(/(["'])@\/components\/ui\1/g, '"yugen-ui"');
+    .replace(/(["'])@\/components\/ui\1/g, '"yugen-ui"')
+    .replace(/(["'])@\/lib\/cn\1/g, '"yugen-ui"');
 
 export type Block = { path: string; meta: BlockMeta; Component: React.ComponentType; source: string };
 
@@ -186,7 +204,7 @@ function BlockCard({ path, meta, Component, source, lang, hidden }: Block & { la
         </div>
       </header>
       {mode === "preview" ? (
-        <div lang={lang} className="flex justify-center bg-background-3 p-5">
+        <div lang={lang} className="flex justify-center bg-background-3 p-5" style={{ minHeight: meta.minHeight }}>
           <div className="w-full">
             <Component />
           </div>
@@ -237,6 +255,15 @@ export function BlocksPage() {
   const gridRef = React.useRef<HTMLDivElement>(null);
   useMasonry(gridRef);
   const [category, setCategory] = React.useState<"all" | BlockCategory>("all");
+  const [query, setQuery] = React.useState("");
+  const words = query.toLocaleLowerCase(locale).split(/\s+/).filter(Boolean);
+  const shown = (b: Block) => {
+    if (category !== "all" && b.meta.category !== category) return false;
+    const { title, description } = (!en && META_VI[fileOf(b.path)]) || b.meta;
+    const text = `${title} ${description} ${blockSlug(b.path)}`.toLocaleLowerCase(locale);
+    return words.every((w) => text.includes(w));
+  };
+  const count = blocks.filter(shown).length;
   return (
     <div className="pb-8">
       <PageHeader
@@ -260,28 +287,41 @@ export function BlocksPage() {
           </>
         )}
       </PageHeader>
-      <ToggleGroup
-        type="single"
-        value={category}
-        onValueChange={(v) => v && setCategory(v as typeof category)}
-        aria-label={en ? "Category" : "Nhóm"}
-        className="mb-5 flex-wrap"
-      >
-        <ToggleGroupItem value="all">
-          {en ? "All" : "Tất cả"} <span className="text-foreground-3">{blocks.length}</span>
-        </ToggleGroupItem>
-        {BLOCK_CATEGORIES.map((c) => (
-          <ToggleGroupItem key={c} value={c}>
-            {CATEGORY_LABEL[c][en ? "en" : "vi"]} <span className="text-foreground-3">{blocks.filter((b) => b.meta.category === c).length}</span>
+      <div className="mb-5 flex flex-wrap items-center gap-3">
+        <ToggleGroup
+          type="single"
+          value={category}
+          onValueChange={(v) => v && setCategory(v as typeof category)}
+          aria-label={en ? "Category" : "Nhóm"}
+          className="flex-wrap"
+        >
+          <ToggleGroupItem value="all">
+            {en ? "All" : "Tất cả"} <span className="text-foreground-3">{blocks.length}</span>
           </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
+          {BLOCK_CATEGORIES.map((c) => (
+            <ToggleGroupItem key={c} value={c}>
+              {CATEGORY_LABEL[c][en ? "en" : "vi"]}{" "}
+              <span className="text-foreground-3">{blocks.filter((b) => b.meta.category === c).length}</span>
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        <SearchBox
+          value={query}
+          onValueChange={setQuery}
+          aria-label={en ? "Search blocks" : "Tìm block"}
+          placeholder={en ? "Search blocks" : "Tìm block"}
+          className="w-full sm:w-64"
+        />
+        <p role="status" className="text-caption1 text-foreground-3">
+          {count === blocks.length ? "" : en ? `${count} of ${blocks.length} blocks` : `${count} / ${blocks.length} block`}
+        </p>
+      </div>
       <div
         ref={gridRef}
         className="grid grid-flow-row-dense gap-5 lg:grid-cols-2 2xl:grid-cols-3 data-masonry:auto-rows-1 data-masonry:gap-y-0"
       >
         {blocks.map((b) => (
-          <BlockCard key={b.path} {...b} lang={lang} hidden={category !== "all" && b.meta.category !== category} />
+          <BlockCard key={b.path} {...b} lang={lang} hidden={!shown(b)} />
         ))}
       </div>
     </div>
