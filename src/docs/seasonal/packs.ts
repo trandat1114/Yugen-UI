@@ -13,7 +13,8 @@ export interface SeasonalPackContent {
 }
 
 /**
- * Hero artwork comes in two widths, object artwork in one, the community banners (3:1 paintings, cut to a 4:1 band) in two.
+ * Hero artwork comes in two widths, object artwork in one, the community banners (3:1 paintings, cut to a 4:1 band) and
+ * the support pictures in two.
  * Sizes from public/seasonal/*.webp.
  */
 export const SEASONAL_ASSETS: Record<string, { widths: readonly number[]; ratio: number }> = {
@@ -33,6 +34,10 @@ export const SEASONAL_ASSETS: Record<string, { widths: readonly number[]; ratio:
   "tet-nam-bo-community": { widths: [800, 1600], ratio: 3 },
   "halloween-community": { widths: [800, 1600], ratio: 3 },
   "mid-autumn-community": { widths: [800, 1600], ratio: 3 },
+  "winter-christmas-support": { widths: [320, 640], ratio: 640 / 451 },
+  "tet-nam-bo-support": { widths: [320, 640], ratio: 640 / 654 },
+  "halloween-support": { widths: [320, 640], ratio: 640 / 578 },
+  "mid-autumn-support": { widths: [320, 640], ratio: 640 / 621 },
 };
 
 export function seasonalAssetSources(key: string) {
@@ -55,12 +60,12 @@ export function pageArtAsset(entry: Pick<SeasonalEntry, "pack" | "supportingAsse
   return objects.find((key) => key !== entry.supportingAsset) ?? objects[0] ?? null;
 }
 
-/** The support page's picture: the pack's object about giving (gifts, lucky envelopes) or its most festive one. */
+/** The support page's picture: a small sharing scene per pack, made for that spot (#543), on a transparent background. */
 const SUPPORT_ASSET: Record<SeasonalEntry["pack"], string> = {
-  winter: "winter-christmas-gifts",
-  tet: "tet-lucky-envelopes",
-  halloween: "halloween-pumpkins",
-  "mid-autumn": "mid-autumn-lanterns",
+  winter: "winter-christmas-support",
+  tet: "tet-nam-bo-support",
+  halloween: "halloween-support",
+  "mid-autumn": "mid-autumn-support",
 };
 
 export function supportArtAsset(entry: Pick<SeasonalEntry, "pack">) {
