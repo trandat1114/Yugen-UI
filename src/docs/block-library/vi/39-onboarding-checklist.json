@@ -1,0 +1,18 @@
+{
+  "Add a profile photo": "Thêm ảnh hồ sơ",
+  "Help your team recognise you.": "Giúp đồng đội nhận ra bạn.",
+  "Upload": "Tải lên",
+  "Invite your team": "Mời đồng đội",
+  "Projects work better with people in them.": "Dự án hiệu quả hơn khi có người cùng làm.",
+  "Invite": "Mời",
+  "Create a project": "Tạo dự án",
+  "Start empty or from a template.": "Bắt đầu từ trang trống hoặc từ một mẫu.",
+  "Create": "Tạo",
+  "Connect your calendar": "Kết nối lịch",
+  "See due dates next to your meetings.": "Xem hạn chót ngay cạnh các cuộc họp.",
+  "Connect": "Kết nối",
+  "Get started": "Bắt đầu",
+  "All done. Your workspace is ready.": "Xong hết rồi. Không gian làm việc đã sẵn sàng.",
+  "A few steps to set up your workspace.": "Vài bước để thiết lập không gian làm việc.",
+  "${done.length} of ${STEPS.length} steps": "${done.length}/${STEPS.length} bước"
+}
