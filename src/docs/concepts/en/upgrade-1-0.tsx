@@ -1,3 +1,4 @@
+// lint:classes ignore-file: this page shows the 0.x spacing classes that 1.0 removes.
 import type { ReactNode } from "react";
 import { MessageBar } from "@/components/ui";
 import { DocSection } from "../../blocks";
