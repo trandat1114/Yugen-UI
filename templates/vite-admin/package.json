@@ -13,11 +13,11 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.90.0",
-    "yugen-ui": "^0.17.6",
+    "yugen-ui": "^1.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@yugen-ui/cli": "^0.9.0",
+    "@yugen-ui/cli": "^1.0.0",
     "@tailwindcss/vite": "^4.0.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

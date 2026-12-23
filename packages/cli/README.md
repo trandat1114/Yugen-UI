@@ -1,3 +1,4 @@
+<!-- readme-reviewed: 1.0.0 -->
 # @yugen-ui/cli
 
 The command-line tool for [Yugen UI](https://trandat1114.github.io/Yugen-UI/): start an app from a template, set up
@@ -8,19 +9,19 @@ npx @yugen-ui/cli@latest <command>
 ```
 
 Installed (`npm i -D @yugen-ui/cli`), the command is `yugen`: `npx yugen add button`. The package is scoped because npm
-rejects the name `yugen` as too similar to an existing package.
+rejects the name `yugen` as too similar to an existing package. It needs Node.js 24 or later.
 
 | Command | What it does |
 |---|---|
 | `yugen create [dir]` | New app from a template (`starter`, `saas`, `blog`, `dashboard`, `ai-chat`, `glass`, `landing`, `admin`, `next-starter`, `docs`, `store`). Same as `npm create yugen-ui@latest`. |
 | `yugen init` | Set up an existing React project — npm package or source mode. Writes `yugen.json`. |
-| `yugen add <names…>` | Copy components (and everything they depend on) into your project, install their npm dependencies. |
+| `yugen add <names…>` | Copy components (and everything they depend on) into your project, install their npm dependencies. `block-<name>` adds a block of the docs Blocks page. |
 | `yugen diff [names…]` | Compare copied source with the registry (all installed components without names). |
 | `yugen update [names…]` | Apply the registry version: shows the diff, asks, then writes. `--dry-run` only shows it. |
 | `yugen remove <names…>` | Delete a component's files that nothing else in the project imports. |
 | `yugen css` | Write `yugen-ui.css`: only the CSS of the yugen-ui components your code imports (package mode); `--watch` keeps it current during dev. |
 | `yugen theme --brand <hex>` | Generate a brand ramp into `yugen-brand.css` next to your main CSS and import it. |
-| `yugen list [query]` | List the components in the registry; `✓` marks the ones you already have. |
+| `yugen list [query]` | List the components in the registry; `✓` marks the ones you already have. `--blocks` lists the blocks. |
 | `yugen doctor` | Check React, Tailwind CSS v4, the theme import, `yugen-ui.css`, the `yugen-ui` version and `YugenProvider`. |
 | `yugen migrate [paths…]` | Rewrite APIs deprecated in 0.x and removed in 1.0; `--dry-run` previews the diff. |
 | `yugen info [--json]` | Print the project mode, versions, CSS entry, provider and copied components. Read-only and offline. |
@@ -62,11 +63,15 @@ Options: `--mode <package|source>`, `--css <file>`, `--registry <url|dir>`, `--o
 npx @yugen-ui/cli add button dialog data-grid
 npx @yugen-ui/cli add --all
 npx @yugen-ui/cli add select --dry-run
+npx @yugen-ui/cli add block-pricing-tiers
 ```
 
 Names are matched loosely (`data-grid`, `DataGrid`). Files you have edited are left alone unless you pass
 `--overwrite`. In package mode `add` prints the import instead — the components are already in `yugen-ui` — and adds
 the component to `yugen-ui.css` when the app has one.
+
+Blocks (`block-<name>`, listed by `list --blocks`) are written to `components/blocks/<name>.tsx`. In package mode they
+import from `yugen-ui`; in source mode the components they use are copied too. `diff` and `update` leave blocks alone.
 
 ## css
 

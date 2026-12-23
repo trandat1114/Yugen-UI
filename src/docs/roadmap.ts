@@ -29,26 +29,21 @@ export interface RoadmapRelease {
   items: RoadmapItem[];
 }
 
-export const ROADMAP_UPDATED = "2026-12-08";
+export const ROADMAP_UPDATED = "2026-12-23";
 export const PROJECT_URL = "https://github.com/users/trandat1114/projects/6";
 
 export const ROADMAP: Record<RoadmapStage, RoadmapRelease[]> = {
   now: [],
   next: [
     {
-      milestone: "1.0.0",
-      kind: "major",
-      vi: "API ổn định. Chưa định ngày: phát hành khi danh sách điều kiện hoàn tất.",
-      en: "Stable API. No fixed date: ships when the readiness checklist is done.",
+      milestone: "1.1.0",
+      kind: "minor",
+      vi: "Sau 1.0: lưới lịch riêng, phần còn lại của chuỗi cung ứng và build nhanh hơn.",
+      en: "After 1.0: an own calendar grid, the rest of the supply chain work and a faster build.",
       items: [
-        { status: "planned", issue: 65, vi: "Rà soát API, gỡ deprecation, quyết định về class spacing viết hoa", en: "API review, deprecations removed, decision on upper-case spacing" },
-        { status: "done", issue: 63, vi: "SEO: URL theo đường dẫn, prerender từng trang, sitemap", en: "SEO: path URLs, prerendered pages, sitemap" },
-        { status: "done", issue: 164, vi: "Codemod 0.x → 1.0 (yugen migrate) cho các tên và đường import đã đổi", en: "Codemods 0.x → 1.0 (yugen migrate) for the renamed props and moved imports" },
-        { status: "planned", issue: 163, vi: "Thư viện block 2.0 (marketing, ứng dụng, thương mại), cài bằng CLI", en: "Block library 2.0 (marketing, app, commerce), installable with the CLI" },
-        { status: "planned", issue: 356, vi: "Lưới lịch và splitter của riêng Yugen", en: "Yugen's own calendar grid and splitter" },
-        { status: "planned", issue: 342, vi: "Rà soát hiệu năng: bundle, CSS, runtime và build", en: "Performance audit: bundle, CSS, runtime and build" },
-        { status: "planned", issue: 384, vi: "Bảo mật chuỗi cung ứng cho cả ba gói npm", en: "Supply chain security for the three npm packages" },
-        { status: "planned", issue: 445, vi: "Tìm kiếm trong docs theo nhóm: AI, voice, Article, Blog", en: "Docs search by domain: AI, voice, Article, Blog" },
+        { status: "planned", issue: 555, vi: "Calendar: lưới ngày dựa trên Intl thay cho react-day-picker", en: "Calendar: own Intl-based date grid instead of react-day-picker" },
+        { status: "doing", issue: 384, vi: "Bảo mật chuỗi cung ứng cho cả ba gói npm: điểm Socket và huy hiệu OpenSSF", en: "Supply chain security for the three npm packages: Socket scores and the OpenSSF badge" },
+        { status: "planned", issue: 359, vi: "Build: isolated declarations khi sinh d.ts", en: "Build: isolated declarations for the d.ts emit" },
       ],
     },
   ],
@@ -61,6 +56,8 @@ export const ROADMAP: Record<RoadmapStage, RoadmapRelease[]> = {
       items: [
         { status: "done", issue: 68, vi: "Cài từ GitHub bằng shadcn CLI (thay cho mục @yugen trong danh mục registry)", en: "Install from GitHub with the shadcn CLI (instead of an @yugen entry in the registry index)" },
         { status: "planned", vi: "Đang cân nhắc: bộ Figma, gói icon Sakura", en: "Under consideration: Figma kit, Sakura icon set" },
+        { status: "planned", issue: 170, vi: "Tạm dừng: export thân thiện với server component", en: "On hold: server-component friendly exports" },
+        { status: "planned", issue: 358, vi: "Đề xuất 2.0: class component ngữ nghĩa trong @layer components, cn không cần tailwind-merge", en: "2.0 proposal: semantic component classes in @layer components, cn without tailwind-merge" },
       ],
     },
   ],

@@ -1,7 +1,9 @@
 # @yugen-ui/cli
 
-## Unreleased
+## 1.0.0
 
+- **Breaking:** `add`, `init` and `update` copy the source of yugen-ui 1.0, which removes the APIs 0.x deprecated, and
+  the templates use yugen-ui 1.0. In an existing project, run `migrate` before `update`.
 - The package no longer bundles the Glass template's photos: 3.5 → 1.6 MB unpacked, 0.46 MB to download.
   `create -t glass` fetches its 38 photos (2 MB) from raw.githubusercontent.com at the `cli@<version>` tag, falls back
   to `main`, and checks each file against the SHA-256 listed in the package. `YUGEN_TEMPLATE_ASSETS=<templates folder>`
