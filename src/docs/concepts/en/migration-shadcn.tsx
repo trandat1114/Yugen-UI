@@ -142,7 +142,7 @@ export default function Page() {
           rows={[
             ["Install", <C key="a">npx shadcn add button</C>, <C key="b">npx @yugen-ui/cli add button</C>],
             ["File structure", <C key="a">components/ui/button.tsx</C>, <><C>components/ui/Button/Button.tsx</C> + the <C>@/components/ui</C> barrel</>],
-            ["Primitives", "Radix, cmdk, react-day-picker, vaul, sonner, embla", "Radix, cmdk, react-day-picker, react-resizable-panels (no vaul / sonner / embla)"],
+            ["Primitives", "Radix, cmdk, react-day-picker, vaul, sonner, embla", "Radix, cmdk, react-day-picker; Resizable has its own splitter (no vaul / sonner / embla)"],
             ["Design language", "Neutral, minimal", "Fluent 2: type ramp, elevation, motion and interaction states"],
             ["Variant API", <><C>variant</C>, <C>size: sm | default | lg | icon</C></>, <><C>appearance</C>, <C>size: small | medium | large</C>, <C>shape</C></>],
             ["Color tokens", <><C>--primary</C>, <C>--muted</C>… (oklch)</>, <>Fluent names: <C>--colorBrandBackground</C>, <C>--colorNeutralForeground3</C>… (hex)</>],

@@ -2342,7 +2342,7 @@ function TableColumnsDemo() {
     category: "Bố cục",
     lead: "Resizable chia một vùng thành các panel mà người dùng kéo để đổi kích thước, thu gọn / mở rộng, theo chiều ngang hoặc dọc.",
     description:
-      "Dựa trên react-resizable-panels v4. defaultSize / minSize dạng chuỗi “30%” là phần trăm, dạng số là pixel. Đường chia mảnh stroke-2, chuyển brand khi hover / kéo. Bàn phím khi focus đường chia: mũi tên đổi 5%, Home / End về cực, Enter thu gọn / mở rộng, F6 sang đường chia kế. Nhấp đúp đường chia đưa panel về defaultSize. persistKey lưu bố cục vào localStorage. Ở RTL, nhóm ngang hiển thị phải → trái; kéo và phím mũi tên đi theo hướng nhìn thấy.",
+      "Splitter riêng của Yugen, props giống react-resizable-panels v4. defaultSize / minSize dạng chuỗi “30%” là phần trăm, dạng số là pixel. Đường chia mảnh stroke-2, chuyển brand khi hover / kéo. Bàn phím khi focus đường chia: mũi tên đổi 5%, Home / End về cực, Enter thu gọn / mở rộng, F6 sang đường chia kế. Nhấp đúp đường chia đưa panel về defaultSize. persistKey lưu bố cục vào localStorage. Ở RTL, nhóm ngang hiển thị phải → trái; kéo và phím mũi tên đi theo hướng nhìn thấy.",
     importCode: `import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui";`,
     hero: {
       title: "Resizable",
@@ -2493,7 +2493,7 @@ function TableColumnsDemo() {
     ],
     props: [
       { name: "ResizablePanelGroup.orientation", type: `"horizontal" | "vertical"`, defaultValue: `"horizontal"`, description: "Hướng chia panel." },
-      { name: "ResizablePanelGroup.persistKey", type: "string", description: "Lưu / khôi phục bố cục qua localStorage (khoá react-resizable-panels:<persistKey>)." },
+      { name: "ResizablePanelGroup.persistKey", type: "string", description: "Lưu / khôi phục bố cục qua localStorage (khoá react-resizable-panels:<persistKey>, giữ từ bản trước để bố cục đã lưu vẫn dùng được)." },
       { name: "ResizablePanelGroup.mirrorInRtl", type: "boolean", defaultValue: "true", description: "RTL: hiển thị nhóm ngang phải → trái (kéo / phím mũi tên theo hướng nhìn thấy); false = giữ bố cục LTR." },
       { name: "ResizablePanelGroup.onLayoutChanged", type: "(layout: ResizableLayout, change: ResizableLayoutChange) => void", description: "Gọi sau khi kéo xong — dùng để lưu bố cục theo cách riêng." },
       { name: "ResizablePanelGroup.defaultLayout / onLayoutChange", type: "ResizableLayout / (layout) => void", description: "Kích thước ban đầu theo id panel (phần trăm); gọi liên tục trong lúc kéo." },

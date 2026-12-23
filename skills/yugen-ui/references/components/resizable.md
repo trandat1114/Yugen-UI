@@ -6,7 +6,7 @@ Resizable splits an area into panels people drag to resize or collapse / expand,
 - Status: stable
 - Docs: https://trandat1114.github.io/Yugen-UI/components/resizable
 
-Built on react-resizable-panels v4. A defaultSize / minSize string such as “30%” is a percentage; a number is pixels. The thin stroke-2 divider turns brand-colored on hover / drag. Keyboard, with the divider focused: the arrows resize by 5%, Home / End go to the limits, Enter collapses / expands, F6 moves to the next divider. Double-clicking a divider resets the panel to defaultSize. persistKey saves the layout to localStorage. In RTL, horizontal groups run right → left; dragging and the arrow keys follow the visible direction.
+Yugen's own splitter, with the props of react-resizable-panels v4. A defaultSize / minSize string such as “30%” is a percentage; a number is pixels. The thin stroke-2 divider turns brand-colored on hover / drag. Keyboard, with the divider focused: the arrows resize by 5%, Home / End go to the limits, Enter collapses / expands, F6 moves to the next divider. Double-clicking a divider resets the panel to defaultSize. persistKey saves the layout to localStorage. In RTL, horizontal groups run right → left; dragging and the arrow keys follow the visible direction.
 
 ## Import
 
@@ -39,7 +39,7 @@ import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/componen
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `ResizablePanelGroup.orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Direction the panels are split in. |
-| `ResizablePanelGroup.persistKey` | `string` | — | Saves / restores the layout through localStorage (key react-resizable-panels:<persistKey>). |
+| `ResizablePanelGroup.persistKey` | `string` | — | Saves / restores the layout through localStorage (key react-resizable-panels:<persistKey>, kept from earlier versions so saved layouts still load). |
 | `ResizablePanelGroup.mirrorInRtl` | `boolean` | `true` | RTL: horizontal groups run right → left (dragging / arrow keys follow the visible direction); false keeps the LTR layout. |
 | `ResizablePanelGroup.onLayoutChanged` | `(layout: ResizableLayout, change: ResizableLayoutChange) => void` | — | Called after a drag ends. Use it to save the layout your own way. |
 | `ResizablePanelGroup.defaultLayout / onLayoutChange` | `ResizableLayout / (layout) => void` | — | Initial sizes by panel id (percent); called continuously while dragging. |

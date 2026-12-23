@@ -42,7 +42,7 @@ This document is a **set of mandatory rules**. Everyone (and every AI) adding or
 |---|---|
 | Build | Vite 8 (Rolldown) + React 19 (18.3 still supported) + TypeScript 7 strict |
 | Style | Tailwind CSS v4 (CSS-first, **no** `tailwind.config.js`) |
-| Behavior / a11y | `@radix-ui/react-*`, `cmdk` (Command), `react-day-picker` v10 (Calendar), `react-resizable-panels` v4 |
+| Behavior / a11y | `@radix-ui/react-*`, `cmdk` (Command), `react-day-picker` v10 (Calendar); Resizable has its own splitter (#356) |
 | Variants | `class-variance-authority` |
 | Class merging | `cn()` = `clsx` + `tailwind-merge` configured with Yugen's scales |
 | Icons | Fluent System Icons, built in (`_internal/icons`, generated from `@fluentui/react-icons`, a devDependency) |
@@ -421,8 +421,8 @@ Labs-specific rules:
 - **CodeBlock**: always `dir="ltr"`; the copy button has a "Copied" state that screen readers announce.
 
 ### 7.2 Known limitations
-- **Resizable** in RTL: horizontal groups flip with the text direction (`mirrorInRtl`, on by default) — `react-resizable-panels` already orders panels in
-  visual order, so dragging and arrow keys move in the pointer's direction (covered by an e2e test). `mirrorInRtl={false}` keeps the LTR layout.
+- **Resizable** in RTL: horizontal groups flip with the text direction (`mirrorInRtl`, on by default); dragging and the arrow keys
+  move in the pointer's direction (covered by an e2e test). `mirrorInRtl={false}` keeps the LTR layout.
 - **Sheet** in bottom form: drag/swipe gestures have only been tested with a mouse and a touch emulator; they still need testing on real iOS/Android devices.
 - **Chart** is hand-written SVG: no log axis or maps yet; the brush always runs left→right like the plot area (even in RTL); very large datasets should be sampled first.
 - Not available yet: a TimePicker that crosses midnight. Overflow needs items with a natural width (no `flex-1`).
