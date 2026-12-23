@@ -44,6 +44,7 @@ export const vi = {
   "appearance.light": "Sáng",
   "appearance.dark": "Tối",
   "appearance.brand": "Màu",
+  "appearance.seasonal": "Trang trí theo mùa",
 
   // Sidebar
   "sidebar.search": "Tìm kiếm",

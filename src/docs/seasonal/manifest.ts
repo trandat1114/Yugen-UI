@@ -41,6 +41,8 @@ export interface SeasonalEntry {
   heroAsset: string | null;
   supportingAsset: string | null;
   copy: { title: Localized; body: Localized };
+  /** Dashboard switches (#537); on unless the manifest turns them off. Optional so older manifests and fixtures fit. */
+  decor?: { cursor: boolean; clickBurst: boolean };
   /** UTC milliseconds; previews have no window. */
   startsAt: number;
   endsAt: number;
@@ -99,6 +101,7 @@ export function parseSeasonalEntry(value: unknown, { preview = false } = {}): Se
   const intensity = effectInput.intensity === "medium" || effectInput.intensity === "high" ? effectInput.intensity : "low";
   const asset = (key: unknown) => (typeof key === "string" && allow.assets.includes(key) ? key : null);
   const copy = isRecord(value.copy) ? value.copy : {};
+  const decor = isRecord(value.decor) ? value.decor : {};
 
   return {
     id,
@@ -111,6 +114,7 @@ export function parseSeasonalEntry(value: unknown, { preview = false } = {}): Se
     heroAsset: asset(value.heroAsset),
     supportingAsset: asset(value.supportingAsset),
     copy: { title: localized(copy.title, 120), body: localized(copy.body, 280) },
+    decor: { cursor: decor.cursor !== false, clickBurst: decor.clickBurst !== false },
     startsAt,
     endsAt,
   };

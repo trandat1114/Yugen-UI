@@ -55,7 +55,7 @@ export function PageHeader({
     <header
       className={cn(
         "relative pt-8 pb-5",
-        seasonalArt === "scene" && "[html[data-seasonal-theme]:not([data-theme=high-contrast])_&]:pt-[calc(clamp(7rem,16vw,11rem)+3.25rem)]",
+        seasonalArt === "scene" && "[html[data-seasonal-theme]:not([data-theme=high-contrast])_&]:pt-[calc(clamp(8rem,24vw,15rem)+3.25rem)]",
       )}
     >
       {eyebrow && (

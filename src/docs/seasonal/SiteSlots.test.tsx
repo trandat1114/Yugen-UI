@@ -1,9 +1,16 @@
 import { act, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseSeasonalEntry, type SeasonalEntry } from "./manifest";
-import { PACK_ALLOWLIST, SEASONAL_PACKS } from "./manifest";
-import { pageArtAsset, supportArtAsset } from "./packs";
-import { SeasonalFooterSlot, SeasonalHeroArtSlot, SeasonalPageArtSlot, SeasonalSupportMarksSlot, SeasonalSupportPictureSlot } from "./SiteSlots";
+import { SEASONAL_PACKS } from "./manifest";
+import { pageArtAsset, SEASONAL_ASSETS, supportArtAsset } from "./packs";
+import {
+  SeasonalFooterSlot,
+  SeasonalHeroArtSlot,
+  SeasonalNotFoundArtSlot,
+  SeasonalPageArtSlot,
+  SeasonalSupportMarksSlot,
+  SeasonalSupportPictureSlot,
+} from "./SiteSlots";
 import { resetSeasonal, setSeasonal } from "./store";
 
 const entryOf = (patch: Record<string, unknown> = {}) =>
@@ -82,6 +89,15 @@ describe("seasonal art on every page (#518)", () => {
     expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
 
+  it("puts the pack's lost-path picture above the 404 code (#546)", async () => {
+    setSeasonal({ entry: entryOf({ pack: "tet", heroAsset: "tet-nam-bo", supportingAsset: null, effect: { kind: "none", intensity: "low" } }), source: "live" });
+    const { container } = render(<SeasonalNotFoundArtSlot />);
+    await vi.waitFor(() => expect(container.querySelector(".yg-notfound-art img")).not.toBeNull());
+    expect(container.querySelector(".yg-notfound-art")).toHaveAttribute("aria-hidden");
+    expect(container.querySelector("img")).toHaveAttribute("src", "/seasonal/tet-nam-bo-notfound-640.webp");
+    expect(container.querySelector("img")).toHaveAttribute("alt", "");
+  });
+
   it("puts the pack's banner as a band in the community header", async () => {
     setSeasonal({ entry: entryOf(), source: "live" });
     const { container } = render(
@@ -121,9 +137,9 @@ describe("seasonal art on every page (#518)", () => {
       </div>,
     );
     await vi.waitFor(() => expect(container.querySelectorAll(".yg-support-marks svg")).toHaveLength(4));
-    expect(container.querySelector("img")).toHaveAttribute("src", "/seasonal/winter-christmas-gifts-640.webp");
+    expect(container.querySelector("img")).toHaveAttribute("src", "/seasonal/winter-christmas-support-640.webp");
     expect(container.querySelector("img")).toHaveClass("w-40");
     expect(container.querySelector(".yg-support-marks")).toHaveAttribute("aria-hidden");
-    for (const pack of SEASONAL_PACKS) expect(PACK_ALLOWLIST[pack].assets, pack).toContain(supportArtAsset({ pack }));
+    for (const pack of SEASONAL_PACKS) expect(SEASONAL_ASSETS[supportArtAsset({ pack })], pack).toBeDefined();
   });
 });

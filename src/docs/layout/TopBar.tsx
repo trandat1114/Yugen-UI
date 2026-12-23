@@ -15,6 +15,7 @@ import { useHasUnseenNews } from "../useNews";
 import { loadLocale, useLocale, type Locale } from "../i18n";
 import { lazyPage } from "../lazyPage";
 import { VersionMenu } from "./VersionMenu";
+import { SeasonalSwitch } from "../seasonal/SeasonalSwitch";
 import { docsPath } from "../router";
 
 // Nội dung khung Giao diện (ToggleGroup, icon) chỉ cần khi mở: App nạp lúc rảnh, nút mở nạp khi được trỏ / focus (#307).
@@ -121,6 +122,7 @@ export function TopBar({
             <Suspense fallback={<div className="h-41 w-80 max-w-full" />}>
               <AppearancePicker value={appearance} onChange={onChange} />
             </Suspense>
+            <SeasonalSwitch />
           </PopoverSurface>
         </Popover>
       </div>

@@ -1,8 +1,10 @@
 import { useEffect, type CSSProperties } from "react";
 import { usePackDecor } from "./art/load";
 import type { SeasonalEntry } from "./manifest";
-import { communityArtAsset, pageArtAsset, supportArtAsset } from "./packs";
+import { communityArtAsset, notFoundArtAsset, pageArtAsset, supportArtAsset } from "./packs";
+import { startClickBurst } from "./burst";
 import { startSeasonalCursor } from "./cursor";
+import { startSeasonalFavicon } from "./favicon";
 import { SeasonalPicture } from "./Picture";
 import "./site.css";
 
@@ -42,12 +44,34 @@ export function PageSceneArt({ entry }: { entry: SeasonalEntry }) {
   );
 }
 
-/** Every page: the theme's mouse cursors (cursor.ts). Renders nothing. */
-export function SeasonalCursor({ entry }: { entry: SeasonalEntry }) {
+/**
+ * Every page, renders nothing: the favicon badge (favicon.ts), the mouse cursors (cursor.ts) and the click effect
+ * (burst.ts). The dashboard can turn the last two off per theme (`decor`, #537).
+ */
+export function SeasonalPageEffects({ entry }: { entry: SeasonalEntry }) {
   const { pack } = entry;
   const { surface, ink, accent, accentAlt } = entry.palette;
-  useEffect(() => startSeasonalCursor(document, pack, { surface, ink, accent, accentAlt }), [pack, surface, ink, accent, accentAlt]);
+  const cursor = entry.decor?.cursor !== false;
+  const clickBurst = entry.decor?.clickBurst !== false;
+  useEffect(() => {
+    const palette = { surface, ink, accent, accentAlt };
+    const stops = [startSeasonalFavicon(document, pack, palette)];
+    if (cursor) stops.push(startSeasonalCursor(document, pack, palette));
+    if (clickBurst) stops.push(startClickBurst(document, pack, palette));
+    return () => {
+      for (const stop of stops) stop();
+    };
+  }, [pack, surface, ink, accent, accentAlt, cursor, clickBurst]);
   return null;
+}
+
+/** 404 page (#546): the pack's lost-path picture above the 404 code; NotFoundPage keeps the room for it. */
+export function NotFoundArt({ entry }: { entry: SeasonalEntry }) {
+  return (
+    <span aria-hidden className="yg-notfound-art" data-pack={entry.pack}>
+      <SeasonalPicture assetKey={notFoundArtAsset(entry)} className="yg-notfound-art__img" sizes="13rem" />
+    </span>
+  );
 }
 
 /** Every page: the pack's divider set on the footer rule, in the theme's colors. */
