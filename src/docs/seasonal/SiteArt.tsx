@@ -1,7 +1,7 @@
 import { useEffect, type CSSProperties } from "react";
 import { usePackDecor } from "./art/load";
 import type { SeasonalEntry } from "./manifest";
-import { communityArtAsset, pageArtAsset, supportArtAsset } from "./packs";
+import { communityArtAsset, notFoundArtAsset, pageArtAsset, supportArtAsset } from "./packs";
 import { startClickBurst } from "./burst";
 import { startSeasonalCursor } from "./cursor";
 import { startSeasonalFavicon } from "./favicon";
@@ -65,13 +65,11 @@ export function SeasonalPageEffects({ entry }: { entry: SeasonalEntry }) {
   return null;
 }
 
-/** 404 page (#536): the pack's crest, faint, behind the 404 code. */
+/** 404 page (#546): the pack's lost-path picture above the 404 code; NotFoundPage keeps the room for it. */
 export function NotFoundArt({ entry }: { entry: SeasonalEntry }) {
-  const Crest = usePackDecor(entry.pack)?.crest;
-  if (!Crest) return null;
   return (
-    <span aria-hidden className="yg-notfound-art yg-season-palette" style={paletteStyle(entry)}>
-      <Crest size="100%" />
+    <span aria-hidden className="yg-notfound-art" data-pack={entry.pack}>
+      <SeasonalPicture assetKey={notFoundArtAsset(entry)} className="yg-notfound-art__img" sizes="13rem" />
     </span>
   );
 }
