@@ -218,7 +218,12 @@ const read = (file) => fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 /** Ảnh của template app: chép nguyên byte (Buffer), không qua toYugen. */
 const ASSET = /\.(avif|webp|png|jpe?g|svg)$/;
 const isText = (content) => typeof content === "string";
-const toYugen = (code) =>
+/** Import của block → src/components/blocks/<tên>, tương đối với thư mục của file (`rel`, ví dụ src/content/types.ts). */
+const blockPath = (rel, name) => {
+  const to = path.posix.relative(path.posix.dirname(rel), `src/components/blocks/${name}`);
+  return `"${to.startsWith(".") ? to : `./${to}`}"`;
+};
+const toYugen = (code, rel = "src/main.tsx") =>
   code
     // HookForm is the `yugen-ui/form` subpath (#162), outside the root.
     .replace(/(["'])@\/components\/ui\/HookForm\/HookForm\1/g, '"yugen-ui/form"')
@@ -226,7 +231,9 @@ const toYugen = (code) =>
     .replace(/(["'])@\/components\/ui\/dates\1/g, '"yugen-ui/dates"')
     .replace(/(["'])@\/components\/ui(?:\/[^"']*)?\1/g, '"yugen-ui"')
     .replace(/(["'])@\/lib\/cn\1/g, '"yugen-ui"')
-    .replace(BLOCK_IMPORT, '"./blocks/$2"');
+    .replace(BLOCK_IMPORT, (_, _quote, name) => blockPath(rel, name));
+/** Block chép vào template giống file `yugen add block-<tên>` ghi ra: bỏ `meta` của trang Blocks. */
+const stripMeta = (code) => code.replace(/^export const meta = \{[^\n]*\};[ \t]*\n\n*|^export const meta = \{\n[\s\S]*?\n\};[ \t]*\n\n*/m, "");
 
 /** react-day-picker, the optional peer of yugen-ui/dates (#356), when the template imports it. */
 const datesPeer = (appFiles) =>
@@ -316,7 +323,7 @@ function leanCss(appFiles, fallbackCode = "") {
     "",
   ].join("\n");
 }
-const blockTarget = (file) => `src/blocks/${file.replace(/^\d+-/, "")}`;
+const blockTarget = (file) => `src/components/blocks/${file.replace(/^\d+-/, "")}`;
 const componentName = (file) => {
   const m = read(path.join(BLOCK_DIR, file)).match(/export default function (\w+)/);
   if (!m) throw new Error(`${file}: thiếu export default function`);
@@ -396,7 +403,7 @@ ${t.seoPlugin ? "    <!-- seo -->\n" : ""}    <title>${esc(t.appTitle ?? t.title
 const blocksMain = (blocks) => `import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Toaster, YugenProvider } from "yugen-ui";
-${blocks.map((b) => `import ${componentName(b)} from "./blocks/${b.replace(/^\d+-/, "").replace(/\.tsx$/, "")}";`).join("\n")}
+${blocks.map((b) => `import ${componentName(b)} from "./components/blocks/${b.replace(/^\d+-/, "").replace(/\.tsx$/, "")}";`).join("\n")}
 import "./index.css";
 
 createRoot(document.getElementById("root")!).render(
@@ -843,7 +850,9 @@ ${install(t.dir, "en")}
 ## What's included
 
 - Hero with two calls to action, a product picture drawn in HTML (no image to download), a row of customer logos.
-- Feature grid, pricing with a monthly / yearly switch, testimonials, FAQ (\`Accordion\`), sign-up section and footer.
+- Feature grid, pricing with a monthly / yearly switch, testimonials and FAQ (\`Accordion\`): blocks from the Yugen UI block
+  library in \`src/components/blocks/\`, the same files \`npx @yugen-ui/cli add block-<name>\` writes. Then a sign-up section
+  and the footer.
 - A sign-up form with Yugen \`Field\` components and a small validation function (no form library): messages after the
   first submit, focus on the first field to fix, a loading button and a success \`toast\`.
 - **SEO at build time** (the \`landingSeo\` plugin in \`vite.config.ts\`): \`<title>\`, \`description\`, canonical, Open
@@ -878,7 +887,8 @@ src/
   main.tsx · start.tsx   # paint the static HTML first, then load React and attach it
   App.tsx                # YugenProvider, saved theme
   LandingPage.tsx        # header, hero, footer; loads BelowTheFold and ThemeMenu after the first paint
-  BelowTheFold.tsx       # Features · Pricing · Testimonials · Faq · SignUpSection, one per frame
+  BelowTheFold.tsx       # features, pricing, testimonials, FAQ (blocks) and SignUpSection, one per frame
+  components/blocks/     # the blocks, yours to edit; their text comes from content/
   ProductShot.tsx        # the product picture in HTML
   Logos.tsx              # product mark and customer wordmarks (SVG)
   signUp.ts              # validateSignUp and submitSignUp
@@ -1185,7 +1195,7 @@ Starter template của [Yugen UI](https://trandat1114.github.io/Yugen-UI/#/templ
 
 ${install(t.dir)}
 
-File trong \`src/blocks/\` sinh từ \`src/docs/block-library\` bằng \`scripts/sync-templates.mjs\` — sửa thoải mái trong dự án của bạn.
+File trong \`src/components/blocks/\` sinh từ \`src/docs/block-library\` bằng \`scripts/sync-templates.mjs\` — sửa thoải mái trong dự án của bạn.
 `;
 
 /** Plugin trong vite.config.ts của template SPA: `npm run build:gh-pages` chép index.html thành 404.html (#150). */
@@ -1318,8 +1328,10 @@ process.on("SIGTERM", () => stop(0));
 
 function files(t) {
   const { sources, blocks } = t.app ? appSources(t.app) : { sources: {}, blocks: t.blocks };
-  const blockFiles = Object.fromEntries(blocks.map((b) => [blockTarget(b), toYugen(read(path.join(BLOCK_DIR, b)))]));
-  const appFiles = Object.fromEntries(Object.entries(sources).map(([rel, code]) => [rel, isText(code) ? toYugen(code) : code]));
+  const blockFiles = Object.fromEntries(
+    blocks.map((b) => [blockTarget(b), toYugen(t.app ? stripMeta(read(path.join(BLOCK_DIR, b))) : read(path.join(BLOCK_DIR, b)), blockTarget(b))]),
+  );
+  const appFiles = Object.fromEntries(Object.entries(sources).map(([rel, code]) => [rel, isText(code) ? toYugen(code, rel) : code]));
   if (t.framework === "next") return nextFiles(t, appFiles);
   const jpChars = [...new Set(Object.values(sources).filter(isText).join("").match(/[\u3040-\u30ff\u3400-\u9fff]/g) ?? [])].sort().join("");
   return {
@@ -1419,7 +1431,7 @@ export default defineConfig({
     "public/favicon.svg": read(path.join(root, "public/favicon.svg")),
     "public/robots.txt": "User-agent: *\nAllow: /\n",
     "src/index.css": `@import "tailwindcss";\n@import "./yugen-ui.css";\n`,
-    "src/yugen-ui.css": leanCss(appFiles, t.app ? "" : blocksMain(blocks)),
+    "src/yugen-ui.css": leanCss({ ...appFiles, ...blockFiles }, t.app ? "" : blocksMain(blocks)),
     "src/main.tsx": t.app ? appMain : blocksMain(blocks),
     "README.md": readme(t),
     "AGENTS.md": agents(t),
