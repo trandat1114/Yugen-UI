@@ -1,3 +1,4 @@
+<!-- readme-reviewed: 1.0.0 -->
 # Yugen UI 幽玄
 
 *Tiếng Việt: [xem bên dưới](#tiếng-việt).*
@@ -11,7 +12,8 @@ copy-friendly, composable API style of [shadcn/ui](https://ui.shadcn.com/), and 
 
 - **Fluent 2-style tokens** — colour, spacing, type ramp, radius, elevation and motion tokens with the same names
   as Fluent UI React v9 (`colorNeutralForeground1`, `spacingHorizontalM`, `shadow16`, `durationNormal`…), exposed as
-  short Tailwind utilities (`text-foreground-1`, `p-M`, `shadow-16`, `duration-normal`).
+  short Tailwind utilities (`text-foreground-1`, `shadow-16`, `duration-normal`); spacing is Tailwind's numeric scale
+  (`p-3`, `gap-2`), which matches the Fluent ramp.
 - **Accessible components** built on Radix UI primitives, `cmdk` and `react-day-picker`, with full keyboard support.
 - **Themes**: light, dark and Windows-style **high contrast**; brands **Sakura**, **Web** (Fluent blue),
   **Teams** — or your own, generated with the Theme Designer.
@@ -61,7 +63,7 @@ npm install yugen-ui
 # pnpm add yugen-ui · yarn add yugen-ui · bun add yugen-ui
 ```
 
-Peer dependencies: `react` and `react-dom` **>= 18**. `tailwindcss` **v4** is an optional peer (only needed for
+Peer dependencies: `react` and `react-dom` **>= 19**. `tailwindcss` **v4** is an optional peer (only needed for
 Setup A). `react-day-picker` is an optional peer for the date components in `yugen-ui/dates` (`npm install react-day-picker`).
 
 ## Setup A — with Tailwind CSS v4 (recommended)
@@ -161,7 +163,7 @@ Yugen scales — plain `twMerge` would drop classes such as `text-body1`.
 
 ```tsx
 import { cn } from "yugen-ui";
-<div className={cn("p-M text-body1", isActive && "bg-brand-background-2")} />;
+<div className={cn("p-3 text-body1", isActive && "bg-brand-background-2")} />;
 ```
 
 ## Theming
@@ -178,7 +180,7 @@ Themes and brands are plain CSS custom properties switched by attributes — the
 - Attributes can be nested: put `data-theme` / `data-brand` on any element to re-theme its subtree (or use a nested
   `<YugenProvider>`).
 
-**Custom brand.** The docs site has a **Theme Designer** page (`npm run dev` → `#/theme-designer`) that builds a
+**Custom brand.** The docs site has a **Theme Designer** page ([/theme-designer](https://trandat1114.github.io/Yugen-UI/theme-designer)) that builds a
 16-step brand ramp from one key colour and checks contrast. The same algorithm is exported:
 
 ```ts
@@ -234,7 +236,7 @@ Or copy by hand from this repository:
 ## Starter templates
 
 One command copies a template, installs dependencies and starts the dev server — preview them all at
-[#/templates](https://trandat1114.github.io/Yugen-UI/#/templates), or open one on StackBlitz with nothing to install.
+[/templates](https://trandat1114.github.io/Yugen-UI/templates), or open one on StackBlitz with nothing to install.
 
 ```bash
 npx create-yugen-ui@latest my-app --template starter
@@ -269,6 +271,7 @@ same registry:
 npm create yugen-ui@latest my-app            # pick a template (= npx @yugen-ui/cli@latest create my-app)
 npx @yugen-ui/cli@latest init                        # existing project: npm package or source mode, theme import, yugen.json
 npx @yugen-ui/cli@latest add button dialog           # copy component source + install its dependencies
+npx @yugen-ui/cli@latest add block-pricing-tiers     # a block from the docs Blocks page (list --blocks)
 npx @yugen-ui/cli@latest list                        # components in the registry
 npx @yugen-ui/cli@latest css                         # yugen-ui.css: only the CSS of the components you import
 npx @yugen-ui/cli@latest doctor                      # check React, Tailwind v4, the theme import, versions, YugenProvider
@@ -377,7 +380,8 @@ dễ ghép của [shadcn/ui](https://ui.shadcn.com/), cùng brand riêng **Sakur
 
 - **Token kiểu Fluent 2** — màu, spacing, type ramp, bo góc, elevation, motion trùng tên với Fluent UI React v9
   (`colorNeutralForeground1`, `spacingHorizontalM`, `shadow16`, `durationNormal`…), dùng qua utility Tailwind ngắn
-  gọn (`text-foreground-1`, `p-M`, `shadow-16`, `duration-normal`).
+  gọn (`text-foreground-1`, `shadow-16`, `duration-normal`); spacing dùng thang số của Tailwind (`p-3`, `gap-2`), trùng
+  ramp của Fluent.
 - **Component có khả năng tiếp cận** dựa trên Radix UI, `cmdk`, `react-day-picker`, hỗ trợ bàn phím đầy đủ.
 - **Theme**: sáng, tối và **tương phản cao**; brand **Sakura**, **Web** (xanh Fluent), **Teams** — hoặc brand tự tạo
   bằng Theme Designer.
@@ -399,7 +403,7 @@ Nhanh nhất là [CLI](#cli-1): `npx @yugen-ui/cli@latest init` cài gói, thêm
 npm install yugen-ui
 ```
 
-Peer dependency: `react`, `react-dom` **>= 18**. `tailwindcss` **v4** là peer tuỳ chọn (chỉ cần cho Cách A).
+Peer dependency: `react`, `react-dom` **>= 19**. `tailwindcss` **v4** là peer tuỳ chọn (chỉ cần cho Cách A).
 `react-day-picker` là peer tuỳ chọn cho các component ngày trong `yugen-ui/dates` (`npm install react-day-picker`).
 
 ### Cách A — dùng cùng Tailwind CSS v4 (khuyên dùng)
@@ -505,7 +509,7 @@ Theme và brand là biến CSS, đổi bằng attribute — không có variant `
 - Có thể lồng: đặt `data-theme` / `data-brand` trên bất kỳ phần tử nào để đổi theme cho nhánh con (hoặc dùng
   `<YugenProvider>` lồng).
 
-**Brand tự tạo.** Trang docs có **Theme Designer** (`npm run dev` → `#/theme-designer`) sinh ramp brand 16 bậc từ một
+**Brand tự tạo.** Trang docs có **Theme Designer** ([/theme-designer](https://trandat1114.github.io/Yugen-UI/vi/theme-designer)) sinh ramp brand 16 bậc từ một
 màu key và kiểm tra tương phản. Thuật toán được export sẵn:
 
 ```ts
@@ -559,7 +563,7 @@ Hoặc sao chép thủ công từ repo này:
 ### Starter template
 
 Một lệnh chép template, cài phụ thuộc và chạy dev server — xem trước ở
-[#/templates](https://trandat1114.github.io/Yugen-UI/#/templates) hoặc mở thẳng trên StackBlitz.
+[/templates](https://trandat1114.github.io/Yugen-UI/vi/templates) hoặc mở thẳng trên StackBlitz.
 
 ```bash
 npx create-yugen-ui@latest my-app --template starter
@@ -594,6 +598,7 @@ registry:
 npm create yugen-ui@latest my-app            # chọn template (= npx @yugen-ui/cli@latest create my-app)
 npx @yugen-ui/cli@latest init                        # dự án có sẵn: gói npm hoặc mã nguồn, import theme, ghi yugen.json
 npx @yugen-ui/cli@latest add button dialog           # chép mã nguồn component + cài phụ thuộc
+npx @yugen-ui/cli@latest add block-pricing-tiers     # một block của trang Blocks trên docs (list --blocks)
 npx @yugen-ui/cli@latest list                        # danh sách component trong registry
 npx @yugen-ui/cli@latest css                         # yugen-ui.css: chỉ CSS của các component bạn import
 npx @yugen-ui/cli@latest doctor                      # kiểm tra React, Tailwind v4, import theme, phiên bản, YugenProvider
