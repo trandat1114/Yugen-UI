@@ -2,20 +2,22 @@
 
 ## Supported versions
 
-Yugen UI is pre-1.0. Security fixes are released for the latest minor version only
+Security fixes are released for the latest minor version of 1.x only
 ([npm](https://www.npmjs.com/package/yugen-ui) shows the current one).
 
 | Version | Supported |
 |---|---|
-| Latest minor (`0.x.y` with the highest `x`) | Yes |
-| Older minors | No |
+| Latest minor (`1.x.y` with the highest `x`) | Yes |
+| Older 1.x minors | No |
+| 0.x | No |
 
 ## Reporting a vulnerability
 
 **Please do not open a public issue for security problems.**
 
-Report vulnerabilities privately through GitHub's **"Report a vulnerability"** button (Security tab → Advisories) of
-the Yugen UI repository, or by contacting the maintainer, **[trandat1114](https://github.com/trandat1114)**, privately. Please include:
+Report vulnerabilities privately through GitHub's
+**["Report a vulnerability"](https://github.com/trandat1114/Yugen-UI/security/advisories/new)** form (Security tab →
+Advisories), or by contacting the maintainer, **[trandat1114](https://github.com/trandat1114)**, privately. Please include:
 
 - the affected version(s) and component(s);
 - a description of the issue and its impact;
