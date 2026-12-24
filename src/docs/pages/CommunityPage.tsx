@@ -646,7 +646,7 @@ export function CommunityPage({ support = SUPPORT }: { support?: typeof SUPPORT 
       )}
 
       <DocSection id="how" title={c.howTitle} description={c.howDesc}>
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)]">
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)]">
           <div className="grid gap-3 sm:grid-cols-2">
             {c.how.map(({ title, text, action }, i) => {
               const Icon = HOW_ICONS[i];

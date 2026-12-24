@@ -7,7 +7,7 @@ import { openDocs } from "./utils";
  * được ở 360px, và các phần chọn bằng chạm trên trang chủ.
  */
 const WIDTHS = [360, 768, 1024];
-const ROUTES = ["/", "/components/button"];
+const ROUTES = ["/", "/community", "/components/button"];
 
 for (const width of WIDTHS) {
   for (const route of ROUTES) {
