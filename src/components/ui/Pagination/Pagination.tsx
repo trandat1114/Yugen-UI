@@ -12,7 +12,7 @@ import { cn } from "@/lib/cn";
 import { useYugenMessages, useComponentDefaults, COMPACT_SIZE } from "../YugenProvider/context";
 import { paginationMessagesEn } from "./messages";
 
-export { paginationMessages, paginationMessagesVi, paginationMessagesEn, type PaginationMessages } from "./messages";
+export { paginationMessagesVi, paginationMessagesEn, type PaginationMessages } from "./messages";
 
 /** Pagination (shadcn/ui, giao diện Fluent 2) — https://ui.shadcn.com/docs/components/pagination */
 type PaginationSize = "small" | "medium";

@@ -38,6 +38,8 @@ const KEEP: (string | RegExp)[] = [
   /^(Tokyo|London|Paris|Singapore|Kyoto|Hokkaido|Ueno|Fuji|Nara|Nikko|Osaka|Nha Trang)$/,
   /UTC[+−-]\d/,
   /^(Marketing|Frontend|Backend)$/,
+  // Fictional companies of the marketing blocks (logo cloud) and social networks.
+  /^(Northwind|Contoso|Fabrikam|Tailspin|Litware|Adatum|GitHub|LinkedIn|YouTube|Blog)$/,
   // Phím tắt, đơn vị.
   /^(⌘|Ctrl\b|Esc\b|Tab\b)/,
   /^\d+ ?(GB|MB|KB|px)$/,

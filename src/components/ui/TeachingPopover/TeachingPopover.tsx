@@ -3,7 +3,6 @@ import * as React from "react";
 import { useControllableState } from "../hooks/useControllableState";
 import { Dismiss16Regular, Lightbulb16Regular } from "../_internal/icons";
 import { cn } from "@/lib/cn";
-import { warnDeprecated } from "@/lib/deprecate";
 import { Button } from "../Button/Button";
 import { Popover, PopoverClose, PopoverSurface, PopoverTrigger, type PopoverSurfaceProps } from "../Popover/Popover";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
@@ -12,7 +11,7 @@ import { SpotlightOverlay, useElementRect } from "../_internal/spotlight";
 import { usePortalThemeProps, useYugenMessages } from "../YugenProvider/context";
 import { teachingPopoverMessagesEn } from "./messages";
 
-export { teachingPopoverMessages, teachingPopoverMessagesVi, teachingPopoverMessagesEn, type TeachingPopoverMessages } from "./messages";
+export { teachingPopoverMessagesVi, teachingPopoverMessagesEn, type TeachingPopoverMessages } from "./messages";
 
 export type TeachingPopoverAppearance = "normal" | "brand";
 export type TeachingPopoverFocus = "none" | "spotlight";
@@ -211,8 +210,6 @@ export interface TeachingPopoverFooterProps extends Omit<React.HTMLAttributes<HT
   closeOnPrimary?: boolean;
   /** horizontal: hai nút cạnh nhau ở cuối · vertical: xếp chồng, rộng hết. */
   orientation?: "horizontal" | "vertical";
-  /** @deprecated Use `orientation`. Will be removed in v1.0.0. */
-  layout?: "horizontal" | "vertical";
 }
 
 export function TeachingPopoverFooter({
@@ -222,13 +219,11 @@ export function TeachingPopoverFooter({
   onSecondaryClick,
   closeOnPrimary = false,
   orientation,
-  layout,
   className,
   ...props
 }: TeachingPopoverFooterProps) {
-  if (layout !== undefined) warnDeprecated("TeachingPopoverFooter.layout", "use orientation", "1.0.0");
   const buttons = useTeachingButtons();
-  const vertical = (orientation ?? layout) === "vertical";
+  const vertical = orientation === "vertical";
   const primaryButton = (
     <Button
       appearance={buttons.primary.appearance}

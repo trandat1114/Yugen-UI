@@ -22,7 +22,7 @@ import {
 
 export * from "./MessageBubble";
 export * from "./ChatComposer";
-export { messageScrollerMessages, messageScrollerMessagesVi, messageScrollerMessagesEn, type MessageScrollerMessages } from "./messages";
+export { messageScrollerMessagesVi, messageScrollerMessagesEn, type MessageScrollerMessages } from "./messages";
 
 /* ================================================================ Tiện ích */
 

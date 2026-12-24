@@ -167,7 +167,7 @@ export const en: Record<string, ComponentDocEn> = {
       "selectedItems / defaultSelectedItems": "Values of the selected items (controlled / uncontrolled).",
       onSelectionChange: "Called when an item is selected or deselected.",
       navigationMode: "Arrow key navigation (roving tabindex).",
-      appearance: "outline: each item is a bordered card with rounded-xlarge corners. The old name variant is deprecated (removed in 1.0).",
+      appearance: "outline: each item is a bordered card with rounded-xlarge corners.",
       "ListItem.media / title / description / actions": "Content areas of the item.",
       "ListItem.onAction": "Main action on click / Enter.",
       "ListItem.value / disabled": "Identifier and disabled state.",
@@ -260,7 +260,7 @@ export const en: Record<string, ComponentDocEn> = {
       "Don't use the brand appearance everywhere. Keep it for an important boundary.",
     ],
     props: {
-      orientation: "Direction of the line. The old boolean vertical is deprecated (removed in 1.0).",
+      orientation: "Direction of the line.",
       alignContent: "Position of the text / icon on the line.",
       appearance: "Color of the line and the text.",
       inset: "Indents both ends by 12px.",
@@ -318,22 +318,22 @@ export const en: Record<string, ComponentDocEn> = {
       "Don't use both dots and thumbnails in the same Carousel.",
     ],
     props: {
-      loop: "Wraps around at both ends. The old name circular is deprecated (removed in 1.0).",
+      loop: "Wraps around at both ends.",
       slidesPerView: "Number of slides visible at once; a fraction reveals the next slide (1.15, 2.5). Leave it empty for 100%.",
-      gap: "Spacing between slides (spacing token). The short names \"XS\" … \"XL\" are deprecated (removed in 1.0).",
+      gap: "Spacing between slides (spacing token).",
       "autoplay / defaultAutoplay / onAutoplayChange": "Autoplay (controlled / uncontrolled). defaultAutoplay is ignored under prefers-reduced-motion.",
       autoplayInterval: "Time per slide (ms); progress shows in the active dot / thumbnail.",
       "activeIndex / defaultActiveIndex / onActiveIndexChange": "Current slide, counted from 0 (controlled / uncontrolled); called when the current slide changes.",
       "CarouselCard.className": "basis-full by default; basis-4/5 or basis-1/2 when slidesPerView isn't used.",
-      "CarouselNavContainer.showAutoplayToggle": "Shows the button that turns autoplay on / off. The old name autoplay is deprecated (removed in 1.0).",
-      "CarouselNavContainer.previousLabel / nextLabel": "aria-label of the navigation buttons. The old name prevLabel is deprecated (removed in 1.0).",
+      "CarouselNavContainer.showAutoplayToggle": "Shows the button that turns autoplay on / off.",
+      "CarouselNavContainer.previousLabel / nextLabel": "aria-label of the navigation buttons.",
       "CarouselThumbnails / CarouselThumbnail": "Thumbnail tablist; each CarouselThumbnail matches the slide at the same position.",
     },
   },
 
   resizable: {
     description:
-      "Built on react-resizable-panels v4. A defaultSize / minSize string such as “30%” is a percentage; a number is pixels. The thin stroke-2 divider turns brand-colored on hover / drag. Keyboard, with the divider focused: the arrows resize by 5%, Home / End go to the limits, Enter collapses / expands, F6 moves to the next divider. Double-clicking a divider resets the panel to defaultSize. persistKey saves the layout to localStorage. In RTL, horizontal groups run right → left; dragging and the arrow keys follow the visible direction.",
+      "Yugen's own splitter, with the props of react-resizable-panels v4. A defaultSize / minSize string such as “30%” is a percentage; a number is pixels. The thin stroke-2 divider turns brand-colored on hover / drag. Keyboard, with the divider focused: the arrows resize by 5%, Home / End go to the limits, Enter collapses / expands, F6 moves to the next divider. Double-clicking a divider resets the panel to defaultSize. persistKey saves the layout to localStorage. In RTL, horizontal groups run right → left; dragging and the arrow keys follow the visible direction.",
     examples: [
       {
         title: "Saved layout",
@@ -359,7 +359,7 @@ export const en: Record<string, ComponentDocEn> = {
     ],
     props: {
       "ResizablePanelGroup.orientation": "Direction the panels are split in.",
-      "ResizablePanelGroup.persistKey": "Saves / restores the layout through localStorage (key react-resizable-panels:<persistKey>).",
+      "ResizablePanelGroup.persistKey": "Saves / restores the layout through localStorage (key react-resizable-panels:<persistKey>, kept from earlier versions so saved layouts still load).",
       "ResizablePanelGroup.mirrorInRtl":
         "RTL: horizontal groups run right → left (dragging / arrow keys follow the visible direction); false keeps the LTR layout.",
       "ResizablePanelGroup.onLayoutChanged": "Called after a drag ends. Use it to save the layout your own way.",

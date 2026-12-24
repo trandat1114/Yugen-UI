@@ -139,9 +139,3 @@ export const dateTimePickerMessagesEn: DateTimePickerMessages = {
   time: "Time",
   done: "Done",
 };
-
-/** @deprecated Use `datePickerMessagesVi` (Vietnamese) or `datePickerMessagesEn`. Will be removed in v1.0.0. */
-export const datePickerMessages = datePickerMessagesVi;
-
-/** @deprecated Use `dateRangePickerMessagesVi` (Vietnamese) or `dateRangePickerMessagesEn`. Will be removed in v1.0.0. */
-export const dateRangePickerMessages = dateRangePickerMessagesVi;

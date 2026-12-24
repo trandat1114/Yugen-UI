@@ -27,6 +27,3 @@ export const sonnerMessagesEn: SonnerMessages = {
   regionHotkey: "Notifications ({hotkey})",
   dismiss: "Dismiss notification",
 };
-
-/** @deprecated Use `sonnerMessagesVi` (Vietnamese) or `sonnerMessagesEn`. Will be removed in v1.0.0. */
-export const sonnerMessages = sonnerMessagesVi;

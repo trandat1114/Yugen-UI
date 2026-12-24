@@ -7,7 +7,7 @@ import { citationChipClass, CitationChipText, getSourceDomain, type CitationSour
 import { sanitizeHref } from "./markdown";
 import { citationMessagesEn } from "./messages";
 
-export { citationMessages, citationMessagesVi, citationMessagesEn, type CitationMessages } from "./messages";
+export { citationMessagesVi, citationMessagesEn, type CitationMessages } from "./messages";
 export { getSourceDomain, type CitationSource } from "./citationChip";
 
 const PALETTE = [

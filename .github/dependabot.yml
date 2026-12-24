@@ -22,10 +22,7 @@ updates:
       # cần một lần CI của riêng nó.
       npm-minor-patch:
         patterns: ["*"]
-        exclude-patterns: ["typescript", "react-resizable-panels"]
-        update-types: ["minor", "patch"]
-      npm-resizable-panels:
-        patterns: ["react-resizable-panels"]
+        exclude-patterns: ["typescript"]
         update-types: ["minor", "patch"]
       # @size-limit/* ghim peer size-limit đúng version — luôn lên cùng nhau, kể cả major.
       npm-major:

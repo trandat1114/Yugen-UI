@@ -21,13 +21,13 @@ import { useYugenTheme, useYugenMessages } from "../YugenProvider/context";
 import { codeBlockMessagesEn, codeTabsMessagesEn, copyCodeButtonMessagesEn, packageManagerTabsMessagesEn } from "./messages";
 
 export {
-  copyCodeButtonMessages, copyCodeButtonMessagesVi,
+  copyCodeButtonMessagesVi,
   copyCodeButtonMessagesEn,
-  codeBlockMessages, codeBlockMessagesVi,
+  codeBlockMessagesVi,
   codeBlockMessagesEn,
-  codeTabsMessages, codeTabsMessagesVi,
+  codeTabsMessagesVi,
   codeTabsMessagesEn,
-  packageManagerTabsMessages, packageManagerTabsMessagesVi,
+  packageManagerTabsMessagesVi,
   packageManagerTabsMessagesEn,
   type CopyCodeButtonMessages,
   type CodeBlockMessages,

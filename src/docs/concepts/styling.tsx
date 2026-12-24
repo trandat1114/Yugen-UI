@@ -218,8 +218,8 @@ export default function Page() {
             này; kích thước phần tử (<C>h-8</C>, <C>size-5</C>, <C>w-64</C>) dùng các số còn lại.
           </P>
           <P>
-            Alias viết hoa cũ (<C>p-M</C>, <C>gap-SNudge</C>) vẫn chạy nhưng đã deprecated từ 0.10 và sẽ bị bỏ ở 1.0. Đổi theo cột bên phải
-            của bảng.
+            Alias viết hoa cũ (<C>p-M</C>, <C>gap-SNudge</C>) đã bị bỏ ở 1.0. Đổi theo cột bên phải của bảng, hoặc chạy{" "}
+            <C>npx @yugen-ui/cli migrate</C>.
           </P>
           <div className="overflow-hidden rounded-xlarge border border-stroke-2 bg-background-1">
             {SPACING.map((s) => (

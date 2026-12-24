@@ -15,7 +15,7 @@
 const PEERS = ["react", "react-dom", "react/jsx-runtime", "tailwindcss"];
 
 /**
- * `import()` trong thư viện (Toaster của YugenProvider, #346) là chunk nạp lười với bundler của app (Vite, webpack,
+ * `import()` trong thư viện (menu của Breadcrumb, thẻ chú thích của StreamingMarkdown, #350) là chunk nạp lười với bundler của app (Vite, webpack,
  * Next.js): đo lần tải đầu, không tính chunk đó. Không có plugin này, esbuild (không tách chunk) gộp chunk lười vào cùng
  * file và bọc mọi module nó dùng trong hàm khởi tạo (+0.3–0.7 kB cho mọi mục), điều bundler thật không làm.
  */
@@ -99,10 +99,9 @@ module.exports = [
   // (#168, #238): → ~328 kB.
   // #360: mọi giới hạn đặt lại = đo được + 8%. cvx (#355) thêm 0.25–0.28 kB cho mục có Button, Input, Badge, Tag….
   // #356: Calendar / họ DatePicker và react-day-picker sang yugen-ui/dates: 325.25 → 298.50 kB.
-  // react-resizable-panels 4.27.x: fractional flexGrow + persistence/React 19 fixes add ~1.1 kB gzip; accepted with
-  // focused tests and a dedicated Dependabot group so the runtime update is reviewed separately.
   // Radix patch bumps (#532, 21 @radix-ui packages, e.g. 1.3.1 → 1.3.4): +0.9 kB gzip; 324.5 → 326.5 kB.
-  js("Toàn bộ thư viện (import *)", "*", "326.5 kB"),
+  // #356 phase B: Resizable's own splitter replaces react-resizable-panels: ~324.6 → 311.7 kB.
+  js("Toàn bộ thư viện (import *)", "*", "312.5 kB"),
   js("{ cn }", "{ cn }", "10 kB"),
   // cvx (#355): 12.95 → 13.22 kB.
   js("{ Button }", "{ Button }", "14.5 kB"),
@@ -168,6 +167,8 @@ module.exports = [
   js("{ DataGrid }", "{ DataGrid }", "22 kB"),
   // Sortable tự viết (#175): 20.76 kB khi thêm, phần riêng ~6.5 kB (dnd-kit core + sortable: 16.6 kB).
   js("{ Sortable, SortableItem, SortableHandle }", "{ Sortable, SortableItem, SortableHandle }", "19.5 kB"),
+  // Own splitter (#356): 31.25 → 17.62 kB (react-resizable-panels was ~13 kB of it).
+  js("{ ResizablePanelGroup, ResizablePanel, ResizableHandle }", "{ ResizablePanelGroup, ResizablePanel, ResizableHandle }", "19.5 kB"),
   // Citation (Popover) nạp lúc cần (#350): 57.00 → 32.42 kB (lần tải đầu; Citation là chunk riêng).
   js("{ StreamingMarkdown, PromptInput }", "{ StreamingMarkdown, PromptInput }", "35.5 kB"),
   // Chuỗi của 6 component mới (#173): 4.80 → 5.11 kB; NavigationMenu + StatusPage (#168, #238): → ~5.7 kB.

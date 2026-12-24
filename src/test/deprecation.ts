@@ -7,8 +7,8 @@ import { resetDeprecationWarnings } from "@/lib/deprecate";
  *
  * ```ts
  * const warnings = watchDeprecations();
- * render(<Tree onSelectedChange={fn} />);
- * expect(warnings("Tree.onSelectedChange")).toBe(1);
+ * render(<Button appearance="transparent" />);
+ * expect(warnings("Button.appearance.transparent")).toBe(1);
  * ```
  */
 export function watchDeprecations(): (id: string) => number {

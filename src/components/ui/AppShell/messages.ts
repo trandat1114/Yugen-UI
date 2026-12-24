@@ -36,6 +36,3 @@ export const appShellMessagesEn: AppShellMessages = {
   expandSidebar: "Expand sidebar",
   resizeSidebar: "Resize sidebar",
 };
-
-/** @deprecated Use `appShellMessagesVi` (Vietnamese) or `appShellMessagesEn`. Will be removed in v1.0.0. */
-export const appShellMessages = appShellMessagesVi;

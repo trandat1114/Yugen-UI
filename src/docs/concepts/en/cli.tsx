@@ -74,6 +74,9 @@ npx @yugen-ui/cli add --all               # every component
 npx @yugen-ui/cli add button --overwrite  # also replace files you have edited
 npx @yugen-ui/cli list grid               # search the registry, ✓ means already in the project`;
 
+const ADD_BLOCK = `npx @yugen-ui/cli add block-login         # writes src/components/blocks/login.tsx
+npx @yugen-ui/cli list --blocks           # every block, ✓ means already in the project`;
+
 const UPDATE = `npx @yugen-ui/cli diff                   # every copied component: print the diff against the registry
 npx @yugen-ui/cli update button --dry-run # show the diff, write nothing
 npx @yugen-ui/cli update                  # apply the registry version (asks before writing)
@@ -112,14 +115,14 @@ export default function Page() {
             rows={[
               ["create [dir]", "New app from a template: starter, saas, blog, dashboard, ai-chat, glass, landing, admin, next-starter, docs, store. --ref <branch|tag> takes the templates from the repo."],
               ["init", "Set up an existing React project with the npm package or with copied source. Writes yugen.json and wraps the app in YugenProvider."],
-              ["add <names…>", "Copy components and the components they depend on, install missing npm packages."],
+              ["add <names…>", "Copy components and the components they depend on, or a block (block-login); install missing npm packages."],
               ["diff [names…]", "Compare copied source with the registry and print the diff. Changes nothing."],
               ["update [names…]", "Apply the registry version to copied source: shows the diff, asks, then writes."],
               ["remove <names…>", "Delete a component's files that nothing else imports."],
               ["migrate [paths…]", "Rewrite app code off the APIs 0.x deprecated and 1.0 removes. Shows the diff and asks; --dry-run to preview."],
               ["css", "Write yugen-ui.css: only the CSS of the components your code imports (package mode)."],
               ["theme --brand <hex>", "Generate a 16-step brand ramp into yugen-brand.css, with the Theme Designer's algorithm."],
-              ["list [query]", "Components in the registry."],
+              ["list [query]", "Components in the registry; --blocks for the blocks."],
               ["doctor", "Check React, Tailwind CSS v4, the theme import, yugen-ui.css, the yugen-ui version and YugenProvider."],
               ["info [--json]", "Print the install mode, the versions, the CSS entry, the provider file and the copied components. Read-only, offline; --json for agents."],
               ["docs <component>", "Print the Markdown reference of a component (imports, props, examples) from the docs site. --json for agents."],
@@ -138,7 +141,7 @@ export default function Page() {
           <P>
             Options: <C>-t, --template</C>, <C>--lang en|vi</C> (language of the app's text, for templates that have both; English by default), <C>--pm npm|pnpm|yarn|bun</C>, <C>--no-install</C>, <C>--no-git</C>, <C>--force</C> (write into a
             non-empty directory). <C>npx create-yugen-ui@latest</C> is a shorter way to run the same command. Templates ship inside the
-            package, so this works offline. Preview them on <A href={docsPath("/templates")}>Templates</A>.
+            package, so this works offline, except for Glass: its 38 photos (2 MB) are downloaded from the repository at the CLI's release tag and checked against their SHA-256. Preview them on <A href={docsPath("/templates")}>Templates</A>.
           </P>
         </div>
       </DocSection>
@@ -194,6 +197,18 @@ export default function Page() {
             The components are already in the <C>yugen-ui</C> package. <C>add</C> prints the matching import and adds the component to{" "}
             <C>yugen-ui.css</C> when the app has one.
           </MessageBar>
+        </div>
+      </DocSection>
+
+      <DocSection id="blocks" title="Add blocks" description="Both modes. A block from the Blocks page is one file you own: a sign-in form, a newsletter sign-up.">
+        <div className="flex flex-col gap-4">
+          <CodeBlock code={ADD_BLOCK} />
+          <P>
+            The file goes to <C>components/blocks/</C> next to <C>components/ui/</C> and exports the block as default. In package mode it
+            imports from <C>yugen-ui</C>; in source mode it imports the copied components, and <C>add</C> copies the ones it needs. Once
+            added, the block is your code: <C>diff</C> and <C>update</C> leave it alone, and <C>add block-login --overwrite</C> starts over
+            from the registry. The shadcn CLI installs the same items: <C>npx shadcn@latest add trandat1114/Yugen-UI/block-login</C>.
+          </P>
         </div>
       </DocSection>
 
@@ -328,7 +343,7 @@ export default function Page() {
             rows={[
               [<C key="h">trandat1114.github.io</C>, "init, add, update, diff, list, remove (registry items)"],
               [<C key="h">registry.npmjs.org</C>, "doctor (latest yugen-ui version, 3 s timeout); installs run by your package manager"],
-              [<C key="h">api.github.com, raw.githubusercontent.com</C>, "create --ref only (2 unauthenticated API calls, then the template files)"],
+              [<C key="h">api.github.com, raw.githubusercontent.com</C>, "create --ref (2 unauthenticated API calls, then the template files); create -t glass (its photos, raw.githubusercontent.com only)"],
             ]}
           />
           <P>

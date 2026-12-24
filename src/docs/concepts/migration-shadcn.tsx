@@ -142,7 +142,7 @@ export default function Page() {
           rows={[
             ["Cài đặt", <C key="a">npx shadcn add button</C>, <C key="b">npx @yugen-ui/cli add button</C>],
             ["Cấu trúc file", <C key="a">components/ui/button.tsx</C>, <><C>components/ui/Button/Button.tsx</C> + barrel <C>@/components/ui</C></>],
-            ["Primitive", "Radix, cmdk, react-day-picker, vaul, sonner, embla", "Radix, cmdk, react-day-picker, react-resizable-panels (không vaul / sonner / embla)"],
+            ["Primitive", "Radix, cmdk, react-day-picker, vaul, sonner, embla", "Radix, cmdk, react-day-picker; Resizable có splitter riêng (không vaul / sonner / embla)"],
             ["Ngôn ngữ thiết kế", "Trung tính, tối giản", "Fluent 2: type ramp, elevation, motion, trạng thái theo Fluent"],
             ["API variant", <><C>variant</C>, <C>size: sm | default | lg | icon</C></>, <><C>appearance</C>, <C>size: small | medium | large</C>, <C>shape</C></>],
             ["Token màu", <><C>--primary</C>, <C>--muted</C>… (oklch)</>, <>Tên Fluent: <C>--colorBrandBackground</C>, <C>--colorNeutralForeground3</C>… (hex)</>],

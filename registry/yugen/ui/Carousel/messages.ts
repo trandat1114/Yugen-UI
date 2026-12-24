@@ -43,6 +43,3 @@ export const carouselMessagesEn: CarouselMessages = {
   autoplay: "Autoplay",
   chooseSlide: "Choose slide",
 };
-
-/** @deprecated Use `carouselMessagesVi` (Vietnamese) or `carouselMessagesEn`. Will be removed in v1.0.0. */
-export const carouselMessages = carouselMessagesVi;

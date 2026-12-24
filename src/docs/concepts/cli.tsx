@@ -74,6 +74,9 @@ npx @yugen-ui/cli add --all               # mọi component
 npx @yugen-ui/cli add button --overwrite  # ghi đè cả file bạn đã sửa
 npx @yugen-ui/cli list grid               # tìm trong registry, ✓ là đã có trong dự án`;
 
+const ADD_BLOCK = `npx @yugen-ui/cli add block-login         # ghi src/components/blocks/login.tsx
+npx @yugen-ui/cli list --blocks           # mọi block, ✓ là đã có trong dự án`;
+
 const UPDATE = `npx @yugen-ui/cli diff                   # mọi component đã chép: in diff so với registry
 npx @yugen-ui/cli update button --dry-run # xem diff, không ghi
 npx @yugen-ui/cli update                  # áp bản registry (hỏi lại trước khi ghi)
@@ -112,14 +115,14 @@ export default function Page() {
             rows={[
               ["create [dir]", "Tạo app từ template: starter, saas, blog, dashboard, ai-chat, glass, landing, admin, next-starter, docs, store. --ref <nhánh|tag> lấy template từ repo."],
               ["init", "Thiết lập dự án React có sẵn, dùng gói npm hoặc chép mã nguồn. Ghi yugen.json, bọc app trong YugenProvider."],
-              ["add <tên…>", "Chép component cùng các component phụ thuộc, cài gói npm còn thiếu."],
+              ["add <tên…>", "Chép component cùng các component phụ thuộc, hoặc một block (block-login); cài gói npm còn thiếu."],
               ["diff [tên…]", "So mã đã chép với registry và in diff; không sửa gì."],
               ["update [tên…]", "Áp bản registry cho mã đã chép: xem diff, hỏi lại rồi ghi."],
               ["remove <tên…>", "Xoá file của component mà không file nào khác còn import."],
               ["migrate [đường dẫn…]", "Sửa code của app khỏi các API 0.x đã deprecate và 1.0 gỡ bỏ. In diff rồi hỏi; --dry-run để xem trước."],
               ["css", "Ghi yugen-ui.css: chỉ CSS của các component mà mã của app import (chế độ package)."],
               ["theme --brand <hex>", "Sinh brand ramp 16 bậc vào yugen-brand.css, cùng thuật toán với Theme Designer."],
-              ["list [từ khoá]", "Danh sách component trong registry."],
+              ["list [từ khoá]", "Danh sách component trong registry; --blocks cho các block."],
               ["doctor", "Kiểm tra React, Tailwind CSS v4, import theme, yugen-ui.css, phiên bản yugen-ui và YugenProvider."],
               ["info [--json]", "In chế độ cài, các phiên bản, file CSS chính, file có provider và các component đã chép. Chỉ đọc, không cần mạng; --json cho agent."],
               ["docs <component>", "In tài liệu Markdown của một component (import, props, ví dụ) từ trang docs. --json cho agent."],
@@ -137,7 +140,7 @@ export default function Page() {
           <P>
             Tuỳ chọn: <C>-t, --template</C>, <C>--lang en|vi</C> (ngôn ngữ chữ trong app, với template có cả hai; mặc định tiếng Anh), <C>--pm npm|pnpm|yarn|bun</C>, <C>--no-install</C>, <C>--no-git</C>, <C>--force</C> (ghi vào thư
             mục không trống). <C>npx create-yugen-ui@latest</C> là cách gọi ngắn của lệnh này. Template nằm sẵn trong gói nên không cần
-            mạng. Xem trước ở <A href={docsPath("/templates")}>Templates</A>.
+            mạng, trừ Glass: 38 ảnh (2 MB) của nó được tải từ repo theo tag phát hành của CLI và đối chiếu SHA-256. Xem trước ở <A href={docsPath("/templates")}>Templates</A>.
           </P>
         </div>
       </DocSection>
@@ -195,6 +198,18 @@ export default function Page() {
             Component đã có sẵn trong gói <C>yugen-ui</C>. Lệnh <C>add</C> in dòng import tương ứng và thêm component vào{" "}
             <C>yugen-ui.css</C> nếu app có file này.
           </MessageBar>
+        </div>
+      </DocSection>
+
+      <DocSection id="blocks" title="Thêm block" description="Cả hai chế độ. Block của trang Blocks là một file thuộc về bạn: form đăng nhập, ô đăng ký bản tin.">
+        <div className="flex flex-col gap-4">
+          <CodeBlock code={ADD_BLOCK} />
+          <P>
+            File nằm trong <C>components/blocks/</C>, cạnh <C>components/ui/</C>, và export block làm default. Ở chế độ package nó import từ{" "}
+            <C>yugen-ui</C>; ở chế độ source nó import các component đã chép, và <C>add</C> chép thêm những component nó cần. Đã thêm rồi thì
+            block là mã của bạn: <C>diff</C> và <C>update</C> không đụng tới, còn <C>add block-login --overwrite</C> lấy lại bản trong
+            registry. shadcn CLI cài cùng các item này: <C>npx shadcn@latest add trandat1114/Yugen-UI/block-login</C>.
+          </P>
         </div>
       </DocSection>
 
@@ -330,7 +345,7 @@ export default function Page() {
             rows={[
               [<C key="h">trandat1114.github.io</C>, "init, add, update, diff, list, remove (item registry)"],
               [<C key="h">registry.npmjs.org</C>, "doctor (phiên bản yugen-ui mới nhất, timeout 3 giây); lệnh cài do package manager chạy"],
-              [<C key="h">api.github.com, raw.githubusercontent.com</C>, "chỉ create --ref (2 lệnh gọi API không xác thực, rồi tải file template)"],
+              [<C key="h">api.github.com, raw.githubusercontent.com</C>, "create --ref (2 lệnh gọi API không xác thực, rồi tải file template); create -t glass (ảnh của nó, chỉ raw.githubusercontent.com)"],
             ]}
           />
           <P>

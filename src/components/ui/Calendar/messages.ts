@@ -30,6 +30,3 @@ export const calendarMessagesVi: CalendarMessages = { locale: vi };
  * import react-day-picker, một peer dependency tuỳ chọn. Lấy từ `yugen-ui/dates`.
  */
 export const calendarMessagesEn: CalendarMessages = { locale: undefined };
-
-/** @deprecated Use `calendarMessagesVi` (Vietnamese) or `calendarMessagesEn`. Will be removed in v1.0.0. */
-export const calendarMessages = calendarMessagesVi;

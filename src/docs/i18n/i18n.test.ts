@@ -56,6 +56,7 @@ describe("docs i18n (en)", () => {
       "styling",
       "theming",
       "truncation",
+      "upgrade-1-0",
       "versioning",
       "wait-ux",
     ]);

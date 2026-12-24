@@ -41,6 +41,3 @@ export const presenceBadgeMessagesEn: PresenceBadgeMessages = {
   blocked: "Blocked",
   unknown: "Unknown",
 };
-
-/** @deprecated Use `presenceBadgeMessagesVi` (Vietnamese) or `presenceBadgeMessagesEn`. Will be removed in v1.0.0. */
-export const presenceBadgeMessages = presenceBadgeMessagesVi;

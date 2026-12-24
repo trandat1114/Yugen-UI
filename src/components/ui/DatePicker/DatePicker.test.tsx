@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { watchDeprecations } from "@/test/deprecation";
 import { YugenProvider } from "../YugenProvider/YugenProvider";
 import {
   DEFAULT_RANGE_PRESETS,
@@ -9,7 +8,6 @@ import {
   DateRangePicker,
   datePickerMessagesEn,
   dateRangePickerMessagesEn,
-  formatDateVi,
 } from "./DatePicker";
 
 const date = new Date(2024, 2, 5);
@@ -60,26 +58,6 @@ describe("DatePicker onValueChange", () => {
     await clear();
     expect(onValueChange).toHaveBeenLastCalledWith(null);
   });
-
-  it("onSelectDate (tên cũ) vẫn chạy, nhận undefined và cảnh báo một lần", async () => {
-    const warnings = watchDeprecations();
-    const onSelectDate = vi.fn();
-    const { rerender } = render(<DatePicker aria-label="Ngày" defaultValue={date} clearable onSelectDate={onSelectDate} />);
-    rerender(<DatePicker aria-label="Ngày" defaultValue={date} clearable onSelectDate={onSelectDate} />);
-    await clear();
-    expect(onSelectDate).toHaveBeenLastCalledWith(undefined);
-    expect(warnings("DatePicker.onSelectDate")).toBe(1);
-  });
-
-  it("onValueChange thắng khi truyền cả hai", async () => {
-    watchDeprecations();
-    const onValueChange = vi.fn();
-    const onSelectDate = vi.fn();
-    render(<DatePicker aria-label="Ngày" defaultValue={date} clearable onValueChange={onValueChange} onSelectDate={onSelectDate} />);
-    await clear();
-    expect(onValueChange).toHaveBeenCalledWith(null);
-    expect(onSelectDate).not.toHaveBeenCalled();
-  });
 });
 
 describe("DateRangePicker onValueChange", () => {
@@ -91,36 +69,5 @@ describe("DateRangePicker onValueChange", () => {
     render(<DateRangePicker aria-label="Khoảng" defaultValue={range} clearable onValueChange={onValueChange} />);
     await clear();
     expect(onValueChange).toHaveBeenLastCalledWith(null);
-  });
-
-  it("onSelectRange (tên cũ) vẫn chạy và cảnh báo một lần", async () => {
-    const warnings = watchDeprecations();
-    const onSelectRange = vi.fn();
-    const { rerender } = render(<DateRangePicker aria-label="Khoảng" defaultValue={range} clearable onSelectRange={onSelectRange} />);
-    rerender(<DateRangePicker aria-label="Khoảng" defaultValue={range} clearable onSelectRange={onSelectRange} />);
-    await clear();
-    expect(onSelectRange).toHaveBeenLastCalledWith(undefined);
-    expect(warnings("DateRangePicker.onSelectRange")).toBe(1);
-  });
-
-  it("onValueChange thắng khi truyền cả hai", async () => {
-    watchDeprecations();
-    const onValueChange = vi.fn();
-    const onSelectRange = vi.fn();
-    render(
-      <DateRangePicker aria-label="Khoảng" defaultValue={range} clearable onValueChange={onValueChange} onSelectRange={onSelectRange} />,
-    );
-    await clear();
-    expect(onValueChange).toHaveBeenCalledWith(null);
-    expect(onSelectRange).not.toHaveBeenCalled();
-  });
-});
-
-describe("formatDateVi (lỗi thời)", () => {
-  it("vẫn định dạng dd/MM/yyyy và cảnh báo một lần", () => {
-    const warnings = watchDeprecations();
-    expect(formatDateVi(date)).toBe("05/03/2024");
-    expect(formatDateVi(date)).toBe("05/03/2024");
-    expect(warnings("formatDateVi")).toBe(1);
   });
 });

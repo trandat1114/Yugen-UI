@@ -25,6 +25,3 @@ export const toastMessagesEn: ToastMessages = {
   regionHotkey: "Notifications ({hotkey})",
   dismiss: "Dismiss notification",
 };
-
-/** @deprecated Use `toastMessagesVi` (Vietnamese) or `toastMessagesEn`. Will be removed in v1.0.0. */
-export const toastMessages = toastMessagesVi;

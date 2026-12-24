@@ -1,4 +1,4 @@
-/*! yugen-ui v0.17.6 | Tailwind CSS v4 theme | MIT License */
+/*! yugen-ui v1.0.0 | Tailwind CSS v4 theme | MIT License */
 /* Dùng sau @import "tailwindcss"; — ví dụ trong globals.css: @import "./styles/yugen.css"; */
 
 /**
@@ -985,19 +985,6 @@
   --color-forest-fg: var(--colorPaletteForestForeground2);
   --color-steel-bg: var(--colorPaletteSteelBackground2);
   --color-steel-fg: var(--colorPaletteSteelForeground2);
-
-  /* spacing — alias VIẾT HOA theo tên token Fluent (p-XL = p-5). Deprecated từ 0.10 (#42): dùng thang số của
-     Tailwind (p-0.5 … p-8, cùng giá trị ở cỡ chữ gốc 16px); `npm run lint:classes -- --fix` tự đổi. Bỏ ở 1.0. */
-  --spacing-XXS: var(--spacingXXS);
-  --spacing-XS: var(--spacingXS);
-  --spacing-SNudge: var(--spacingSNudge);
-  --spacing-S: var(--spacingS);
-  --spacing-MNudge: var(--spacingMNudge);
-  --spacing-M: var(--spacingM);
-  --spacing-L: var(--spacingL);
-  --spacing-XL: var(--spacingXL);
-  --spacing-XXL: var(--spacingXXL);
-  --spacing-XXXL: var(--spacingXXXL);
 
   /* radius */
   --radius-none: var(--borderRadiusNone);

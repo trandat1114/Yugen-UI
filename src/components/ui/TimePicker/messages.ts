@@ -33,6 +33,3 @@ export const timePickerMessagesEn: TimePickerMessages = {
   closeList: "Close time list",
   openList: "Open time list",
 };
-
-/** @deprecated Use `timePickerMessagesVi` (Vietnamese) or `timePickerMessagesEn`. Will be removed in v1.0.0. */
-export const timePickerMessages = timePickerMessagesVi;

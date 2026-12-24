@@ -13,6 +13,3 @@ declare module "../YugenProvider/context" {
 export const sheetMessagesVi: SheetMessages = { handle: "Đổi chiều cao" };
 
 export const sheetMessagesEn: SheetMessages = { handle: "Change height" };
-
-/** @deprecated Use `sheetMessagesVi` (Vietnamese) or `sheetMessagesEn`. Will be removed in v1.0.0. */
-export const sheetMessages = sheetMessagesVi;

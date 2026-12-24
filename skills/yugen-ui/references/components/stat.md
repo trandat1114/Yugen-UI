@@ -44,7 +44,7 @@ import { Stat } from "@/components/ui";
 | `deltaFormat` | `Intl.NumberFormatOptions \| (value) => string` | `percent` | Format of the delta. |
 | `deltaLabel` | `ReactNode` | — | Comparison period. |
 | `goodDirection` | `"up" \| "down" \| "neutral"` | `"up"` | Which direction is good: sets the success / danger color. |
-| `size` | `"medium" \| "large" \| "extra-large"` | `"medium"` | Number size 28 / 40 / 68px. The old value "hero" is deprecated (removed in 1.0). |
+| `size` | `"medium" \| "large" \| "extra-large"` | `"medium"` | Number size 28 / 40 / 68px. |
 | `icon` | `ReactNode` | — | Icon before the label. |
 | `chart` | `ReactNode` | — | Small chart next to the number, usually a Sparkline. |
 | `locale` | `string` | — | Locale for Intl.NumberFormat; defaults to YugenProvider. |

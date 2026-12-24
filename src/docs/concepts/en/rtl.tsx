@@ -224,8 +224,8 @@ export default function Page() {
             </li>
             <li>
               Overlays: Popover, Tooltip, HoverCard, Dialog, Drawer, Menu and listbox put the provider&apos;s <C>dir</C> on their surface even
-              though they render in a portal. The Toaster from <C>withToaster</C> uses the logical position <C>bottom-end</C>, so it moves to
-              the left corner in RTL.
+              though they render in a portal. The Toaster&apos;s default position, <C>bottom-end</C>, is logical, so it moves to the left corner
+              in RTL.
             </li>
           </ul>
         </div>

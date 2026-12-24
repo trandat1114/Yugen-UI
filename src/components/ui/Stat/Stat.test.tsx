@@ -4,7 +4,6 @@ import { YugenProvider } from "../YugenProvider/YugenProvider";
 import { StatTile } from "../Chart/Sparkline";
 import { Stat } from "./Stat";
 import { statMessagesEn } from "./messages";
-import { watchDeprecations } from "@/test/deprecation";
 
 describe("Stat", () => {
   it("formats the value and delta with the locale and names the direction", () => {
@@ -37,16 +36,13 @@ describe("Stat", () => {
 });
 
 describe("Stat size", () => {
-  it("extra-large là cỡ 68px; hero (giá trị cũ) vẫn chạy và cảnh báo một lần", () => {
-    const warnings = watchDeprecations();
+  it("extra-large là cỡ 68px, cả trên StatTile", () => {
     render(
       <>
         <Stat label="Mới" value="1" size="extra-large" />
-        <Stat label="Cũ" value="2" size="hero" />
-        <StatTile label="Cũ 2" value="3" size="hero" />
+        <StatTile label="Mới 2" value="2" size="extra-large" />
       </>,
     );
-    for (const v of ["1", "2", "3"]) expect(screen.getByText(v).parentElement).toHaveClass("text-display");
-    expect(warnings('Stat.size="hero"')).toBe(1);
+    for (const v of ["1", "2"]) expect(screen.getByText(v).parentElement).toHaveClass("text-display");
   });
 });

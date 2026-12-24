@@ -21,15 +21,15 @@ import {
 } from "./messages";
 
 export {
-  asyncContentMessages, asyncContentMessagesVi,
+  asyncContentMessagesVi,
   asyncContentMessagesEn,
-  errorStateMessages, errorStateMessagesVi,
+  errorStateMessagesVi,
   errorStateMessagesEn,
-  loadingOverlayMessages, loadingOverlayMessagesVi,
+  loadingOverlayMessagesVi,
   loadingOverlayMessagesEn,
-  optimisticListMessages, optimisticListMessagesVi,
+  optimisticListMessagesVi,
   optimisticListMessagesEn,
-  pageProgressMessages, pageProgressMessagesVi,
+  pageProgressMessagesVi,
   pageProgressMessagesEn,
   type AsyncContentMessages,
   type ErrorStateMessages,

@@ -15,7 +15,7 @@ import { useYugenMessages } from "../YugenProvider/context";
 import { sonnerMessagesEn } from "./messages";
 import { cn } from "@/lib/cn";
 
-export { sonnerMessages, sonnerMessagesVi, sonnerMessagesEn, type SonnerMessages } from "./messages";
+export { sonnerMessagesVi, sonnerMessagesEn, type SonnerMessages } from "./messages";
 
 /**
  * Sonner — thông báo xếp chồng kiểu Sonner (shadcn/ui): toast mới nhất ở trước, toast cũ ló ra phía sau; trỏ chuột hoặc

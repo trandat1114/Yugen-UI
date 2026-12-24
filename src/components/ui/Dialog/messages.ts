@@ -13,6 +13,3 @@ declare module "../YugenProvider/context" {
 export const dialogMessagesVi: DialogMessages = { close: "Đóng" };
 
 export const dialogMessagesEn: DialogMessages = { close: "Close" };
-
-/** @deprecated Use `dialogMessagesVi` (Vietnamese) or `dialogMessagesEn`. Will be removed in v1.0.0. */
-export const dialogMessages = dialogMessagesVi;

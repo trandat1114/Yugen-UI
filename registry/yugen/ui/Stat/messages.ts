@@ -25,6 +25,3 @@ export const statMessagesEn: StatMessages = {
   decrease: "Decrease",
   noChange: "No change",
 };
-
-/** @deprecated Use `statMessagesVi` (Vietnamese) or `statMessagesEn`. Will be removed in v1.0.0. */
-export const statMessages = statMessagesVi;

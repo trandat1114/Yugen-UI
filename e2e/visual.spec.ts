@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 import { test, expect, type Page } from "@playwright/test";
 import { readDiscoveredRoutes } from "./routes";
 import { openDocs, type Appearance, type Dir, type Theme } from "./utils";
@@ -149,3 +151,25 @@ for (const slug of COMPONENTS) {
     });
   }
 }
+
+/* ---------- Mọi block của trang Blocks (#163) ---------- */
+/*
+ * Mở /blocks một lần rồi chụp từng thẻ [data-block] (sáng). Danh sách lấy từ src/docs/block-library: block mới tự có ảnh,
+ * và check Visual (compare) đỏ cho tới khi PR thêm baseline của nó. Tên ảnh: block-<slug>.png.
+ */
+const BLOCK_DIR = fileURLToPath(new URL("../src/docs/block-library", import.meta.url));
+const BLOCKS = fs
+  .readdirSync(BLOCK_DIR)
+  .filter((file) => /^\d+-[\w-]+\.tsx$/.test(file))
+  .sort()
+  .map((file) => file.replace(/^\d+-/, "").replace(/\.tsx$/, ""));
+
+test("blocks: every block", async ({ page }) => {
+  test.setTimeout(240_000);
+  await openStill(page, "/blocks", {});
+  for (const slug of BLOCKS) {
+    const block = page.locator(`[data-block="${slug}"]`);
+    await block.scrollIntoViewIfNeeded();
+    await expect.soft(block).toHaveScreenshot(`block-${slug}.png`);
+  }
+});

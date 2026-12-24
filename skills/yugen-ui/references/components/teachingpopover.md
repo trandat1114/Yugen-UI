@@ -52,7 +52,7 @@ import {
 | `TeachingPopoverHeader.icon / dismissible` | `ReactNode / boolean` | `lightbulb / true` | Icon before the title; close button. |
 | `TeachingPopoverBody.media` | `ReactNode` | — | Illustration above the content. |
 | `TeachingPopoverFooter.primary / secondary` | `ReactNode` | — | Labels of the two buttons; the secondary button closes the popover. |
-| `TeachingPopoverFooter.closeOnPrimary / orientation` | `boolean / "horizontal" \| "vertical"` | — | Closes the popover when the primary button is clicked; direction of the buttons. The old name layout is deprecated (removed in 1.0). |
+| `TeachingPopoverFooter.closeOnPrimary / orientation` | `boolean / "horizontal" \| "vertical"` | — | Closes the popover when the primary button is clicked; direction of the buttons. |
 | `TeachingPopoverCarousel.step / defaultStep / onStepChange` | `number` | — | Current step (starting at 0). |
 | `TeachingPopoverCarousel.onFinish / *Label` | `() => void / string` | — | onFinish runs when “Finish” is clicked. nextLabel / previousLabel / finishLabel / dismissLabel replace “Next” / “Back” / “Finish” / “Not now”. |
 

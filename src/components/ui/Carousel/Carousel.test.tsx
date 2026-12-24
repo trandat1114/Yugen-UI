@@ -2,7 +2,6 @@ import type { ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { watchDeprecations } from "@/test/deprecation";
 import { Carousel, CarouselCard, CarouselNavContainer, CarouselViewport, type CarouselProps } from "./Carousel";
 
 const SLIDES = ["Một", "Hai", "Ba"];
@@ -30,17 +29,8 @@ describe("Carousel gap", () => {
     expect(screen.getByTestId("viewport")).toHaveClass("gap-2");
     rerender(<Demo gap="medium" />);
     expect(screen.getByTestId("viewport")).toHaveClass("gap-3");
-  });
-
-  it("tên ngắn cũ vẫn chạy và cảnh báo một lần cho mỗi giá trị", () => {
-    const warnings = watchDeprecations();
-    const { rerender } = render(<Demo gap="M" />);
-    rerender(<Demo gap="M" />);
-    expect(screen.getByTestId("viewport")).toHaveClass("gap-3");
-    expect(warnings('Carousel.gap="M"')).toBe(1);
-    rerender(<Demo gap="XL" />);
+    rerender(<Demo gap="extra-large" />);
     expect(screen.getByTestId("viewport")).toHaveClass("gap-5");
-    expect(warnings('Carousel.gap="XL"')).toBe(1);
   });
 });
 
@@ -50,17 +40,8 @@ describe("Carousel loop", () => {
     expect(previous()).toBeEnabled();
   });
 
-  it("circular (tên cũ) vẫn chạy và cảnh báo một lần", () => {
-    const warnings = watchDeprecations();
-    const { rerender } = render(<Demo circular />);
-    rerender(<Demo circular />);
-    expect(previous()).toBeEnabled();
-    expect(warnings("Carousel.circular")).toBe(1);
-  });
-
-  it("loop thắng khi truyền cả hai", () => {
-    watchDeprecations();
-    render(<Demo loop={false} circular />);
+  it("mặc định không lặp: nút trước bị khoá ở slide đầu", () => {
+    render(<Demo />);
     expect(previous()).toBeDisabled();
   });
 });
@@ -69,21 +50,6 @@ describe("CarouselNavContainer previousLabel", () => {
   it("đặt aria-label nút trước", () => {
     render(<Demo navProps={{ previousLabel: "Lùi" }} />);
     expect(screen.getByRole("button", { name: "Lùi" })).toBeInTheDocument();
-  });
-
-  it("prevLabel (tên cũ) vẫn chạy và cảnh báo một lần", () => {
-    const warnings = watchDeprecations();
-    const { rerender } = render(<Demo navProps={{ prevLabel: "Lùi" }} />);
-    rerender(<Demo navProps={{ prevLabel: "Lùi" }} />);
-    expect(screen.getByRole("button", { name: "Lùi" })).toBeInTheDocument();
-    expect(warnings("CarouselNavContainer.prevLabel")).toBe(1);
-  });
-
-  it("previousLabel thắng khi truyền cả hai", () => {
-    watchDeprecations();
-    render(<Demo navProps={{ previousLabel: "Mới", prevLabel: "Cũ" }} />);
-    expect(screen.getByRole("button", { name: "Mới" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Cũ" })).not.toBeInTheDocument();
   });
 });
 
@@ -95,16 +61,6 @@ describe("CarouselNavContainer showAutoplayToggle", () => {
     expect(toggle()).toBeNull();
     rerender(<Demo navProps={{ showAutoplayToggle: true }} />);
     expect(toggle()).toBeInTheDocument();
-  });
-
-  it("autoplay (tên cũ) vẫn chạy và cảnh báo một lần; tên mới thắng", () => {
-    const warnings = watchDeprecations();
-    const { rerender } = render(<Demo navProps={{ autoplay: true }} />);
-    rerender(<Demo navProps={{ autoplay: true }} />);
-    expect(toggle()).toBeInTheDocument();
-    expect(warnings("CarouselNavContainer.autoplay")).toBe(1);
-    rerender(<Demo navProps={{ autoplay: true, showAutoplayToggle: false }} />);
-    expect(toggle()).toBeNull();
   });
 });
 

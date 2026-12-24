@@ -42,7 +42,7 @@ This document is a **set of mandatory rules**. Everyone (and every AI) adding or
 |---|---|
 | Build | Vite 8 (Rolldown) + React 19 (18.3 still supported) + TypeScript 7 strict |
 | Style | Tailwind CSS v4 (CSS-first, **no** `tailwind.config.js`) |
-| Behavior / a11y | `@radix-ui/react-*`, `cmdk` (Command), `react-day-picker` v10 (Calendar), `react-resizable-panels` v4 |
+| Behavior / a11y | `@radix-ui/react-*`, `cmdk` (Command), `react-day-picker` v10 (Calendar); Resizable has its own splitter (#356) |
 | Variants | `class-variance-authority` |
 | Class merging | `cn()` = `clsx` + `tailwind-merge` configured with Yugen's scales |
 | Icons | Fluent System Icons, built in (`_internal/icons`, generated from `@fluentui/react-icons`, a devDependency) |
@@ -142,7 +142,7 @@ Conventions: named export matching the file name, import via `@/components/ui`, 
 | `*-5` / `*-6` / `*-8` | `spacingXL` / `XXL` / `XXXL` | 20 / 24 / 32 |
 
 Padding, margin and gap use only the ten steps above. Element sizes (`h-8`, `size-5`, `w-64`) use the remaining numbers.
-The uppercase aliases (`p-M`, `gap-SNudge`) remain in `theme.css` for older apps; they are deprecated and will be removed in 1.0.
+The uppercase aliases (`p-M`, `gap-SNudge`) were removed in 1.0; `yugen migrate` renames them.
 In the repo, `npm run lint:classes` reports them as errors (`-- --fix` replaces them automatically).
 
 ### 3.3 Type ramp
@@ -303,14 +303,15 @@ TooltipContent, DialogSurface, DrawerSurface, SheetContent), `appearance="glass"
 
 ### 6.1 YugenProvider (equivalent to FluentProvider)
 ```tsx
-<YugenProvider applyToDocument withToaster theme="light" brand="sakura" dir="ltr">
+<YugenProvider applyToDocument theme="light" brand="sakura" dir="ltr">
   <App />
+  <Toaster />
 </YugenProvider>
 ```
 - `theme`: `"light" | "dark" | "high-contrast"` · `brand`: `"sakura" | "web" | "teams" | <custom brand name>` · `dir`: `"ltr" | "rtl"`.
 - `applyToDocument` (root provider): writes `data-theme`, `data-brand`, `dir` on `<html>` so that portals (Dialog, Menu, Tooltip…) also get the right theme.
   A nested provider (without `applyToDocument`) wraps its content in `<div data-theme data-brand dir>`.
-- Includes Radix's `DirectionProvider` (required for RTL) and `TooltipProvider`; `withToaster` mounts `<Toaster />`.
+- Includes Radix's `DirectionProvider` (required for RTL) and `TooltipProvider`; render `<Toaster />` inside the root provider to use `toast()`.
 - `useYugen()` reads the current `{ theme, brand, dir }`.
 - An inline script in `index.html` applies theme/brand/dir before React renders (no flash). The docs site accepts the query
   `?theme=dark&brand=web&dir=rtl` (like Storybook's `globals`) so links can be shared with the right appearance.
@@ -421,8 +422,8 @@ Labs-specific rules:
 - **CodeBlock**: always `dir="ltr"`; the copy button has a "Copied" state that screen readers announce.
 
 ### 7.2 Known limitations
-- **Resizable** in RTL: horizontal groups flip with the text direction (`mirrorInRtl`, on by default) — `react-resizable-panels` already orders panels in
-  visual order, so dragging and arrow keys move in the pointer's direction (covered by an e2e test). `mirrorInRtl={false}` keeps the LTR layout.
+- **Resizable** in RTL: horizontal groups flip with the text direction (`mirrorInRtl`, on by default); dragging and the arrow keys
+  move in the pointer's direction (covered by an e2e test). `mirrorInRtl={false}` keeps the LTR layout.
 - **Sheet** in bottom form: drag/swipe gestures have only been tested with a mouse and a touch emulator; they still need testing on real iOS/Android devices.
 - **Chart** is hand-written SVG: no log axis or maps yet; the brush always runs left→right like the plot area (even in RTL); very large datasets should be sampled first.
 - Not available yet: a TimePicker that crosses midnight. Overflow needs items with a natural width (no `flex-1`).

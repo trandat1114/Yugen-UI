@@ -191,6 +191,18 @@ export const CONCEPTS_EN: Record<string, { title: string; lead?: string; toc?: R
       example: "Migration example",
     },
   },
+  "upgrade-1-0": {
+    title: "Upgrade from 0.x to 1.0",
+    lead: "Run yugen migrate to rewrite most of your code, then fix the places it marks with a TODO. This page lists every breaking change in 1.0.",
+    toc: {
+      before: "Before you start",
+      run: "Run the codemod",
+      rewrites: "What the codemod rewrites",
+      todos: "What you fix by hand",
+      other: "Other changes in 1.0",
+      after: "After upgrading",
+    },
+  },
   notifications: {
     title: "Notifications & live regions",
     lead: "Pick the right channel (inline validation, MessageBar, Toast or Dialog) and make sure screen readers announce the message at the right time and level.",

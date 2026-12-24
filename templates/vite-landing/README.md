@@ -16,7 +16,9 @@ Check your setup any time: `npx @yugen-ui/cli doctor` (see https://trandat1114.g
 ## What's included
 
 - Hero with two calls to action, a product picture drawn in HTML (no image to download), a row of customer logos.
-- Feature grid, pricing with a monthly / yearly switch, testimonials, FAQ (`Accordion`), sign-up section and footer.
+- Feature grid, pricing with a monthly / yearly switch, testimonials and FAQ (`Accordion`): blocks from the Yugen UI block
+  library in `src/components/blocks/`, the same files `npx @yugen-ui/cli add block-<name>` writes. Then a sign-up section
+  and the footer.
 - A sign-up form with Yugen `Field` components and a small validation function (no form library): messages after the
   first submit, focus on the first field to fix, a loading button and a success `toast`.
 - **SEO at build time** (the `landingSeo` plugin in `vite.config.ts`): `<title>`, `description`, canonical, Open
@@ -51,7 +53,8 @@ src/
   main.tsx · start.tsx   # paint the static HTML first, then load React and attach it
   App.tsx                # YugenProvider, saved theme
   LandingPage.tsx        # header, hero, footer; loads BelowTheFold and ThemeMenu after the first paint
-  BelowTheFold.tsx       # Features · Pricing · Testimonials · Faq · SignUpSection, one per frame
+  BelowTheFold.tsx       # features, pricing, testimonials, FAQ (blocks) and SignUpSection, one per frame
+  components/blocks/     # the blocks, yours to edit; their text comes from content/
   ProductShot.tsx        # the product picture in HTML
   Logos.tsx              # product mark and customer wordmarks (SVG)
   signUp.ts              # validateSignUp and submitSignUp

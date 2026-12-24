@@ -21,6 +21,3 @@ export const tableMessagesEn: TableMessages = {
   selectAllRows: "Select all rows",
   selectRow: "Select row",
 };
-
-/** @deprecated Use `tableMessagesVi` (Vietnamese) or `tableMessagesEn`. Will be removed in v1.0.0. */
-export const tableMessages = tableMessagesVi;

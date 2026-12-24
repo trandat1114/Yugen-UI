@@ -1,7 +1,6 @@
 import * as React from "react";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import { cn } from "@/lib/cn";
-import { warnDeprecated } from "@/lib/deprecate";
 import { useIsomorphicLayoutEffect } from "../_internal/useIsomorphicLayoutEffect";
 import { TooltipProvider } from "../Tooltip/Tooltip";
 import { yugenHtmlAttributes } from "./document";
@@ -38,41 +37,6 @@ export {
   type YugenDefaultsInput,
 } from "./context";
 
-/**
- * Toaster của `withToaster` nạp lúc cần (#346): app không bật thì không tải `@radix-ui/react-toast`. Store của toast ở cấp
- * module, nên toast gọi trước khi chunk nạp xong vẫn hiện khi Toaster mount. Chunk không tải được (mất mạng, tab mở từ
- * trước một lần deploy): chỉ thiếu Toaster, lỗi không lan lên làm sập cả cây dưới provider gốc.
- */
-type ToasterModule = { default: React.ComponentType<{ position: "bottom-end" }> };
-const LazyToaster = /* @__PURE__ */ React.lazy(() =>
-  import("../Toast/Toast").then(
-    (m): ToasterModule => ({ default: m.Toaster }),
-    // Return type on both callbacks: TypeScript 5 (the Next.js default) infers React.lazy from this one otherwise.
-    (error: unknown): ToasterModule => {
-      console.error("[yugen-ui] YugenProvider withToaster: the Toaster could not be loaded.", error);
-      return { default: NoToaster };
-    },
-  ),
-);
-function NoToaster() {
-  return null;
-}
-const subscribeNothing = () => () => {};
-
-/**
- * Server và lượt hydrate không render Toaster (HTML hai phía giống nhau, không có Suspense treo trong renderToString);
- * render client đầu tiên sau đó mới nạp. Toaster không có gì để hiện trước khi JavaScript chạy.
- */
-function DeferredToaster() {
-  const client = React.useSyncExternalStore(subscribeNothing, () => true, () => false);
-  if (!client) return null;
-  return (
-    <React.Suspense fallback={null}>
-      <LazyToaster position="bottom-end" />
-    </React.Suspense>
-  );
-}
-
 export interface YugenProviderProps extends React.HTMLAttributes<HTMLDivElement> {
   theme?: YugenTheme;
   brand?: YugenBrand;
@@ -84,15 +48,6 @@ export interface YugenProviderProps extends React.HTMLAttributes<HTMLDivElement>
   applyToDocument?: boolean;
   /** Gắn sẵn TooltipProvider (mặc định true). */
   withTooltipProvider?: boolean;
-  /**
-   * Gắn sẵn <Toaster /> để dùng toast() (mặc định false — chỉ bật ở provider gốc). Toaster được nạp riêng sau lần render
-   * đầu trên client; toast gọi trước đó vẫn hiện khi nó mount.
-   *
-   * Recommended: render `<Toaster />` as a child of the root provider instead (the way Radix, shadcn/ui, Chakra and Mantine
-   * compose it). The Toaster then ships with your bundle from the first render and you choose its `position` and `limit`.
-   * @deprecated Render `<Toaster />` inside the root `YugenProvider`; this prop will be removed in 1.0.0.
-   */
-  withToaster?: boolean;
   /**
    * Ghi đè chuỗi giao diện có sẵn của component (mặc định tiếng Anh), theo namespace: `messages={messagesVi}` cho tiếng
    * Việt, hoặc chỉ vài chuỗi `{ toast: { close: "Đóng" } }`. Provider lồng kế thừa và ghi đè tiếp lên của provider ngoài.
@@ -178,7 +133,6 @@ export function YugenProvider({
   dir = "ltr",
   applyToDocument = false,
   withTooltipProvider = true,
-  withToaster = false,
   messages: messagesProp,
   locale: localeProp,
   defaults: defaultsProp,
@@ -189,7 +143,6 @@ export function YugenProvider({
   ref,
   ...props
 }: YugenProviderProps & { ref?: React.Ref<HTMLDivElement> }) {
-  if (withToaster) warnDeprecated("YugenProvider.withToaster", "render <Toaster /> inside the root YugenProvider", "1.0.0");
   const parent = React.useContext(YugenContext);
   const parentTheme = React.useContext(YugenThemeContext);
   // messages={{ … }} / {...messagesVi, …} viết thẳng trong JSX: so theo giá trị như defaults (#347).
@@ -225,13 +178,6 @@ export function YugenProvider({
     [theme, brand, dir, densityAttr, applyToDocument],
   );
 
-  const content = (
-    <>
-      {children}
-      {withToaster && <DeferredToaster />}
-    </>
-  );
-
   return (
     <DirectionProvider dir={dir}>
       <YugenThemeContext.Provider value={themeValue}>
@@ -244,7 +190,7 @@ export function YugenProvider({
             className={cn(!applyToDocument && "bg-background-1 text-foreground-1", className)}
             {...props}
           >
-            {withTooltipProvider ? <TooltipProvider delayDuration={300}>{content}</TooltipProvider> : content}
+            {withTooltipProvider ? <TooltipProvider delayDuration={300}>{children}</TooltipProvider> : children}
           </div>
         </YugenContext.Provider>
       </YugenThemeContext.Provider>

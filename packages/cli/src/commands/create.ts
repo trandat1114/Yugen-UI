@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DOCS_URL } from "../lib/constants.js";
 import { CliError } from "../lib/errors.js";
+import { ASSET_MANIFEST, fetchAssets, readAssetManifest } from "../lib/assets.js";
 import { downloadTemplates } from "../lib/remote.js";
 import { copyDir, exists, isEmptyDir, readText, writeJson, writeText } from "../lib/fs.js";
 import { exec, gitAvailable, insideGitRepo, runScript } from "../lib/pm.js";
@@ -13,6 +14,8 @@ import { confirm, p, pc, select, text, type Ctx } from "../lib/ui.js";
 export const BUNDLED_TEMPLATES = fileURLToPath(new URL("../../templates", import.meta.url));
 /** Tên file đổi khi đóng gói (scripts/copy-templates.mjs) → tên thật khi chép ra. */
 const BUNDLED_NAMES: Record<string, string> = { _gitignore: ".gitignore", "_package.json": "package.json" };
+/** Phiên bản của CLI: ảnh không đóng gói (#320) tải từ tag `cli@<phiên bản>` của repo. dist/commands → ../../package.json. */
+const CLI_VERSION = (JSON.parse(fs.readFileSync(new URL("../../package.json", import.meta.url), "utf8")) as { version: string }).version;
 
 export interface TemplateInfo {
   dir: string;
@@ -167,6 +170,20 @@ async function createFrom(templatesDir: string, opts: CreateOptions, ctx: Ctx) {
   if (!PMS.includes(pm)) throw new CliError(`Unknown package manager "${opts.pm}".`, `Use one of: ${PMS.join(", ")}.`);
 
   copyDir(path.join(templatesDir, template.dir), target, (name) => BUNDLED_NAMES[name] ?? name);
+  const assets = readAssetManifest(path.join(templatesDir, template.dir));
+  if (assets) {
+    fs.rmSync(path.join(target, ASSET_MANIFEST), { force: true });
+    const mb = (assets.files.reduce((sum, f) => sum + f.size, 0) / 1e6).toFixed(1);
+    const spin = p.spinner();
+    spin.start(`Downloading ${assets.files.length} pictures (${mb} MB)`);
+    try {
+      await fetchAssets(template.dir, assets, target, { refs: [`cli@${CLI_VERSION}`, "main"], localRoot: process.env.YUGEN_TEMPLATE_ASSETS });
+    } catch (e) {
+      spin.error("Could not download the pictures");
+      throw e;
+    }
+    spin.stop(`Downloaded ${assets.files.length} pictures (${mb} MB)`);
+  }
   const pkgFile = path.join(target, "package.json");
   const pkg = JSON.parse(readText(pkgFile)) as PackageJson;
   writeJson(pkgFile, { ...pkg, name: toPackageName(path.basename(target)) });

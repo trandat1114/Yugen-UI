@@ -8,7 +8,7 @@ import { useComposedRefs } from "../_internal/composeRefs";
 import { NavHostContext, type NavHostValue } from "./context";
 import { navMessagesEn } from "./messages";
 
-export { navMessages, navMessagesVi, navMessagesEn, type NavMessages } from "./messages";
+export { navMessagesVi, navMessagesEn, type NavMessages } from "./messages";
 
 /** Fluent 2 Nav — https://fluent2.microsoft.design/components/web/react/core/nav/usage */
 type NavDensity = "medium" | "small";

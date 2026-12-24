@@ -12,7 +12,7 @@ import {
   MenuTrigger,
 } from "@/components/ui";
 
-export const meta = { title: "Team members", description: "Invite members and set roles with a Menu", order: 4 };
+export const meta = { title: "Team members", description: "Invite members and set roles with a Menu", order: 4, category: "app" };
 
 const ROLES = ["Owner", "Editor", "Viewer"];
 

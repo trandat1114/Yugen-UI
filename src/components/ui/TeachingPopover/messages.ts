@@ -43,6 +43,3 @@ export const teachingPopoverMessagesEn: TeachingPopoverMessages = {
   step: (current, count) => `Step ${current} of ${count}`,
   goToStep: (index) => `Go to step ${index}`,
 };
-
-/** @deprecated Use `teachingPopoverMessagesVi` (Vietnamese) or `teachingPopoverMessagesEn`. Will be removed in v1.0.0. */
-export const teachingPopoverMessages = teachingPopoverMessagesVi;

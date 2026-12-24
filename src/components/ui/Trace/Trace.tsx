@@ -23,7 +23,7 @@ import { Spinner } from "../Spinner/Spinner";
 import { useYugenMessages } from "../YugenProvider/context";
 import { traceMessagesEn } from "./messages";
 
-export { traceMessages, traceMessagesVi, traceMessagesEn, type TraceMessages } from "./messages";
+export { traceMessagesVi, traceMessagesEn, type TraceMessages } from "./messages";
 
 /* ================================================================ Trạng thái */
 

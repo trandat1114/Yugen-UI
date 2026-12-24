@@ -1,14 +1,24 @@
 # @yugen-ui/cli
 
-## Unreleased
+## 1.0.0
 
+- **Breaking:** `add`, `init` and `update` copy the source of yugen-ui 1.0, which removes the APIs 0.x deprecated, and
+  the templates use yugen-ui 1.0. In an existing project, run `migrate` before `update`.
+- The package no longer bundles the Glass template's photos: 3.5 → 1.6 MB unpacked, 0.46 MB to download.
+  `create -t glass` fetches its 38 photos (2 MB) from raw.githubusercontent.com at the `cli@<version>` tag, falls back
+  to `main`, and checks each file against the SHA-256 listed in the package. `YUGEN_TEMPLATE_ASSETS=<templates folder>`
+  copies them from disk instead (#320).
 - `info [--json]`: the install mode (package, source or both), the versions of `yugen-ui`, React, Tailwind CSS and
   TypeScript, the CSS entry and its theme import, the file that renders `YugenProvider`, and the copied components.
   Read-only and offline, for agents and scripts (#497).
 - `docs <component> [--json]`: the Markdown reference of a component from the docs site's `llms.txt` (#497).
 - `migrate [paths…] [--dry-run]`: rewrites app code that uses APIs 0.x deprecated and 1.0 removes (message exports,
   `dispatchToast`, the dates entry, renamed props and values, `withToaster`, `hideDismiss`, upper-case spacing classes)
-  and marks the rest with `// TODO(yugen 1.0)` comments (#164).
+  and marks the rest with `// TODO(yugen 1.0)` comments, such as a px `breakpoint` on Sheet or NotificationCenter, with
+  the nearest token (#164). Guide: docs › Upgrade from 0.x to 1.0.
+- `add block-<name>` writes a block of the docs Blocks page to `components/blocks/<name>.tsx`, in both modes: with
+  imports from `yugen-ui` in package mode, and with the components it uses copied in source mode. `list --blocks` lists
+  them. `diff` and `update` leave blocks alone (#163).
 
 ## 0.9.0
 

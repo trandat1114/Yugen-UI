@@ -8,7 +8,7 @@ import { useYugenMessages, useComponentDefaults, COMPACT_SIZE } from "../YugenPr
 import { useComposedRefs } from "../_internal/composeRefs";
 import { tagMessagesEn } from "./messages";
 
-export { tagMessages, tagMessagesVi, tagMessagesEn, type TagMessages } from "./messages";
+export { tagMessagesVi, tagMessagesEn, type TagMessages } from "./messages";
 
 export type TagAppearance = "filled" | "outline" | "brand";
 export type TagSize = "extra-small" | "small" | "medium";

@@ -23,6 +23,3 @@ export const searchBoxMessagesEn: SearchBoxMessages = {
   dismiss: "Clear search",
   placeholder: "Search",
 };
-
-/** @deprecated Use `searchBoxMessagesVi` (Vietnamese) or `searchBoxMessagesEn`. Will be removed in v1.0.0. */
-export const searchBoxMessages = searchBoxMessagesVi;

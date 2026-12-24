@@ -33,6 +33,3 @@ export const tourMessagesEn: TourMessages = {
   roleDescription: "tour",
   step: "Step",
 };
-
-/** @deprecated Use `tourMessagesVi` (Vietnamese) or `tourMessagesEn`. Will be removed in v1.0.0. */
-export const tourMessages = tourMessagesVi;

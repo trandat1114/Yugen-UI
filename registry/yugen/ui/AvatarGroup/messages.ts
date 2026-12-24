@@ -27,6 +27,3 @@ export const avatarGroupMessagesEn: AvatarGroupMessages = {
   viewAll: (count) => (count === 1 ? "View 1 member" : `View ${count} members`),
   viewMore: (count) => (count === 1 ? "View 1 more member" : `View ${count} more members`),
 };
-
-/** @deprecated Use `avatarGroupMessagesVi` (Vietnamese) or `avatarGroupMessagesEn`. Will be removed in v1.0.0. */
-export const avatarGroupMessages = avatarGroupMessagesVi;

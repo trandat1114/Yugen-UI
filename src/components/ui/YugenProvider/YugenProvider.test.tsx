@@ -123,8 +123,8 @@ describe("YugenProvider messages", () => {
         }
         namespaces[lang].push(ns);
         expect((sets[lang] as unknown as Record<string, unknown>)[ns], `${ns} (${lang})`).toBe(value);
-        // Tên không hậu tố (lỗi thời, bỏ ở 1.0; component mới không có) là bản tiếng Việt.
-        if (lang === "Vi" && `${ns}Messages` in mod) expect(mod[`${ns}Messages`], ns).toBe(value);
+        // Tên không hậu tố đã bỏ ở 1.0: chỉ còn bản có hậu tố Vi / En.
+        expect(mod, ns).not.toHaveProperty(`${ns}Messages`);
       }
     }
     expect(Object.keys(messagesEn).sort()).toEqual(namespaces.En.sort());

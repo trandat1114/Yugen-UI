@@ -7,7 +7,7 @@ import { Dialog, DialogSurface } from "../Dialog/Dialog";
 import { useYugenMessages } from "../YugenProvider/context";
 import { commandMessagesEn } from "./messages";
 
-export { commandMessages, commandMessagesVi, commandMessagesEn, type CommandMessages } from "./messages";
+export { commandMessagesVi, commandMessagesEn, type CommandMessages } from "./messages";
 
 /** Command (shadcn/ui + cmdk, giao diện Fluent 2 Menu) — https://ui.shadcn.com/docs/components/command */
 export function Command({ className, ref, ...props }: React.ComponentProps<typeof CommandPrimitive>) {

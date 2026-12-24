@@ -1,7 +1,7 @@
 import { Key20Regular, Mail20Regular, Person20Regular } from "@fluentui/react-icons";
 import { Button, Card, Checkbox, Input } from "@/components/ui";
 
-export const meta = { title: "Sign in", description: "Sign-in form with email, password and SSO", order: 1 };
+export const meta = { title: "Sign in", description: "Sign-in form with email, password and SSO", order: 1, category: "app" };
 
 export default function LoginBlock() {
   return (

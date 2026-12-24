@@ -14,9 +14,9 @@ import { useYugenMessages } from "../YugenProvider/context";
 import { messageBubbleMessagesEn, typingIndicatorMessagesEn } from "./messages";
 
 export {
-  messageBubbleMessages, messageBubbleMessagesVi,
+  messageBubbleMessagesVi,
   messageBubbleMessagesEn,
-  typingIndicatorMessages, typingIndicatorMessagesVi,
+  typingIndicatorMessagesVi,
   typingIndicatorMessagesEn,
   type MessageBubbleMessages,
   type TypingIndicatorMessages,

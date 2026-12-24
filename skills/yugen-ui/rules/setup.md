@@ -63,7 +63,7 @@ Props: `theme` (`"light" | "dark" | "high-contrast"`), `brand` (`"sakura" | "web
 Incorrect:
 
 ```tsx
-<YugenProvider withToaster>{children}</YugenProvider> // withToaster is deprecated, removed in 1.0
+<YugenProvider withToaster>{children}</YugenProvider> // withToaster was removed in 1.0
 ```
 
 Correct:

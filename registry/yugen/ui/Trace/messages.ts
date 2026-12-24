@@ -56,6 +56,3 @@ export const traceMessagesEn: TraceMessages = {
   collapseAll: "Collapse all",
   expandAll: "Expand all",
 };
-
-/** @deprecated Use `traceMessagesVi` (Vietnamese) or `traceMessagesEn`. Will be removed in v1.0.0. */
-export const traceMessages = traceMessagesVi;

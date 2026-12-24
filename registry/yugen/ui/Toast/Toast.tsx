@@ -15,10 +15,9 @@ import { toastMessagesEn } from "./messages";
 import { cn } from "@/lib/cn";
 import { dismissToast, getToastSnapshot, subscribeToasts, type ToastRecord } from "./toastStore";
 
-export { toastMessages, toastMessagesVi, toastMessagesEn, type ToastMessages } from "./messages";
+export { toastMessagesVi, toastMessagesEn, type ToastMessages } from "./messages";
 // Store tách riêng (#346): import từ đây vẫn chạy như cũ.
 export {
-  dispatchToast,
   dismissToast,
   dismissAllToasts,
   toast,
@@ -141,8 +140,7 @@ function ToastItem({
   vertical: boolean;
   dismissLabel: string;
 }) {
-  const { id, open, intent = "info", title, body, action, timeout = 3000, dismissible, hideDismiss } = record;
-  const showDismiss = dismissible ?? (hideDismiss === undefined ? true : !hideDismiss);
+  const { id, open, intent = "info", title, body, action, timeout = 3000, dismissible: showDismiss = true } = record;
   const { icon: Icon, className: iconClass } = ICON[intent];
 
   return (

@@ -20,7 +20,7 @@ import { fieldAppearanceClass, type FieldAppearance } from "@/components/ui/Sele
 import { listboxOptionClass } from "@/components/ui/Dropdown/Dropdown";
 import { comboboxMessagesEn } from "./messages";
 
-export { comboboxMessages, comboboxMessagesVi, comboboxMessagesEn, type ComboboxMessages } from "./messages";
+export { comboboxMessagesVi, comboboxMessagesEn, type ComboboxMessages } from "./messages";
 
 export interface ComboboxOption {
   value: string;

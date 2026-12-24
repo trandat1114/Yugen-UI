@@ -45,7 +45,6 @@ export {
   type ChartBrushLine,
 } from "./ChartBrush";
 export {
-  chartMessages,
   chartMessagesVi,
   chartMessagesEn,
   type ChartMessages,

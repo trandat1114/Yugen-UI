@@ -1,7 +1,7 @@
 import { ArrowTrendingDown16Regular, ArrowTrending16Regular } from "@fluentui/react-icons";
 import { Badge, Card } from "@/components/ui";
 
-export const meta = { title: "Stats", description: "KPI cards with trends and a mini bar chart", order: 2 };
+export const meta = { title: "Stats", description: "KPI cards with trends and a mini bar chart", order: 2, category: "app" };
 
 const STATS = [
   { label: "Revenue", value: "$1.28M", delta: "+12.4%", up: true, bars: [40, 55, 48, 62, 70, 66, 82] },

@@ -20,7 +20,9 @@ async function height(locator: Locator) {
 
 /** Kéo chuột từ tâm phần tử thêm (dx, dy) theo nhiều bước (thư viện cần chuỗi pointermove). */
 async function mouseDrag(page: Page, handle: Locator, dx: number, dy: number) {
-  await handle.scrollIntoViewIfNeeded();
+  // Not scrollIntoViewIfNeeded: in WebKit it leaves the page where it is for a separator inside an overflow-hidden frame,
+  // and the mouse then lands outside the viewport.
+  await handle.evaluate((el) => el.scrollIntoView({ block: "center", inline: "nearest" }));
   const box = await handle.boundingBox();
   if (!box) throw new Error("Không thấy đường chia");
   const x = box.x + box.width / 2;

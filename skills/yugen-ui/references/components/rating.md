@@ -46,7 +46,7 @@ import { Rating, RatingDisplay } from "@/components/ui";
 | `itemLabel` | `(value: number) => string` | — | Screen reader label for each score. |
 | `RatingDisplay.count / compact` | `number / boolean` | — | Number of ratings; show a single star. |
 | `RatingDisplay.size` | `RatingSize` | `"medium"` | Star and text size. |
-| `RatingDisplay.showValue` | `boolean` | `true` | Shows the value next to the stars. The old name hideValue (inverted) is deprecated (removed in 1.0). |
+| `RatingDisplay.showValue` | `boolean` | `true` | Shows the value next to the stars. |
 
 ## Examples
 

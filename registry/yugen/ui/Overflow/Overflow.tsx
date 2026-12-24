@@ -4,7 +4,6 @@
 import * as React from "react";
 import { flushSync } from "react-dom";
 import { cn } from "@/lib/cn";
-import { warnDeprecated } from "@/lib/deprecate";
 import { useIsomorphicLayoutEffect } from "../_internal/useIsomorphicLayoutEffect";
 import { useComposedRefs } from "../_internal/composeRefs";
 
@@ -153,19 +152,7 @@ export function computeOverflow({
   };
 }
 
-/**
- * Trạng thái từng nhóm sau khi tính (nhóm không có trong kết quả = "visible").
- * @deprecated Internal helper of `Overflow`; read group state with `useIsOverflowGroupVisible(groupId)`. Will be
- * removed from the package exports in v1.0.0.
- */
-export function getOverflowGroups(
-  items: Pick<OverflowMeasuredItem, "id" | "groupId">[],
-  hiddenIds: readonly string[],
-): Record<string, OverflowGroupVisibility> {
-  warnDeprecated("getOverflowGroups", "use useIsOverflowGroupVisible(groupId)", "1.0.0");
-  return overflowGroups(items, hiddenIds);
-}
-
+/** Trạng thái từng nhóm sau khi tính (nhóm không có trong kết quả = "visible"). */
 function overflowGroups(
   items: Pick<OverflowMeasuredItem, "id" | "groupId">[],
   hiddenIds: readonly string[],

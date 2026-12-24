@@ -1,24 +1,20 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Autocomplete, HighlightMatch, autocompleteMessagesEn, highlightRanges } from "./Autocomplete";
-import { watchDeprecations } from "@/test/deprecation";
+import { Autocomplete, HighlightMatch, autocompleteMessagesEn } from "./Autocomplete";
 import { YugenProvider } from "../YugenProvider/YugenProvider";
 import { Quote } from "../Quote/Quote";
 
 const FRUITS = ["Xoài", "Sầu riêng", "Măng cụt", "Chôm chôm"];
 
-describe("highlightRanges (export lỗi thời)", () => {
-  it("khớp không dấu, trả chỉ số trong chuỗi gốc; cảnh báo một lần", () => {
-    const warnings = watchDeprecations();
-    expect(highlightRanges("Xoài cát", "xoai")).toEqual([[0, 4]]);
-    expect(highlightRanges("Chôm chôm", "CHOM")).toEqual([
-      [0, 4],
-      [5, 9],
-    ]);
-    expect(highlightRanges("Đà Lạt", "da")).toEqual([[0, 2]]);
-    expect(highlightRanges("Măng cụt", "  ")).toEqual([]);
-    expect(warnings("highlightRanges")).toBe(1);
+describe("HighlightMatch", () => {
+  it("khớp không dấu, không phân biệt hoa thường, giữ chuỗi gốc", () => {
+    const marks = (text: string, query: string) =>
+      Array.from(render(<HighlightMatch text={text} query={query} />).container.querySelectorAll("mark"), (m) => m.textContent);
+    expect(marks("Xoài cát", "xoai")).toEqual(["Xoài"]);
+    expect(marks("Chôm chôm", "CHOM")).toEqual(["Chôm", "chôm"]);
+    expect(marks("Đà Lạt", "da")).toEqual(["Đà"]);
+    expect(marks("Măng cụt", "  ")).toEqual([]);
   });
 
   it("HighlightMatch bọc phần khớp trong <mark>", () => {
@@ -116,26 +112,14 @@ describe("Autocomplete messages", () => {
 });
 
 describe("Autocomplete noResultsText", () => {
-  it("emptyMessage (tên cũ) vẫn chạy và cảnh báo một lần", async () => {
-    const warnings = watchDeprecations();
+  it("noResultsText={null} đóng danh sách khi không có gợi ý khớp", async () => {
     const user = userEvent.setup();
-    const { rerender } = render(<Autocomplete aria-label="Tìm" suggestions={FRUITS} emptyMessage="Không có" />);
-    rerender(<Autocomplete aria-label="Tìm" suggestions={FRUITS} emptyMessage="Không có" />);
-    await user.type(screen.getByRole("combobox"), "zzz");
-    expect(await screen.findByText("Không có")).toBeInTheDocument();
-    expect(warnings("Autocomplete.emptyMessage")).toBe(1);
-  });
-
-  it("noResultsText thắng khi truyền cả hai, kể cả null", async () => {
-    watchDeprecations();
-    const user = userEvent.setup();
-    const { rerender } = render(<Autocomplete aria-label="Tìm" suggestions={FRUITS} noResultsText="Mới" emptyMessage="Cũ" />);
+    const { rerender } = render(<Autocomplete aria-label="Tìm" suggestions={FRUITS} noResultsText="Mới" />);
     const input = screen.getByRole("combobox");
     await user.type(input, "zzz");
     expect(await screen.findByText("Mới")).toBeInTheDocument();
-    expect(screen.queryByText("Cũ")).not.toBeInTheDocument();
-    rerender(<Autocomplete aria-label="Tìm" suggestions={FRUITS} noResultsText={null} emptyMessage="Cũ" />);
+    rerender(<Autocomplete aria-label="Tìm" suggestions={FRUITS} noResultsText={null} />);
     expect(input).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByText("Cũ")).not.toBeInTheDocument();
+    expect(screen.queryByText("Mới")).not.toBeInTheDocument();
   });
 });

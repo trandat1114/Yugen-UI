@@ -46,7 +46,7 @@ import {
 | --- | --- | --- | --- |
 | `open / defaultOpen / onOpenChange` | `boolean / boolean / (open) => void` | — | Open state (controlled or uncontrolled). |
 | `mode` | `"auto" \| "side" \| "bottom"` | `"auto"` | auto: panel when the viewport is ≥ breakpoint, bottom sheet when it is narrower. |
-| `breakpoint` | `"lg" \| "xl" \| "2xl" \| "3xl" \| "4xl" \| "5xl" \| number` | `"3xl"` | Minimum viewport width for the panel form, with the same tokens as AppShell: lg 32rem · xl 36rem · 2xl 42rem · 3xl 48rem · 4xl 56rem · 5xl 64rem. A px number is deprecated (removed in 1.0). |
+| `breakpoint` | `"lg" \| "xl" \| "2xl" \| "3xl" \| "4xl" \| "5xl"` | `"3xl"` | Minimum viewport width for the panel form, with the same tokens as AppShell: lg 32rem · xl 36rem · 2xl 42rem · 3xl 48rem · 4xl 56rem · 5xl 64rem. |
 | `side` | `"start" \| "end"` | `"end"` | Edge the panel slides in from; flipped in RTL. |
 | `size` | `"small" \| "medium" \| "large"` | `"small"` | Panel width: 320 / 592 / 940px. |
 | `snapPoints` | `number[]` | `[0.5, 0.9]` | Bottom sheet heights (fractions of the viewport height, 0–1). |

@@ -212,8 +212,8 @@ export default function Page() {
           <P>
             Yugen UI do <AuthorLink className="text-link hover:text-link-hover" /> phát triển. Cấu trúc token và hành vi component lấy cảm
             hứng từ <A href="https://fluent2.microsoft.design/">Microsoft Fluent 2</A>; cách phân phối mã nguồn học từ{" "}
-            <A href="https://ui.shadcn.com/">shadcn/ui</A>. Hành vi phức tạp dựa trên Radix UI, cmdk, react-day-picker và
-            react-resizable-panels. Icon: Fluent System Icons (MIT).
+            <A href="https://ui.shadcn.com/">shadcn/ui</A>. Hành vi phức tạp dựa trên Radix UI, cmdk và react-day-picker;
+            props của Resizable theo react-resizable-panels. Icon: Fluent System Icons (MIT).
           </P>
           <MessageBar intent="info" title="Không phải sản phẩm của Microsoft." className="max-w-3xl">
             Bảng màu Sakura, gradient và brand ramp do Yugen UI định nghĩa.

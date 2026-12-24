@@ -21,6 +21,3 @@ export const spinButtonMessagesEn: SpinButtonMessages = {
   increment: "Increment value",
   decrement: "Decrement value",
 };
-
-/** @deprecated Use `spinButtonMessagesVi` (Vietnamese) or `spinButtonMessagesEn`. Will be removed in v1.0.0. */
-export const spinButtonMessages = spinButtonMessagesVi;
