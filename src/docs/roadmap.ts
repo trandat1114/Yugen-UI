@@ -29,8 +29,72 @@ export interface RoadmapRelease {
   items: RoadmapItem[];
 }
 
+export interface RoadmapDirectionPillar {
+  title: string;
+  text: string;
+}
+
+export interface RoadmapDirectionCopy {
+  eyebrow: string;
+  title: string;
+  description: string;
+  pillars: RoadmapDirectionPillar[];
+  note: string;
+}
+
 export const ROADMAP_UPDATED = "2026-12-23";
 export const PROJECT_URL = "https://github.com/users/trandat1114/projects/6";
+
+export const ROADMAP_DIRECTION: Record<"vi" | "en", RoadmapDirectionCopy> = {
+  vi: {
+    eyebrow: "Định hướng 2027",
+    title: "Xây nền tảng giao diện theo nhu cầu cộng đồng",
+    description: "Yugen ưu tiên những capability dùng lại được cho nhiều loại sản phẩm, rồi mới chọn ngách để phát triển template và block.",
+    pillars: [
+      {
+        title: "Core & design system",
+        text: "React/TypeScript, token, khả năng tiếp cận, responsive, đa ngôn ngữ và hiệu năng.",
+      },
+      {
+        title: "Capability packs",
+        text: "Operate, Sell, Create, Learn và Assist; AI có citation, phê duyệt, undo và audit.",
+      },
+      {
+        title: "Ngách cần kiểm chứng",
+        text: "Commerce/local operations, workflow AI đáng tin cậy và creator/community là các hướng ưu tiên thử nghiệm.",
+      },
+      {
+        title: "Vòng lặp cộng đồng",
+        text: "Registry, docs, examples và dữ liệu sử dụng giúp chọn, giữ hoặc loại bỏ từng hướng.",
+      },
+    ],
+    note: "Đây là hướng chiến lược, chưa phải danh sách issue. Các ngách sẽ được xếp hạng lại bằng dữ liệu cộng đồng trước khi tách thành công việc.",
+  },
+  en: {
+    eyebrow: "2027 direction",
+    title: "Build the interface foundation around community needs",
+    description: "Yugen will prioritize reusable capabilities for many kinds of products, then choose niches for focused templates and blocks.",
+    pillars: [
+      {
+        title: "Core & design system",
+        text: "React/TypeScript, tokens, accessibility, responsive behavior, localization and performance.",
+      },
+      {
+        title: "Capability packs",
+        text: "Operate, Sell, Create, Learn and Assist; AI with citations, approval, undo and audit.",
+      },
+      {
+        title: "Niches to validate",
+        text: "Commerce/local operations, trustworthy AI workflows and creator/community are priority signals to test.",
+      },
+      {
+        title: "Community loop",
+        text: "A registry, docs, examples and usage data will decide which directions stay, grow or stop.",
+      },
+    ],
+    note: "This is a strategic direction, not an issue list. Niches will be ranked with community data before the work is broken down.",
+  },
+};
 
 export const ROADMAP: Record<RoadmapStage, RoadmapRelease[]> = {
   now: [],
@@ -95,6 +159,16 @@ export const issueUrl = (n: number) => `${SITE.links.repository}/issues/${n}`;
 export function roadmapMarkdown() {
   const box: Record<RoadmapStatus, string> = { done: "[x]", doing: "[~]", planned: "[ ]" };
   const released = NEWS_INDEX.NEWS.filter((r) => !r.upcoming);
+  const direction = (lang: "vi" | "en", h: string) => [
+    "",
+    `${h} ${ROADMAP_DIRECTION[lang].title}`,
+    "",
+    ROADMAP_DIRECTION[lang].description,
+    "",
+    ...ROADMAP_DIRECTION[lang].pillars.map((pillar) => `- **${pillar.title}** — ${pillar.text}`),
+    "",
+    `> ${ROADMAP_DIRECTION[lang].note}`,
+  ];
   const stages = (lang: "vi" | "en", h: string) => {
     const out: string[] = [];
     for (const stage of ["now", "next", "later"] as const) {
@@ -120,6 +194,7 @@ export function roadmapMarkdown() {
     "",
     `Want to pick something up? Comment on the issue before you start. The same roadmap is on the`,
     `[community page](${homepage}community).`,
+    ...direction("en", "##"),
     ...stages("en", "##"),
     "",
     "## Released",
@@ -136,6 +211,7 @@ export function roadmapMarkdown() {
     `phụ thuộc nằm ở [GitHub Project](${PROJECT_URL}). \`[x]\` đã xong, \`[~]\` đang làm, \`[ ]\` dự kiến.`,
     "",
     `Muốn nhận một mục? Bình luận vào issue trước khi bắt tay làm. Trang [Cộng đồng](${homepage}vi/community) có cùng lộ trình.`,
+    ...direction("vi", "###"),
     ...stages("vi", "###"),
     "",
     "### Đã phát hành",

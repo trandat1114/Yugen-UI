@@ -10,6 +10,17 @@ dependencies are in the [GitHub Project](https://github.com/users/trandat1114/pr
 Want to pick something up? Comment on the issue before you start. The same roadmap is on the
 [community page](https://trandat1114.github.io/Yugen-UI/community).
 
+## Build the interface foundation around community needs
+
+Yugen will prioritize reusable capabilities for many kinds of products, then choose niches for focused templates and blocks.
+
+- **Core & design system** — React/TypeScript, tokens, accessibility, responsive behavior, localization and performance.
+- **Capability packs** — Operate, Sell, Create, Learn and Assist; AI with citations, approval, undo and audit.
+- **Niches to validate** — Commerce/local operations, trustworthy AI workflows and creator/community are priority signals to test.
+- **Community loop** — A registry, docs, examples and usage data will decide which directions stay, grow or stop.
+
+> This is a strategic direction, not an issue list. Niches will be ranked with community data before the work is broken down.
+
 ## Next
 
 ### 1.1.0 · minor
@@ -72,6 +83,17 @@ Kế hoạch theo từng bản phát hành, cập nhật 2026-12-23. Mỗi bản
 phụ thuộc nằm ở [GitHub Project](https://github.com/users/trandat1114/projects/6). `[x]` đã xong, `[~]` đang làm, `[ ]` dự kiến.
 
 Muốn nhận một mục? Bình luận vào issue trước khi bắt tay làm. Trang [Cộng đồng](https://trandat1114.github.io/Yugen-UI/vi/community) có cùng lộ trình.
+
+### Xây nền tảng giao diện theo nhu cầu cộng đồng
+
+Yugen ưu tiên những capability dùng lại được cho nhiều loại sản phẩm, rồi mới chọn ngách để phát triển template và block.
+
+- **Core & design system** — React/TypeScript, token, khả năng tiếp cận, responsive, đa ngôn ngữ và hiệu năng.
+- **Capability packs** — Operate, Sell, Create, Learn và Assist; AI có citation, phê duyệt, undo và audit.
+- **Ngách cần kiểm chứng** — Commerce/local operations, workflow AI đáng tin cậy và creator/community là các hướng ưu tiên thử nghiệm.
+- **Vòng lặp cộng đồng** — Registry, docs, examples và dữ liệu sử dụng giúp chọn, giữ hoặc loại bỏ từng hướng.
+
+> Đây là hướng chiến lược, chưa phải danh sách issue. Các ngách sẽ được xếp hạng lại bằng dữ liệu cộng đồng trước khi tách thành công việc.
 
 ### Tiếp theo
 

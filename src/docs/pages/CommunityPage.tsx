@@ -45,6 +45,7 @@ import {
   PROJECT_URL,
   releaseTitle,
   ROADMAP,
+  ROADMAP_DIRECTION,
   ROADMAP_UPDATED,
   STAGE_LABEL,
   STATUS_LABEL,
@@ -497,6 +498,33 @@ function Roadmap({ copy }: { copy: Copy }) {
   );
 }
 
+function RoadmapDirection() {
+  const { locale } = useLocale();
+  const lang = locale === "en" ? "en" : "vi";
+  const direction = ROADMAP_DIRECTION[lang];
+
+  return (
+    <aside aria-labelledby="roadmap-direction-title" className="rounded-2xlarge border border-brand-stroke/40 bg-brand-background-2 p-4 lg:p-5">
+      <div className="max-w-3xl">
+        <p className="text-caption1 font-semibold text-brand-foreground-2">{direction.eyebrow}</p>
+        <h3 id="roadmap-direction-title" className="mt-1 text-title3 font-semibold text-foreground-1">
+          {direction.title}
+        </h3>
+        <p className="mt-1.5 text-body2 text-foreground-2">{direction.description}</p>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {direction.pillars.map((pillar) => (
+          <div key={pillar.title} className="rounded-large border border-stroke-2 bg-background-1 p-3">
+            <h4 className="text-body2 font-semibold text-foreground-1">{pillar.title}</h4>
+            <p className="mt-1 text-caption1 text-foreground-2">{pillar.text}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 border-t border-brand-stroke/40 pt-3 text-caption1 text-foreground-3">{direction.note}</p>
+    </aside>
+  );
+}
+
 const maintainer = CONTRIBUTORS.find((person) => person.maintainer);
 const others = CONTRIBUTORS.filter((person) => !person.maintainer);
 
@@ -660,6 +688,7 @@ export function CommunityPage({ support = SUPPORT }: { support?: typeof SUPPORT 
       </DocSection>
 
       <DocSection id="roadmap" title={c.roadmapTitle} description={c.roadmapDesc(formatDate(ROADMAP_UPDATED, locale))}>
+        <RoadmapDirection />
         <Roadmap copy={c} />
         <p className="mt-4 text-body1 text-foreground-3">
           {c.roadmapShipped}{" "}
