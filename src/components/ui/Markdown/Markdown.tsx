@@ -64,7 +64,8 @@ export function slugifyHeading(text: string): string {
     .replace(/[đĐ]/g, "d")
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, "-")
-    .replace(/^-+|-+$/g, "");
+    // Runs are already collapsed to one `-` above, so one at each end is all there can be (no `-+`: CodeQL js/polynomial-redos).
+    .replace(/^-|-$/g, "");
   return slug || "section";
 }
 
