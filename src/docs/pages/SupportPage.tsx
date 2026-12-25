@@ -312,7 +312,7 @@ export function SupportPage({
         <div className={cn("grid gap-4", twoChannels && "@3xl:grid-cols-2 @3xl:gap-5")}>
           {support.qr && (
             <Channel id="vietqr" icon={<QrCode24Regular />} title="VietQR" tag={c.vietqrTag} steps={c.steps}>
-              <figure className="m-0 flex flex-1 flex-col justify-center rounded-xlarge bg-background-1 sm:p-2">
+              <figure className="m-0 flex flex-1 flex-col justify-center rounded-xlarge bg-background-1 pb-3 sm:px-2 sm:pt-2">
                 {/* Nền trắng và khoảng trắng quanh mã ở mọi theme để app ngân hàng quét được. */}
                 <div className="mx-auto w-full max-w-94 rounded-xlarge bg-white p-2">
                   <img
