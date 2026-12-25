@@ -4,7 +4,7 @@
  * (kể cả ghép từ các mảnh hay gây lỗi) và thu nhỏ ca hỏng về ví dụ ngắn nhất khi một tính chất sai.
  */
 import { describe, expect, it } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   markdownToPlainText,
   parseInlineMarkdown,
@@ -72,8 +72,8 @@ function expectSafeHref(href: string, relative: boolean) {
 }
 
 describe("sanitizeHref (property-based)", () => {
-  it("chỉ trả về http / https / mailto, hoặc đường dẫn cùng site khi relative", () => {
-    fc.assert(
+  it("chỉ trả về http / https / mailto, hoặc đường dẫn cùng site khi relative", async () => {
+    await fc.assert(
       fc.property(urlLike, fc.boolean(), (raw, relative) => {
         const href = sanitizeHref(raw, { relative });
         if (href !== null) expectSafeHref(href, relative);
@@ -82,8 +82,8 @@ describe("sanitizeHref (property-based)", () => {
     );
   });
 
-  it("làm sạch hai lần cho cùng kết quả", () => {
-    fc.assert(
+  it("làm sạch hai lần cho cùng kết quả", async () => {
+    await fc.assert(
       fc.property(urlLike, fc.boolean(), (raw, relative) => {
         const href = sanitizeHref(raw, { relative });
         if (href !== null) expect(sanitizeHref(href, { relative })).toBe(href);
@@ -104,8 +104,8 @@ describe("parseMarkdownIncremental", () => {
 });
 
 describe("parseMarkdown (property-based)", () => {
-  it("không ném lỗi, và mọi link trong AST đều đã qua sanitizeHref", () => {
-    fc.assert(
+  it("không ném lỗi, và mọi link trong AST đều đã qua sanitizeHref", async () => {
+    await fc.assert(
       fc.property(markdownLike, fc.boolean(), fc.boolean(), (text, streaming, relativeLinks) => {
         const root = parseMarkdown(text, { streaming, relativeLinks });
         for (const href of hrefs(root.children)) {
@@ -118,8 +118,8 @@ describe("parseMarkdown (property-based)", () => {
     );
   });
 
-  it("parseInlineMarkdown: không ném lỗi, link đã qua sanitizeHref", () => {
-    fc.assert(
+  it("parseInlineMarkdown: không ném lỗi, link đã qua sanitizeHref", async () => {
+    await fc.assert(
       fc.property(markdownLike, fc.boolean(), (text, relativeLinks) => {
         for (const href of inlineHrefs(parseInlineMarkdown(text, { relativeLinks }), [])) expectSafeHref(href, relativeLinks);
       }),
@@ -127,9 +127,9 @@ describe("parseMarkdown (property-based)", () => {
     );
   });
 
-  it("chịu được lồng sâu và chuỗi dài (không tràn stack)", () => {
+  it("chịu được lồng sâu và chuỗi dài (không tràn stack)", async () => {
     const deep = fc.string({ unit: fc.constantFrom(">", "> ", "[", "](", "*", "**", "_", "- ", "  ", "    ", "`", "1. ", "|"), minLength: 200, maxLength: 3000 });
-    fc.assert(
+    await fc.assert(
       fc.property(deep, fc.boolean(), (text, streaming) => {
         parseMarkdown(text, { streaming });
       }),
@@ -137,8 +137,8 @@ describe("parseMarkdown (property-based)", () => {
     );
   });
 
-  it("phân tích tăng dần khi chữ về từng đoạn cho đúng kết quả như phân tích lại từ đầu", () => {
-    fc.assert(
+  it("phân tích tăng dần khi chữ về từng đoạn cho đúng kết quả như phân tích lại từ đầu", async () => {
+    await fc.assert(
       fc.property(fc.array(markdownLike, { minLength: 1, maxLength: 8 }), (chunks) => {
         let state: MarkdownParseState | null = null;
         let text = "";
