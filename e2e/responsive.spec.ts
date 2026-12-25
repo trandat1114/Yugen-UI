@@ -6,7 +6,7 @@ import { openDocs } from "./utils";
  * Bố cục màn nhỏ (project `touch`): không cuộn ngang ở các bề ngang chuẩn, điều khiển chính của thanh trên vẫn dùng
  * được ở 360px, và các phần chọn bằng chạm trên trang chủ.
  */
-const WIDTHS = [360, 768, 1024];
+const WIDTHS = [320, 360, 768, 1024];
 const ROUTES = ["/", "/community", "/components/button"];
 
 for (const width of WIDTHS) {
@@ -43,7 +43,7 @@ for (const width of [320, 768, 1280]) {
     // Đếm từ lúc trang docs đã dựng xong: chỉ còn dịch chuyển do chính các ô (ảnh, chữ) gây ra.
     await page.evaluate(() => ((window as unknown as { __cls: number }).__cls = 0));
     await page.waitForTimeout(800);
-    // Đo chính các lưới (thanh trên của trang docs ở 320px nằm ngoài phạm vi): không tràn khỏi khung, không vượt mép phải.
+    // Đo chính các lưới: không tràn khỏi khung, không vượt mép phải.
     const { overflow, cls } = await page.evaluate(() => ({
       overflow: Math.max(
         0,

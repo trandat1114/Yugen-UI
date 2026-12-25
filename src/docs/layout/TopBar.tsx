@@ -97,7 +97,7 @@ export function TopBar({
             // Gói chữ của ngôn ngữ kia nạp từ lúc trỏ / focus, trước khi bấm (#305).
             onPointerEnter={() => void loadLocale(nextLang).catch(() => {})}
             onFocus={() => void loadLocale(nextLang).catch(() => {})}
-            className="gap-1 px-1 text-caption1 font-semibold"
+            className="gap-1 px-1 text-caption1 font-semibold max-sm:min-w-0"
           >
             <LocalLanguage20Regular />
             {LANGS[nextLang].short}
