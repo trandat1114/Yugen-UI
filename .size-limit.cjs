@@ -101,7 +101,8 @@ module.exports = [
   // #356: Calendar / họ DatePicker và react-day-picker sang yugen-ui/dates: 325.25 → 298.50 kB.
   // Radix patch bumps (#532, 21 @radix-ui packages, e.g. 1.3.1 → 1.3.4): +0.9 kB gzip; 324.5 → 326.5 kB.
   // #356 phase B: Resizable's own splitter replaces react-resizable-panels: ~324.6 → 311.7 kB.
-  js("Toàn bộ thư viện (import *)", "*", "312.5 kB"),
+  // Radix minor bumps (#571: dismissable-layer, focus-scope, popper, portal): 314.11 kB; 312.5 → 316.5 kB.
+  js("Toàn bộ thư viện (import *)", "*", "316.5 kB"),
   js("{ cn }", "{ cn }", "10 kB"),
   // cvx (#355): 12.95 → 13.22 kB.
   js("{ Button }", "{ Button }", "14.5 kB"),
@@ -113,15 +114,18 @@ module.exports = [
     "{ YugenProvider, Button, Input, Field, Checkbox, Switch, Select, Dialog, DialogTrigger, DialogSurface, Menu, MenuTrigger, MenuPopover, MenuItem, SimpleTooltip, Tabs, TabsList, TabsTrigger, TabsContent, Card, Badge, Avatar }",
     "62.5 kB",
   ),
-  js("{ Dialog, DialogSurface }", "{ Dialog, DialogSurface }", "26 kB"),
+  // Radix minor bumps (#571: dismissable-layer, focus-scope, popper, portal): 27.96 kB; 26 → 30.5 kB.
+  js("{ Dialog, DialogSurface }", "{ Dialog, DialogSurface }", "30.5 kB"),
   // Form cho action của React 19, FormErrorSummary (#162): 13.50 kB khi thêm.
   js("{ Form, FormErrorSummary }", "{ Form, FormErrorSummary }", "15 kB"),
   // Adapter react-hook-form (#162), không tính react-hook-form (peer tuỳ chọn, app tự cài): 2.24 kB khi thêm.
   subpath("yugen-ui/form: { HookForm, standardSchemaResolver }", "components/ui/HookForm/HookForm.js", "{ HookForm, standardSchemaResolver }", "2.5 kB", ["react-hook-form"]),
   // Listbox riêng thay cmdk (#351): 42.83 → 38.92 kB.
-  js("{ Combobox }", "{ Combobox }", "42.5 kB"),
+  // Radix minor bumps (#571: dismissable-layer, focus-scope, popper, portal): 43.17 kB; 42.5 → 47 kB.
+  js("{ Combobox }", "{ Combobox }", "47 kB"),
   // #351: không cmdk, Sortable nạp lúc cần khi `reorderable`: 50.56 → 41.01 kB.
-  js("{ TagPicker }", "{ TagPicker }", "44.5 kB"),
+  // Radix minor bumps (#571: dismissable-layer, focus-scope, popper, portal): 45.3 kB; 44.5 → 49 kB.
+  js("{ TagPicker }", "{ TagPicker }", "49 kB"),
   // Calendar không kéo locale vi của react-day-picker (#349): 61.93 → 59.72 kB. Từ yugen-ui/dates (#356), react-day-picker
   // vẫn được tính.
   js("{ DatePicker } (yugen-ui/dates)", "{ DatePicker }", "65 kB", DATES),
@@ -129,7 +133,8 @@ module.exports = [
   // Không kéo locale vi (#349): 69.00 → 66.76 kB.
   js("{ MonthPicker, YearPicker, DateTimePicker } (yugen-ui/dates)", "{ MonthPicker, YearPicker, DateTimePicker }", "72.5 kB", DATES),
   // #356: MonthPicker / YearPicker ở gốc gói, không cần react-day-picker: 38.19 kB.
-  js("{ MonthPicker, YearPicker }", "{ MonthPicker, YearPicker }", "41.5 kB"),
+  // Radix minor bumps (#571: dismissable-layer, focus-scope, popper, portal): 42.48 kB; 41.5 → 46 kB.
+  js("{ MonthPicker, YearPicker }", "{ MonthPicker, YearPicker }", "46 kB"),
   js("{ PasswordInput, FormattedInput }", "{ PasswordInput, FormattedInput }", "17 kB"),
   js("{ ColorPicker }", "{ ColorPicker }", "30 kB"),
   // Hình học / nhãn nhớ theo props, lớp điểm dùng chung, màu tô trên nhóm (#352): 30.18 → 31.10 kB.
@@ -152,7 +157,8 @@ module.exports = [
   // Một vòng requestAnimationFrame, không Web Audio trong gói (#440): 10.92 kB, phần lớn là cn / tailwind-merge dùng chung.
   js("{ VoiceWave }", "{ VoiceWave }", "12 kB"),
   // Trước đây `{ Sheet }`: chỉ context gốc (5.87 kB); SheetContent mới là phần nặng (#360): 27.52 kB.
-  js("{ Sheet, SheetTrigger, SheetContent }", "{ Sheet, SheetTrigger, SheetContent }", "30 kB"),
+  // Radix minor bumps (#571: dismissable-layer, focus-scope, popper, portal): 31.32 kB; 30 → 34 kB.
+  js("{ Sheet, SheetTrigger, SheetContent }", "{ Sheet, SheetTrigger, SheetContent }", "34 kB"),
   // Nav không import Tooltip, Sidebar của AppShell truyền Tooltip của rail (#350): 31.40 → 12.33 kB.
   js("{ Nav, NavItem }", "{ Nav, NavItem }", "13.5 kB"),
   // Menu của nút "…" nạp lúc cần (#350): 42.49 → 13.04 kB (lần tải đầu; menu là chunk riêng).
