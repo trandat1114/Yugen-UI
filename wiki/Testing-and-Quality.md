@@ -13,7 +13,7 @@
 | `npm run test:visual` | Compares screenshots with the baselines (only Linux screenshots are committed; CI runs it on PRs that change the UI) |
 | `npm run test:engines` | Interaction on Firefox, desktop Safari and iPhone (WebKit) |
 | `npm run check:examples` | Every docs example typechecks when copied out and used with `yugen-ui` |
-| `npm run check:props` | Props tables in the docs match the real types (asks TypeScript 7's type checker through `typescript/unstable/sync`) |
+| `npm run check:props` | Props tables in the docs match the real types (asks TypeScript 7's type checker through `typescript/sync`) |
 | `npm run check:release` | `package.json` = `src/docs/news` = `CHANGELOG.md` |
 | `npm run size` | Size budget (gzip), after `npm run build:lib` |
 | `node scripts/sync-templates.mjs --check` | Templates match the blocks |
