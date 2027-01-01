@@ -6,7 +6,7 @@
  *   vite-node scripts/check-props.ts
  */
 import path from "node:path";
-import { API, SignatureKind, SymbolFlags, TypeFlags, type Symbol as TsSymbol, type Type } from "typescript/unstable/sync";
+import { API, SignatureKind, SymbolFlags, TypeFlags, type Symbol as TsSymbol, type Type } from "typescript/sync";
 import { loadAllComponentDocs } from "../src/docs/registry";
 
 const COMPONENTS = await loadAllComponentDocs();
@@ -33,7 +33,7 @@ const uiDir = norm(path.join(root, "src", "components", "ui")) + "/";
 const tsconfig = path.join(root, "tsconfig.app.json");
 const indexPath = path.join(root, "src", "components", "ui", "index.ts");
 const api = new API({ cwd: root });
-const project = api.updateSnapshot({ openProjects: [tsconfig] }).getProject(tsconfig);
+const project = api.createSnapshot({ openProjects: [tsconfig] }).getConfiguredProject(tsconfig);
 const checker = project?.checker;
 const indexSf = project?.program.getSourceFile(indexPath);
 const moduleSym = indexSf && checker!.getSymbolAtLocation(indexSf);
