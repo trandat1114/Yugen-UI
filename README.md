@@ -27,7 +27,8 @@ blocks, concepts and a Theme Designer, in English and Vietnamese. What comes nex
 | Light | Dark |
 |---|---|
 | ![Yugen UI docs home, light theme](./.github/assets/home-light.png) | ![Yugen UI docs home, dark theme](./.github/assets/home-dark.png) |
-| ![Ready-made blocks](./.github/assets/blocks-light.png) | ![BarChart in dark theme](./.github/assets/chart-dark.png) |
+| ![Blocks page with sign-in and KPI blocks](./.github/assets/blocks-light.png) | ![BarChart in dark theme](./.github/assets/chart-dark.png) |
+| ![Starter templates with live previews](./.github/assets/templates-light.png) | ![Theme Designer in dark theme](./.github/assets/theme-designer-dark.png) |
 | ![MessageScroller in right-to-left layout](./.github/assets/chat-rtl.png) | ![Wait UX guidance](./.github/assets/wait-ux-dark.png) |
 
 > Yugen UI is an independent project. It is **not affiliated with or endorsed by Microsoft**.
@@ -64,7 +65,8 @@ npm install yugen-ui
 ```
 
 Peer dependencies: `react` and `react-dom` **>= 19**. `tailwindcss` **v4** is an optional peer (only needed for
-Setup A). `react-day-picker` is an optional peer for the date components in `yugen-ui/dates` (`npm install react-day-picker`).
+Setup A). `react-day-picker` is an optional peer for the date components in `yugen-ui/dates` (`npm install react-day-picker`),
+and `react-hook-form` for `HookForm` in `yugen-ui/form` (`npm install react-hook-form`).
 
 ## Setup A — with Tailwind CSS v4 (recommended)
 
@@ -98,7 +100,7 @@ Import the precompiled stylesheet once, at the root of your app:
 import "yugen-ui/styles.css";
 ```
 
-`styles.css` (about 110 kB, ~18 kB gzipped) contains Tailwind's preflight (a modern CSS reset), all tokens and every
+`styles.css` (about 182 kB, ~28 kB gzipped) contains Tailwind's preflight (a modern CSS reset), all tokens and every
 utility used by the components. Utilities live in `@layer utilities`, so your own unlayered CSS always wins. Only
 the classes used by Yugen components are included — utility classes you write yourself are not generated without
 Tailwind.
@@ -312,8 +314,11 @@ so you can import components from Server Components and call these helpers on th
 | `yugen-ui` | Components, hooks, `cn`, brand-ramp helpers — ESM (`preserveModules`, tree-shakeable) + `.d.ts` |
 | `yugen-ui/<Folder>` | One component folder (`yugen-ui/Button`, `yugen-ui/Chart`), plus `yugen-ui/hooks`, `yugen-ui/AppShell/Sidebar`, `yugen-ui/messages-en`, `yugen-ui/messages-vi`. Same files as the root |
 | `yugen-ui/dates` | Calendar, DatePicker, DateRangePicker, DateTimePicker and their messages; needs `react-day-picker` |
+| `yugen-ui/form` | `HookForm` and `standardSchemaResolver` (zod, valibot, arktype); needs `react-hook-form` |
 | `yugen-ui/theme.css` | Tailwind v4 theme source (Setup A) |
+| `yugen-ui/theme-core.css`, `yugen-ui/sources/<Folder>.css` | The same theme with only the CSS of the components you use; `npx @yugen-ui/cli css` writes these imports |
 | `yugen-ui/styles.css` | Precompiled stylesheet (Setup B) |
+| `yugen-ui/components.css` | `styles.css` without the global reset, for pages whose CSS you don't own (a CMS, a widget) |
 | `yugen-ui/tokens.css` | Raw design tokens (CSS custom properties only) |
 
 The package is ESM-only (`"type": "module"`), which every modern bundler and Next.js support.
@@ -321,7 +326,7 @@ The package is ESM-only (`"type": "module"`), which every modern bundler and Nex
 ## Yugen Labs
 
 Yugen Labs components are experimental and outside SemVer: their API can change in a minor release, and What's new
-says what changed. Today that is Sheet, Reasoning, PromptInput, ChatComposer, Tour, NotificationCenter, Questionnaire, Trace, the charts (BarChart, LineChart, AreaChart, DonutChart, ScatterChart, Heatmap, Sparkline, StatTile, zoom and brush), LoadingOverlay / useSpinDelay, the Skeleton presets, and the glass material. Their docs pages carry a notice.
+says what changed. Today that is Sheet, Reasoning, PromptInput, ChatComposer, CallSurface, Transcript, VoiceAssistant, VoiceWave, Tour, NotificationCenter, Questionnaire, Trace, the charts (BarChart, LineChart, AreaChart, PieChart, DonutChart, RadarChart, RadialChart, ScatterChart, Heatmap, Sparkline, StatTile, zoom and brush), LoadingOverlay / useSpinDelay, the Skeleton presets, and the glass material. Their docs pages carry a notice.
 A component leaves Labs when it has tests, a template uses it and its API needs no more changes.
 
 ## Browser support
@@ -404,7 +409,8 @@ npm install yugen-ui
 ```
 
 Peer dependency: `react`, `react-dom` **>= 19**. `tailwindcss` **v4** là peer tuỳ chọn (chỉ cần cho Cách A).
-`react-day-picker` là peer tuỳ chọn cho các component ngày trong `yugen-ui/dates` (`npm install react-day-picker`).
+`react-day-picker` là peer tuỳ chọn cho các component ngày trong `yugen-ui/dates` (`npm install react-day-picker`),
+`react-hook-form` cho `HookForm` trong `yugen-ui/form` (`npm install react-hook-form`).
 
 ### Cách A — dùng cùng Tailwind CSS v4 (khuyên dùng)
 
@@ -438,7 +444,7 @@ Import stylesheet đã biên dịch một lần ở gốc ứng dụng:
 import "yugen-ui/styles.css";
 ```
 
-`styles.css` (khoảng 110 kB, ~18 kB gzip) gồm preflight của Tailwind (CSS reset hiện đại), toàn bộ token và mọi utility mà
+`styles.css` (khoảng 182 kB, ~28 kB gzip) gồm preflight của Tailwind (CSS reset hiện đại), toàn bộ token và mọi utility mà
 component dùng. Utility nằm trong `@layer utilities` nên CSS không-layer của bạn luôn thắng. Chỉ có các class mà
 component Yugen dùng — class utility bạn tự viết sẽ không được sinh ra khi không có Tailwind.
 
@@ -637,8 +643,11 @@ component được từ Server Component và gọi các hàm này ở server (im
 | `yugen-ui` | Component, hook, `cn`, hàm brand ramp — ESM (`preserveModules`, tree-shake được) + `.d.ts` |
 | `yugen-ui/<Folder>` | Một thư mục component (`yugen-ui/Button`, `yugen-ui/Chart`), thêm `yugen-ui/hooks`, `yugen-ui/AppShell/Sidebar`, `yugen-ui/messages-en`, `yugen-ui/messages-vi`; cùng file với gốc gói |
 | `yugen-ui/dates` | Calendar, DatePicker, DateRangePicker, DateTimePicker và messages của chúng; cần `react-day-picker` |
+| `yugen-ui/form` | `HookForm` và `standardSchemaResolver` (zod, valibot, arktype); cần `react-hook-form` |
 | `yugen-ui/theme.css` | Nguồn theme Tailwind v4 (Cách A) |
+| `yugen-ui/theme-core.css`, `yugen-ui/sources/<Folder>.css` | Cùng theme đó nhưng chỉ có CSS của component bạn dùng; `npx @yugen-ui/cli css` ghi sẵn các dòng import này |
 | `yugen-ui/styles.css` | Stylesheet đã biên dịch (Cách B) |
+| `yugen-ui/components.css` | `styles.css` không kèm reset toàn cục, cho trang có CSS không do bạn quản lý (CMS, widget) |
 | `yugen-ui/tokens.css` | Token thô (chỉ biến CSS) |
 
 Gói chỉ có ESM (`"type": "module"`) — mọi bundler hiện đại và Next.js đều hỗ trợ.
@@ -646,7 +655,7 @@ Gói chỉ có ESM (`"type": "module"`) — mọi bundler hiện đại và Next
 ### Yugen Labs
 
 Component Yugen Labs là thử nghiệm và nằm ngoài SemVer: API có thể đổi ở một bản minor, và trang Có gì mới ghi lại
-thay đổi. Hiện gồm Sheet, Reasoning, PromptInput, ChatComposer, Tour, NotificationCenter, Questionnaire, Trace, các chart (BarChart, LineChart, AreaChart, DonutChart, ScatterChart, Heatmap, Sparkline, StatTile, zoom và brush), LoadingOverlay / useSpinDelay, các Skeleton preset, và chất liệu glass. Trang docs của chúng có ghi chú.
+thay đổi. Hiện gồm Sheet, Reasoning, PromptInput, ChatComposer, CallSurface, Transcript, VoiceAssistant, VoiceWave, Tour, NotificationCenter, Questionnaire, Trace, các chart (BarChart, LineChart, AreaChart, PieChart, DonutChart, RadarChart, RadialChart, ScatterChart, Heatmap, Sparkline, StatTile, zoom và brush), LoadingOverlay / useSpinDelay, các Skeleton preset, và chất liệu glass. Trang docs của chúng có ghi chú.
 Component rời Labs khi đã có test, được một template dùng và API không cần đổi thêm.
 
 ### Trình duyệt hỗ trợ
